@@ -1,5 +1,0 @@
-v0.1.2 CLI input recovery
-JDK 21, javac --release 17 -Xlint:all
-PASS: 1327 assertions across 11 groups including 150 seeded random matrices.
-PASS: 19 valid CLI examples.
-Maven/JUnit adapter not executed separately.

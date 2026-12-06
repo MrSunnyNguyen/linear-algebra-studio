@@ -1,0 +1,3 @@
+# Architecture
+
+Browser React view / state / Fetch -> API controller -> ReductionService -> existing Java mathematical engine. Core uses immutable Matrix and Rational. Shared RREF elimination has optional step recording, preserves legacy PrintStream traces and bounded pivot behavior for inverse. API returns integer strings and structured metadata, frontend only converts input notation, formats values and renders. Maven modules la-core and la-api keep current package names to reduce migration risk. The separate JDK preview is loopback-only and reuses service plus view, not a second engine. Production React uses Hooks; local fallback uses a class-based adapter due to the available legacy runtime. No database/auth or external visual libraries.

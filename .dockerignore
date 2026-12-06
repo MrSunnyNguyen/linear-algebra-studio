@@ -1,0 +1,8 @@
+.git
+**/target
+**/node_modules
+**/dist
+build
+preview
+*.jar
+.vscode

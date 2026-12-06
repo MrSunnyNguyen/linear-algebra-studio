@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {"label":"Studio: start local preview","type":"process","command":"java","args":["-jar","${workspaceFolder}/linear-algebra-studio-preview.jar"],"problemMatcher":[]},
+    {"label":"Studio: rebuild preview and run core tests (Windows)","type":"process","command":"powershell","args":["-NoProfile","-ExecutionPolicy","Bypass","-File","${workspaceFolder}/build-preview.ps1"],"problemMatcher":[]}
+  ]
+}

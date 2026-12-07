@@ -6,9 +6,11 @@ import './styles.css';
 
 const model = createModel();
 function Root() {
-  const [state, setState] = useState(model.get());
-  useEffect(() => model.subscribe(setState), []);
-  useEffect(() => { document.documentElement.lang = model.get().lang; model.run(); }, []);
-  return <App state={state} model={model}/>;
+    const [state, setState] = useState(model.get());
+    useEffect(() => model.subscribe(setState), []);
+    useEffect(() => {
+        document.documentElement.lang = model.get().lang;
+    }, []);
+    return <App state={state} model={model} />;
 }
-createRoot(document.getElementById('root')).render(<Root/>);
+createRoot(document.getElementById('root')).render(<Root />);

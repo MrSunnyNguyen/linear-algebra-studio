@@ -1,0 +1,42 @@
+{
+    "success": true,
+    "operation": "solve",
+    "sections": [
+        { "label": "status", "kind": "text", "value": "INFINITE" },
+        {
+            "label": "particular",
+            "kind": "vector",
+            "value": [
+                { "numerator": "1", "denominator": "1" },
+                { "numerator": "0", "denominator": "1" }
+            ]
+        },
+        {
+            "label": "kernel",
+            "kind": "basis",
+            "value": [
+                [
+                    { "numerator": "-2", "denominator": "1" },
+                    { "numerator": "1", "denominator": "1" }
+                ]
+            ]
+        },
+        {
+            "label": "augmented",
+            "kind": "matrix",
+            "value": [
+                [
+                    { "numerator": "1", "denominator": "1" },
+                    { "numerator": "2", "denominator": "1" },
+                    { "numerator": "1", "denominator": "1" }
+                ],
+                [
+                    { "numerator": "0", "denominator": "1" },
+                    { "numerator": "0", "denominator": "1" },
+                    { "numerator": "0", "denominator": "1" }
+                ]
+            ]
+        }
+    ],
+    "trace": "\n========== RREF ==========\nInitial matrix:\n[ 1  2  |  1  ]\n[ 2  4  |  2  ]\n\nR1 = R1 - (2)R0\n[ 1  2  |  1  ]\n[ 0  0  |  0  ]\n\nColumn 1: No pivot found. Move to next column.\n\n========== REDUCED COEFFICIENT BLOCK ==========\n[ 1  2  |  1  ]\n[ 0  0  |  0  ]\nWith free variables zero: x1 = 1\nGeneral solution = particular + linear combination of kernel basis [[-2, 1]]\n"
+}

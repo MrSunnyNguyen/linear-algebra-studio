@@ -1,0 +1,42 @@
+{
+    "success": true,
+    "operation": "cr",
+    "sections": [
+        {
+            "label": "C",
+            "kind": "matrix",
+            "value": [
+                [{ "numerator": "1", "denominator": "1" }],
+                [{ "numerator": "2", "denominator": "1" }]
+            ]
+        },
+        {
+            "label": "R",
+            "kind": "matrix",
+            "value": [
+                [
+                    { "numerator": "1", "denominator": "1" },
+                    { "numerator": "2", "denominator": "1" },
+                    { "numerator": "3", "denominator": "1" }
+                ]
+            ]
+        },
+        {
+            "label": "reconstructed",
+            "kind": "matrix",
+            "value": [
+                [
+                    { "numerator": "1", "denominator": "1" },
+                    { "numerator": "2", "denominator": "1" },
+                    { "numerator": "3", "denominator": "1" }
+                ],
+                [
+                    { "numerator": "2", "denominator": "1" },
+                    { "numerator": "4", "denominator": "1" },
+                    { "numerator": "6", "denominator": "1" }
+                ]
+            ]
+        }
+    ],
+    "trace": "\n=== CR FACTORIZATION ===\nGoal: A = C * R\n\nOriginal matrix A:\n[ 1  2  3  ]\n[ 2  4  6  ]\n\nStep 1: Find pivot columns using RREF.\n\n========== RREF ==========\nInitial matrix:\n[ 1  2  3  ]\n[ 2  4  6  ]\n\nR1 = R1 - (2)R0\n[ 1  2  3  ]\n[ 0  0  0  ]\n\nColumn 1: No pivot found. Move to next column.\n\nColumn 2: No pivot found. Move to next column.\n\n========== FINAL RREF ==========\n[ 1  2  3  ]\n[ 0  0  0  ]\n[ 1  2  3  ]\n[ 0  0  0  ]\n\nPivot columns (0-based): [0]\nRank = 1\n\nStep 2: Build C using original pivot columns.\n[ 1  ]\n[ 2  ]\n\nStep 3: Reduce C^T to identify independent rows of C.\n\n========== RREF ==========\nInitial matrix:\n[ 1  2  ]\n\n========== FINAL RREF ==========\n[ 1  2  ]\n\nStep 3: Find independent rows of C.\nIndependent row indices (0-based): [0]\n\nC_sub:\n[ 1  ]\n\nA_sub:\n[ 1  2  3  ]\n\nStep 5: Calculate R = inverse(C_sub) * A_sub.\n\n=== INVERSE MATRIX ===\nStart with [A | I]:\n\n========== RREF ==========\nInitial matrix:\n[ 1  |  1  ]\n\n========== REDUCED COEFFICIENT BLOCK ==========\n[ 1  |  1  ]\n\nFinal inverse:\n[ 1  ]\n\n=== MATRIX MULTIPLICATION ===\nA (1x1)\n[ 1  ]\nB (1x3)\n[ 1  2  3  ]\n\nCalculate result[0][0]\n  1 * 1 = 1\n  Sum = 1\n\nCalculate result[0][1]\n  1 * 2 = 2\n  Sum = 2\n\nCalculate result[0][2]\n  1 * 3 = 3\n  Sum = 3\n\nFinal result:\n[ 1  2  3  ]\n\nStep 6: Verify A = C * R.\n\n=== MATRIX MULTIPLICATION ===\nA (2x1)\n[ 1  ]\n[ 2  ]\nB (1x3)\n[ 1  2  3  ]\n\nCalculate result[0][0]\n  1 * 1 = 1\n  Sum = 1\n\nCalculate result[0][1]\n  1 * 2 = 2\n  Sum = 2\n\nCalculate result[0][2]\n  1 * 3 = 3\n  Sum = 3\n\nCalculate result[1][0]\n  2 * 1 = 2\n  Sum = 2\n\nCalculate result[1][1]\n  2 * 2 = 4\n  Sum = 4\n\nCalculate result[1][2]\n  2 * 3 = 6\n  Sum = 6\n\nFinal result:\n[ 1  2  3  ]\n[ 2  4  6  ]\n\nVerification passed: C * R = A.\n"
+}

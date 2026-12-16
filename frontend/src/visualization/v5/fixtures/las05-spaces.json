@@ -1,0 +1,64 @@
+{
+    "success": true,
+    "operation": "spaces",
+    "sections": [
+        { "label": "rank", "kind": "number", "value": 1 },
+        { "label": "nullity", "kind": "number", "value": 1 },
+        { "label": "leftDimension", "kind": "number", "value": 1 },
+        {
+            "label": "reduced",
+            "kind": "matrix",
+            "value": [
+                [
+                    { "numerator": "1", "denominator": "1" },
+                    { "numerator": "2", "denominator": "1" }
+                ],
+                [
+                    { "numerator": "0", "denominator": "1" },
+                    { "numerator": "0", "denominator": "1" }
+                ]
+            ]
+        },
+        {
+            "label": "columnSpace",
+            "kind": "basis",
+            "value": [
+                [
+                    { "numerator": "1", "denominator": "1" },
+                    { "numerator": "2", "denominator": "1" }
+                ]
+            ]
+        },
+        {
+            "label": "rowSpace",
+            "kind": "basis",
+            "value": [
+                [
+                    { "numerator": "1", "denominator": "1" },
+                    { "numerator": "2", "denominator": "1" }
+                ]
+            ]
+        },
+        {
+            "label": "kernel",
+            "kind": "basis",
+            "value": [
+                [
+                    { "numerator": "-2", "denominator": "1" },
+                    { "numerator": "1", "denominator": "1" }
+                ]
+            ]
+        },
+        {
+            "label": "leftNullSpace",
+            "kind": "basis",
+            "value": [
+                [
+                    { "numerator": "-2", "denominator": "1" },
+                    { "numerator": "1", "denominator": "1" }
+                ]
+            ]
+        }
+    ],
+    "trace": "\n========== RREF ==========\nInitial matrix:\n[ 1  2  ]\n[ 2  4  ]\n\nR1 = R1 - (2)R0\n[ 1  2  ]\n[ 0  0  ]\n\nColumn 1: No pivot found. Move to next column.\n\n========== FINAL RREF ==========\n[ 1  2  ]\n[ 0  0  ]\n\n========== RREF ==========\nInitial matrix:\n[ 1  2  ]\n[ 2  4  ]\n\nR1 = R1 - (2)R0\n[ 1  2  ]\n[ 0  0  ]\n\nColumn 1: No pivot found. Move to next column.\n\n========== FINAL RREF ==========\n[ 1  2  ]\n[ 0  0  ]\nPivot columns (0-based): [0]\nSet x2 = 1 and other free variables = 0.\nx1 = -(2) = -2\nBasis vector: [-2, 1]\n\n========== RREF ==========\nInitial matrix:\n[ 1  2  ]\n[ 2  4  ]\n\nR1 = R1 - (2)R0\n[ 1  2  ]\n[ 0  0  ]\n\nColumn 1: No pivot found. Move to next column.\n\n========== FINAL RREF ==========\n[ 1  2  ]\n[ 0  0  ]\nPivot columns (0-based): [0]\nSet x2 = 1 and other free variables = 0.\nx1 = -(2) = -2\nBasis vector: [-2, 1]\n"
+}

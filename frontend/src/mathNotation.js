@@ -60,7 +60,6 @@ export function formatRowReplacement(sourceRow, targetRow, factor) {
     return `${coefficient}${source} + ${target} → ${target}`;
 }
 
-
 // Return the exact opposite of a rational number.
 
 function negateRational(value) {
@@ -70,9 +69,7 @@ function negateRational(value) {
         return '0';
     }
 
-    return text.startsWith('-')
-        ? text.slice(1)
-        : `-${text}`;
+    return text.startsWith('-') ? text.slice(1) : `-${text}`;
 }
 
 // Return the exact reciprocal of a rational number.
@@ -88,9 +85,7 @@ function reciprocalRational(value) {
         throw new Error('Cannot divide by zero.');
     }
 
-    const result = numerator === '1'
-        ? denominator
-        : `${denominator}/${numerator}`;
+    const result = numerator === '1' ? denominator : `${denominator}/${numerator}`;
 
     return negative ? `-${result}` : result;
 }
@@ -101,33 +96,21 @@ export function formatRowTrace(value) {
     const line = String(value).trim();
 
     // Row swap
-    const swap = line.match(
-        /^Swap R(\d+)\s*<->\s*R(\d+)$/
-    );
+    const swap = line.match(/^Swap R(\d+)\s*<->\s*R(\d+)$/);
 
     if (swap) {
-        return formatRowSwap(
-            Number(swap[1]),
-            Number(swap[2])
-        );
+        return formatRowSwap(Number(swap[1]), Number(swap[2]));
     }
 
     // Row scaling
-    const scale = line.match(
-        /^R(\d+)\s*=\s*R(\d+)\s*\/\s*(-?\d+(?:\/\d+)?)$/
-    );
+    const scale = line.match(/^R(\d+)\s*=\s*R(\d+)\s*\/\s*(-?\d+(?:\/\d+)?)$/);
 
     if (scale && scale[1] === scale[2]) {
-        return formatRowScale(
-            Number(scale[1]),
-            reciprocalRational(scale[3])
-        );
+        return formatRowScale(Number(scale[1]), reciprocalRational(scale[3]));
     }
 
     // Row replacement
-    const replace = line.match(
-        /^R(\d+)\s*=\s*R(\d+)\s*-\s*\((-?\d+(?:\/\d+)?)\)\s*R(\d+)$/
-    );
+    const replace = line.match(/^R(\d+)\s*=\s*R(\d+)\s*-\s*\((-?\d+(?:\/\d+)?)\)\s*R(\d+)$/);
 
     if (replace && replace[1] === replace[2]) {
         return formatRowReplacement(

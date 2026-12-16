@@ -1,0 +1,408 @@
+/* Scoped to the v0.5 visualization modules; preserve the existing themes. */
+.v5-lab,
+.v5-concept-map {
+    margin: 24px 0;
+    min-width: 0;
+}
+.v5-lab h3 {
+    margin-top: 18px;
+    margin-bottom: 10px;
+}
+.v5-two,
+.v5-three,
+.v5-reduction-layout {
+    display: grid;
+    gap: 16px;
+    align-items: start;
+    min-width: 0;
+}
+.v5-two,
+.v5-reduction-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.v5-three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.v5-stage,
+.v5-scene {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    min-width: 0;
+    margin: 0;
+}
+.v5-stage .math-scroll {
+    margin: 12px 0;
+    overflow: auto;
+}
+.v5-scene figcaption {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+.v5-scene svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    touch-action: none;
+    cursor: grab;
+    color: var(--text);
+}
+.v5-scene svg:active {
+    cursor: grabbing;
+}
+.v5-gridline {
+    stroke: var(--border);
+    stroke-width: 1;
+}
+.v5-axis {
+    stroke: var(--muted);
+    stroke-width: 1.5;
+}
+.v5-tick {
+    font-size: 10px;
+    fill: var(--muted);
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 2px;
+}
+.v5-axis-label,
+.v5-vector-label {
+    font-size: 13px;
+    font-weight: 700;
+    paint-order: stroke;
+    stroke: var(--bg);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+.v5-axis-label {
+    fill: var(--text);
+}
+.v5-legend,
+.v5-space-caption,
+.v5-buttons,
+.v5-camera,
+.v5-map-flow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.v5-legend {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.v5-legend span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.v5-legend i {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex: none;
+}
+.v5-camera {
+    justify-content: flex-end;
+}
+.v5-camera button {
+    padding: 5px 10px;
+}
+.v5-controls {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+}
+.v5-buttons {
+    margin: 8px 0;
+}
+.v5-buttons label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.v5-buttons select,
+.v5-lab select {
+    width: auto;
+    max-width: 100%;
+}
+.v5-buttons input[type='checkbox'] {
+    width: auto;
+}
+.v5-slider {
+    display: block;
+    margin: 12px 0;
+    font-weight: 600;
+}
+.v5-slider input {
+    display: block;
+    width: 100%;
+    accent-color: var(--blue);
+    padding: 0;
+}
+.v5-coordinate-input {
+    max-width: 85px;
+}
+.v5-reduction {
+    margin-top: 24px;
+}
+.v5-step-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 390px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+.v5-step-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 10px;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+.v5-step-list li > span:first-child {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--sidebar);
+    font-weight: 700;
+}
+.v5-step-list .v5-active-step {
+    background: var(--soft-teal);
+    box-shadow: inset 3px 0 var(--teal);
+}
+.v5-equation {
+    font-size: clamp(14px, 1.8vw, 20px);
+    font-weight: 600;
+    text-align: center;
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+.v5-map-flow {
+    justify-content: center;
+    padding: 14px;
+    font-size: 19px;
+    font-weight: 700;
+}
+.v5-map-flow span {
+    padding: 6px 10px;
+    background: var(--soft-blue);
+    border-radius: 8px;
+}
+.v5-math-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.v5-math-title span {
+    font-weight: 650;
+    color: var(--teal);
+}
+.v5-central {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 42px;
+    font-weight: 750;
+    padding: 20px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+.v5-central span:first-child {
+    color: var(--blue);
+}
+.v5-central span:nth-child(2) {
+    color: var(--amber);
+}
+.v5-central span:nth-child(4) {
+    color: var(--teal);
+}
+.v5-central small {
+    flex-basis: 100%;
+    text-align: center;
+    font-size: 17px;
+    color: var(--muted);
+}
+.v5-down {
+    text-align: center;
+    font-size: 30px;
+    color: var(--teal);
+    padding: 8px;
+}
+.v5-concept-node {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 8px 0;
+}
+.v5-concept-node:hover {
+    border-color: var(--teal);
+    background: var(--soft-teal);
+}
+.v5-concept-node > .v5-concept-title,
+.v5-concept-node > .v5-concept-description {
+    display: block;
+}
+.v5-concept-node span {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 4px;
+}
+.v5-centered {
+    text-align: center;
+}
+@media (max-width: 900px) {
+    .v5-three {
+        grid-template-columns: 1fr;
+    }
+}
+@media (max-width: 720px) {
+    .v5-two,
+    .v5-reduction-layout {
+        grid-template-columns: 1fr;
+    }
+    .v5-stage,
+    .v5-scene {
+        padding: 10px;
+    }
+    .v5-step-list {
+        max-height: 250px;
+    }
+}
+.v5-cell-grid {
+    display: grid;
+    gap: 6px;
+    padding: 12px;
+    border-left: 2px solid var(--text);
+    border-right: 2px solid var(--text);
+    border-radius: 9px;
+    overflow: auto;
+    margin: 12px 0;
+}
+.v5-cell-grid > span {
+    display: grid;
+    place-items: center;
+    min-height: 40px;
+    padding: 6px;
+    background: var(--panel);
+    border-radius: 5px;
+}
+.v5-cell-grid .v5-cell-active {
+    background: var(--soft-teal);
+    color: var(--teal);
+    font-weight: 700;
+}
+.brand-mark img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.las-logo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.explore-v5 svg,
+.explore-v5 svg *,
+.coordinate-scene,
+.coordinate-scene *,
+.explore-viewport,
+.explore-viewport * {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-user-drag: none;
+}
+
+.coordinate-scene,
+.explore-viewport {
+    touch-action: none;
+}
+
+.coordinate-scene:active,
+.explore-viewport:active {
+    cursor: grabbing;
+}
+
+.v5-vector-symbol {
+    position: relative;
+    display: inline-block;
+    margin: 0 0.08em;
+    padding-top: 0.45em;
+    line-height: 1;
+    font-style: italic;
+}
+
+.v5-vector-arrow {
+    position: absolute;
+    left: 50%;
+    top: -0.22em;
+    transform: translateX(-50%);
+    font-size: 0.72em;
+    line-height: 1;
+    font-style: normal;
+}
+
+.v5-equation-divider {
+    margin: 0 0.65em;
+    opacity: 0.55;
+}
+
+.v5-concept-title {
+    display: block;
+    line-height: 1.5;
+}
+
+.v5-concept-title .vector-symbol,
+.v5-concept-title .vector-symbol__letter {
+    display: inline-block;
+    width: auto;
+    margin: 0;
+    padding: 0;
+    vertical-align: baseline;
+    font-size: inherit;
+    color: inherit;
+    overflow: visible;
+}
+
+.v5-concept-title .vector-symbol__letter {
+    position: relative;
+    line-height: 1;
+}
+
+.v5-concept-title svg.vector-symbol__accent {
+    position: absolute;
+    display: block;
+    width: 0.6em;
+    height: 0.4em;
+    left: 50%;
+    margin: 0;
+    padding: 0;
+    transform: translateX(-50%);
+    color: inherit;
+}

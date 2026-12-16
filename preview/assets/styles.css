@@ -48,8 +48,27 @@ p { color:var(--muted); margin-bottom:12px; }
 .counter strong { width:28px; text-align:center; color:var(--text); }
 .matrix-scroll { overflow-x:auto; padding:3px; }
 .editor-grid { display:grid; gap:8px; min-width:0; width:100%; }
+
 .editor-grid input { width:100%; min-width:0; height:45px; text-align:center; border:1px solid var(--border); border-radius:7px; background:var(--bg); color:var(--text); font:600 16px/1.2 ui-monospace,Consolas,monospace; }
+
 .editor-grid input[aria-invalid=true] { border:2px solid var(--error); }
+
+.editor-grid input[data-matrix-nav-selected='true'] {
+    outline: 2px solid #60a5fa;
+    outline-offset: 1px;
+    border-color: #60a5fa;
+}
+
+/*
+ * The text is technically selected so typing replaces
+ * the whole value, but we hide the browser's blue
+ * selection rectangle. The cell itself is highlighted instead.
+ */
+.editor-grid input[data-matrix-nav-selected='true']::selection {
+    background: transparent;
+    color: inherit;
+}
+
 .editor-tools { display:flex; gap:8px; flex-wrap:wrap; margin:13px 0 20px; }
 .secondary,.primary,.text-button { border-radius:7px; padding:9px 13px; font-weight:650; display:inline-flex; align-items:center; justify-content:center; gap:8px; font-size:13px; }
 .secondary { background:var(--panel); color:var(--text); border:1px solid var(--border); }

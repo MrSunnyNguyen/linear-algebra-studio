@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Linear Algebra Studio">
+  <rect width="64" height="64" rx="14" fill="#142b49"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M12 52V12M12 52H52" stroke="#9fb5d1" stroke-width="2"/>
+    <path d="M12 32H52M32 12V52" stroke="#9fb5d1" stroke-opacity=".4" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <path d="M12 52L32 52L32 32L12 32Z" stroke="#70a5ff" stroke-width="2" stroke-dasharray="4 4"/>
+    <path d="M12 52L42 47L53 17L23 22Z" fill="#63d9c7" fill-opacity=".18" stroke="#63d9c7" stroke-width="2.6"/>
+    <path d="M12 52L42 47M35 42L42 47L37 54M12 52L23 22M16 27L23 22L27 29" stroke="#63d9c7" stroke-width="3"/>
+  </g>
+</svg>

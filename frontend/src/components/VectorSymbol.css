@@ -1,0 +1,63 @@
+.vector-symbol {
+    display: inline-block;
+    vertical-align: baseline;
+    white-space: nowrap;
+    overflow: visible;
+}
+
+.vector-symbol__letter {
+    position: relative;
+    display: inline-block;
+    vertical-align: baseline;
+    line-height: 1;
+    font-style: italic;
+    overflow: visible;
+}
+
+.vector-symbol__letter > svg.vector-symbol__accent {
+    position: absolute;
+    left: 50%;
+    bottom: 0.78em;
+
+    width: 0.8em;
+    height: 0.28em;
+
+    transform: translateX(-50%);
+
+    overflow: visible;
+    pointer-events: none;
+    user-select: none;
+    color: inherit;
+    background: none;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Short lowercase letters: x, u, v, etc. */
+
+.vector-symbol__letter[data-short='true'] > svg.vector-symbol__accent {
+    bottom: 0.8;
+}
+
+/* Vector symbols with an additional hat. */
+
+.vector-symbol__letter > svg.vector-symbol__accent--hat {
+    height: 0.8;
+}
+
+.vector-symbol sub {
+    font-size: 0.8em;
+    font-style: normal;
+}
+
+.vector-equation {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.18em;
+    flex-wrap: wrap;
+}
+
+.vector-equation__operator {
+    display: inline-block;
+}

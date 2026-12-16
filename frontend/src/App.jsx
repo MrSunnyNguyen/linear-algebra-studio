@@ -4,7 +4,9 @@ import { translations } from './i18n.js';
 import { format, valid } from './api.js';
 import Workspace, { TopicCards } from './Workspace.jsx';
 import { groups } from './catalog.js';
-import ExploreLab from './visualization/ExploreLab.jsx';
+import ExploreLab from './visualization/v5/ExploreV5.jsx';
+import ConceptMap from './visualization/v5/ConceptMap.jsx';
+import Logo from './visualization/v5/Logo.jsx';
 import { formatRowSwap, formatRowScale, formatRowReplacement } from './mathNotation.js';
 
 function Icon({ name }) {
@@ -111,6 +113,179 @@ function Dimension({ label, axis, size, model }) {
 function MatrixEditor({ state, model, t }) {
     const m = state.matrix;
     const invalid = m.some((row) => row.some((v) => !valid(v)));
+
+    /*
+     */
+
+    function moveToCell(currentInput, row, col) {
+        const grid = currentInput.closest('.editor-grid');
+
+        if (!grid) {
+            return;
+        }
+
+        const nextInput = grid.querySelector(`input[data-row="${row}"][data-col="${col}"]`);
+
+        if (!nextInput) {
+            return;
+        }
+
+        // Remove the navigation highlight from every previous cell.
+        grid.querySelectorAll('input[data-matrix-nav-selected="true"]').forEach((input) => {
+            delete input.dataset.matrixNavSelected;
+        });
+
+        nextInput.focus();
+
+        // Mark only the newly entered cell.
+        nextInput.dataset.matrixNavSelected = 'true';
+
+        requestAnimationFrame(() => {
+            nextInput.select();
+        });
+    }
+
+    function handleMatrixKeyDown(event, row, col) {
+        const input = event.currentTarget;
+        const value = input.value ?? '';
+
+        const start = input.selectionStart ?? 0;
+        const end = input.selectionEnd ?? start;
+
+        const rows = m.length;
+        const cols = m[0].length;
+
+        const navSelected = input.dataset.matrixNavSelected === 'true';
+
+        /*
+         * The user has just entered this cell from another cell.
+         * Its value is logically selected.
+         */
+        if (navSelected) {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+
+                delete input.dataset.matrixNavSelected;
+
+                input.setSelectionRange(0, 0);
+                return;
+            }
+
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+
+                delete input.dataset.matrixNavSelected;
+
+                input.setSelectionRange(value.length, value.length);
+                return;
+            }
+
+            if (event.key === 'ArrowUp') {
+                if (row > 0) {
+                    event.preventDefault();
+
+                    moveToCell(input, row - 1, col);
+                }
+
+                return;
+            }
+
+            if (event.key === 'ArrowDown') {
+                if (row < rows - 1) {
+                    event.preventDefault();
+
+                    moveToCell(input, row + 1, col);
+                }
+
+                return;
+            }
+
+            /*
+             * Printable character, Backspace, or Delete:
+             * leave the browser's native selection active.
+             * Typing will replace the entire old value.
+             */
+            if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') {
+                delete input.dataset.matrixNavSelected;
+                return;
+            }
+        }
+
+        /*
+         * LEFT:
+         *
+         * Let the browser move the caret while there are still
+         * characters to the left.
+         *
+         * Only change cells when the caret reaches position 0.
+         */
+        if (event.key === 'ArrowLeft') {
+            if (start !== end) {
+                return;
+            }
+
+            if (start > 0) {
+                return;
+            }
+
+            if (col > 0) {
+                event.preventDefault();
+
+                moveToCell(input, row, col - 1);
+            }
+
+            return;
+        }
+
+        /*
+         * RIGHT:
+         *
+         * Let the browser move the caret through the current value.
+         * Change cells only at the right boundary.
+         */
+        if (event.key === 'ArrowRight') {
+            if (start !== end) {
+                return;
+            }
+
+            if (end < value.length) {
+                return;
+            }
+
+            if (col < cols - 1) {
+                event.preventDefault();
+
+                moveToCell(input, row, col + 1);
+            }
+
+            return;
+        }
+
+        /*
+         * UP / DOWN:
+         * A single-line input has no vertical caret movement,
+         * so these keys navigate directly between matrix rows.
+         */
+        if (event.key === 'ArrowUp') {
+            if (row > 0) {
+                event.preventDefault();
+
+                moveToCell(input, row - 1, col);
+            }
+
+            return;
+        }
+
+        if (event.key === 'ArrowDown') {
+            if (row < rows - 1) {
+                event.preventDefault();
+
+                moveToCell(input, row + 1, col);
+            }
+        }
+    }
+    /*  *    */
+
     return (
         <section className="panel editor">
             <div className="panel-heading">
@@ -139,7 +314,17 @@ function MatrixEditor({ state, model, t }) {
                             <input
                                 key={`${i}-${j}`}
                                 aria-label={`A ${i + 1},${j + 1}`}
+
+                                data-row={i}
+                                data-col={j}
+                                onKeyDown={(event) => handleMatrixKeyDown(event, i, j)}
+
+                                onBlur={(event) => {
+                                    delete event.currentTarget.dataset.matrixNavSelected;
+                                }}
+
                                 aria-invalid={!valid(v)}
+
                                 title={!valid(v) ? t.invalid : undefined}
                                 maxLength="25"
                                 value={v}
@@ -481,7 +666,7 @@ function ProjectStory({ t }) {
                 <div className="author-avatar">MN</div>
 
                 <div>
-                    <strong>Minh Nhat Nguyen</strong>
+                    <strong>Minh Nhat Nguyen (Sunny Nguyen)</strong>
                     <p>{t.creatorRole}</p>
                 </div>
             </div>
@@ -550,7 +735,7 @@ export default function App({ state, model }) {
             <header className="topbar">
                 <div className="brand">
                     <span className="brand-mark">
-                        <Icon name="grid" />
+                        <Logo />
                     </span>
                     <div>
                         <strong>{t.brand}</strong>
@@ -664,6 +849,8 @@ export default function App({ state, model }) {
                                     <p>{t.topicsIntro}</p>
                                 </div>
 
+                                <ConceptMap model={model} lang={state.lang} />
+
                                 <TopicCards model={model} lang={state.lang} />
                             </section>
 
@@ -685,7 +872,7 @@ export default function App({ state, model }) {
                             <h1>{t.about}</h1>
                             <p>{t.aboutText}</p>
                             <p>
-                                Created by: Minh Nhat Nguyen
+                                Created by: Minh Nhat Nguyen (Sunny Nguyen)
                                 <br />
                                 Instructor: Luke Rawlings
                             </p>
@@ -697,7 +884,7 @@ export default function App({ state, model }) {
                         <div>
                             {t.brand} · {t.preview} · {t.exact}
                         </div>
-                        <div>Created by: Minh Nhat Nguyen</div>
+                        <div>Created by: Minh Nhat Nguyen (Sunny Nguyen)</div>
                         <div>Instructor: Luke Rawlings</div>
                     </footer>
                 </main>

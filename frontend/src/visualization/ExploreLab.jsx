@@ -13,6 +13,9 @@ import {
     resultReveal,
     project3
 } from './animation.js';
+
+import VectorSymbol, { VectorText } from '../components/VectorSymbol.jsx';
+
 import { MathMatrix } from '../Learning.jsx';
 const L = (vi, en, vn) => (vi ? vn : en);
 const B = '#2563eb',

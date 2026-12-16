@@ -1,0 +1,39 @@
+{
+    "success": true,
+    "operation": "least-squares",
+    "sections": [
+        {
+            "label": "particular",
+            "kind": "vector",
+            "value": [
+                { "numerator": "7", "denominator": "6" },
+                { "numerator": "1", "denominator": "2" }
+            ]
+        },
+        {
+            "label": "fitted",
+            "kind": "vector",
+            "value": [
+                { "numerator": "7", "denominator": "6" },
+                { "numerator": "5", "denominator": "3" },
+                { "numerator": "13", "denominator": "6" }
+            ]
+        },
+        {
+            "label": "residual",
+            "kind": "vector",
+            "value": [
+                { "numerator": "-1", "denominator": "6" },
+                { "numerator": "1", "denominator": "3" },
+                { "numerator": "-1", "denominator": "6" }
+            ]
+        },
+        {
+            "label": "squaredError",
+            "kind": "rational",
+            "value": { "numerator": "1", "denominator": "6" }
+        },
+        { "label": "kernel", "kind": "basis", "value": [] }
+    ],
+    "trace": "Normal equations: (A^T A)x = A^T b\n[ 3  3  ]\n[ 3  5  ]\nRight-hand side: [5, 6]\n\n========== RREF ==========\nInitial matrix:\n[ 3  3  |  5  ]\n[ 3  5  |  6  ]\n\nR0 = R0 / 3\n[ 1  1  |  5/3  ]\n[ 3  5  |  6  ]\n\nR1 = R1 - (3)R0\n[ 1  1  |  5/3  ]\n[ 0  2  |  1  ]\n\nR1 = R1 / 2\n[ 1  1  |  5/3  ]\n[ 0  1  |  1/2  ]\n\nR0 = R0 - (1)R1\n[ 1  0  |  7/6  ]\n[ 0  1  |  1/2  ]\n\n========== REDUCED COEFFICIENT BLOCK ==========\n[ 1  0  |  7/6  ]\n[ 0  1  |  1/2  ]\nWith free variables zero: x1 = 7/6\nWith free variables zero: x2 = 1/2\nGeneral solution = particular + linear combination of kernel basis []\n"
+}

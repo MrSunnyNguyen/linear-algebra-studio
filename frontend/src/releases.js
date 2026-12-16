@@ -1,8 +1,8 @@
-export const CURRENT_VERSION = '0.4.1';
+export const CURRENT_VERSION = '0.5';
 
 export const releases = [
     {
-        version: '0.4.1',
+        version: '0.5',
         title: {
             en: 'A Better Learning Experience',
             vi: 'Trải nghiệm học tập tốt hơn'

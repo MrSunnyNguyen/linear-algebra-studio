@@ -22,6 +22,65 @@ const G = [
 ];
 const u = [['1', '2']];
 const v = [['3', '4']];
+
+const vectorFormulas = {
+    'vector-add': '@v(u) + @v(v)',
+
+    'vector-subtract': '@v(u) - @v(v)',
+
+    'vector-scale': 'k@v(u)',
+
+    'vector-equal': '@v(u) = @v(v)',
+
+    dot: '@v(u) \u00B7 @v(v) = \u03A3 u\u1D62v\u1D62',
+
+    cross: '@v(u) \u00D7 @v(v)',
+
+    solve: 'A@v(x) = @v(b)',
+
+    'least-squares': 'A\u1D40A@vh(x) = A\u1D40@v(b)',
+
+    'null-space': 'A@v(x) = @v(0)',
+
+    'left-null-space': 'A\u1D40@v(y) = @v(0)',
+
+    basis: 'span(@v(v,1), ..., @v(v,k))',
+
+    independence: 'A@v(c) = @v(0)',
+
+    span: 'A@v(c) = @v(b)',
+
+    transform: 'T(@v(v)) = A@v(v)',
+
+    eigen: 'A@v(v) = \u03BB@v(v)',
+
+    eigenspace: '(A - \u03BBI)@v(v) = @v(0)',
+
+    compose: '(T \u2218 S)(@v(v)) = AB@v(v)'
+};
+
+export function operationTitle(op, lang) {
+    if (op.id === 'solve') {
+        return lang === 'vi' ? 'Giải A@v(x) = @v(b)' : 'Solve A@v(x) = @v(b)';
+    }
+
+    return op[lang];
+}
+
+export function operationReason(op, lang) {
+    const text = lang === 'vi' ? op.whyVi : op.whyEn;
+
+    if (op.id === 'solve') {
+        return text.replace('[A | b]', '[A | @v(b)]');
+    }
+
+    if (op.id === 'independence') {
+        return text.replace('Ac = 0', 'A@v(c) = @v(0)');
+    }
+
+    return text;
+}
+
 const entry = (
     id,
     group,
@@ -35,7 +94,21 @@ const entry = (
     scalar = null,
     vector = false,
     secondVector = false
-) => ({ id, group, en, vi, formula, whyEn, whyVi, matrix, second, scalar, vector, secondVector });
+) => ({
+    id,
+    group,
+    en,
+    vi,
+    formula: vectorFormulas[id] ?? formula,
+    whyEn,
+    whyVi,
+    matrix,
+    second,
+    scalar,
+    vector,
+    secondVector
+});
+
 export const operations = [
     entry(
         'add',

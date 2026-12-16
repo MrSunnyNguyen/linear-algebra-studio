@@ -1,10 +1,12 @@
 import React from 'react';
 import { format, rationalValue } from './api.js';
-import { groups, operations, labels } from './catalog.js';
-import {
-    formatMathNotation,
-    formatRowTrace
-} from './mathNotation.js';
+
+import { groups, operations, labels, operationReason } from './catalog.js';
+
+import { formatMathNotation, formatRowTrace } from './mathNotation.js';
+import VectorSymbol, { VectorText } from './components/VectorSymbol.jsx';
+
+import SvgVectorLabel, { vectorLabelNotation } from './components/SvgVectorLabel.jsx';
 
 const local = (vi, en, vn) => (vi ? vn : en);
 const asText = (v) => (typeof v === 'object' ? format(v) : String(v));
@@ -52,7 +54,13 @@ export function MathLine({ value }) {
                     );
                 }
 
-                return <span key={i}>{x.replace(/\*/g, ' × ').replace(/<->/g, ' ↔ ')}</span>;
+                return (
+                    <span key={i}>
+                        <VectorText
+                            value={x.replace(/\*/g, ' \u00D7 ').replace(/<->/g, ' \u2194 ')}
+                        />
+                    </span>
+                );
             })}
         </span>
     );
@@ -72,7 +80,7 @@ export function MathMatrix({ rows, divider = -1, step = null }) {
                     r.map((v, j) => (
                         <span
                             key={`${i}-${j}`}
-                            className={`${j === divider ? 'aug-divider ' : ''}${step && i === step.targetRow ? 'math-changed ' : ''}${step && j === step.pivotColumn && i === (step.operation === 'REPLACE' ? step.sourceRow : step.targetRow) ? 'math-pivot' : ''}`}
+                            className={`${j === divider ? 'aug-divider ' : ''}${step && (i === step.targetRow || (step.operation === 'SWAP' && i === step.sourceRow)) ? 'math-changed ' : ''}${step && j === step.pivotColumn && i === (step.operation === 'REPLACE' ? step.sourceRow : step.targetRow) ? 'math-pivot' : ''}`}
                         >
                             <Fraction value={v} />
                         </span>
@@ -92,7 +100,8 @@ export function AnswerDisplay({ section, vi }) {
                 {value.map((v, i) => (
                     <div key={i}>
                         <span className="math-line">
-                            v<sub>{i + 1}</sub> ={' '}
+                            <VectorSymbol subscript={i + 1}>v</VectorSymbol>
+                            {' = '}
                         </span>
                         <MathMatrix rows={v.map((x) => [x])} />
                     </div>
@@ -142,15 +151,12 @@ export function TracePaper({ trace, vi }) {
 
         line = formatRowTrace(line);
 
-        if (/^Column \d+:/.test(line)){
-            line = line.replace(
-                /^Column (\d+):/, 
-                (_, i) => `Column ${Number(i) + 1}:`
-            );
+        if (/^Column \d+:/.test(line)) {
+            line = line.replace(/^Column (\d+):/, (_, i) => `Column ${Number(i) + 1}:`);
         }
-            
+
         const match = line.match(/^\[\s*([-\d/\s|]+)\]$/);
-        
+
         if (match) {
             flushLines();
             const tokens = match[1].trim().split(/\s+/);
@@ -246,16 +252,20 @@ export function WorkedSolution({ op, state, lang }) {
             (v, i) =>
                 `w${i + 1} = ${op.id === 'transform' ? a[i].map((x, j) => `(${x}) × (${b[0][j]})`).join(' + ') : op.id === 'vector-scale' ? `(${state.scalar}) × (${a[0][i]})` : `(${a[0][i]}) ${op.id === 'vector-add' ? '+' : '−'} (${b[0][i]})`} = ${format(v)}`
         );
-    } else if (op.id === 'cross')
+    } else if (op.id === 'cross') {
         equations = answer.value.map((v, i) => {
             const j = (i + 1) % 3,
                 k = (i + 2) % 3;
             return `w${i + 1} = (${a[0][j]}) × (${b[0][k]}) − (${a[0][k]}) × (${b[0][j]}) = ${format(v)}`;
         });
-    else if (op.id === 'dot')
+    } else if (op.id === 'dot') {
         equations = [
-            `u · v = ${a[0].map((x, i) => `(${x}) × (${b[0][i]})`).join(' + ')} = ${format(answer.value)}`
+            `@v(u) \u00B7 @v(v) = ${a[0]
+                .map((x, i) => `(${x}) \u00D7 (${b[0][i]})`)
+                .join(' + ')} = ${format(answer.value)}`
         ];
+    }
+
     return (
         <section id="worked-solution" className="panel worked-paper">
             <span className="section-kicker">03 / {local(vi, 'WORKED SOLUTION', 'LỜI GIẢI')}</span>
@@ -267,11 +277,13 @@ export function WorkedSolution({ op, state, lang }) {
                     <div className="given-math">
                         <div>
                             <span className="math-line">
-                                {op.id.startsWith('polynomial') && op.vector
-                                    ? 'p'
-                                    : op.vector
-                                      ? 'u'
-                                      : 'A'}{' '}
+                                {op.id.startsWith('polynomial') && op.vector ? (
+                                    'p'
+                                ) : op.vector ? (
+                                    <VectorSymbol>u</VectorSymbol>
+                                ) : (
+                                    'A'
+                                )}{' '}
                                 =
                             </span>
                             <MathMatrix rows={a} />
@@ -279,15 +291,21 @@ export function WorkedSolution({ op, state, lang }) {
                         {b && (
                             <div>
                                 <span className="math-line">
-                                    {op.id.startsWith('row-')
-                                        ? 'i, j'
-                                        : op.id === 'polynomial'
-                                          ? 'q'
-                                          : op.secondVector
-                                            ? ['solve', 'least-squares', 'span'].includes(op.id)
-                                                ? 'b'
-                                                : 'v'
-                                            : 'B'}{' '}
+                                    {op.id.startsWith('row-') ? (
+                                        'i, j'
+                                    ) : op.id === 'polynomial' ? (
+                                        'q'
+                                    ) : op.id === 'abstract-map' ? (
+                                        '[p]'
+                                    ) : op.secondVector ? (
+                                        ['solve', 'least-squares', 'span'].includes(op.id) ? (
+                                            <VectorSymbol>b</VectorSymbol>
+                                        ) : (
+                                            <VectorSymbol>v</VectorSymbol>
+                                        )
+                                    ) : (
+                                        'B'
+                                    )}{' '}
                                     =
                                 </span>
                                 <MathMatrix rows={b} />
@@ -309,7 +327,9 @@ export function WorkedSolution({ op, state, lang }) {
                     <div className="formula">
                         <MathLine value={op.formula} />
                     </div>
-                    <p>{vi ? op.whyVi : op.whyEn}</p>
+                    <p>
+                        <VectorText value={operationReason(op, lang)} />
+                    </p>
                 </div>
             </article>
             {(equations.length > 0 || r.trace) && (
@@ -520,14 +540,14 @@ function Arrows({ items, vi, gridMatrix }) {
                             markerEnd={`url(#arrow-${i % 6})`}
                         />
                         <circle cx={px(d.p[0])} cy={py(d.p[1])} r="3" fill={colors[i % 6]} />
-                        <text
+
+                        <SvgVectorLabel
                             x={px(d.p[0]) + 5}
                             y={py(d.p[1]) - 6 - (i % 3) * 10}
                             fontSize="11"
                             fill={colors[i % 6]}
-                        >
-                            {d.name}
-                        </text>
+                            value={d.name}
+                        />
                     </g>
                 ))}
             </svg>
@@ -535,7 +555,8 @@ function Arrows({ items, vi, gridMatrix }) {
                 {data.map((d, i) => (
                     <div key={i}>
                         <i style={{ background: colors[i % 6] }} />
-                        {d.name} = ({d.v.map(asText).join(', ')})
+                        <VectorText value={vectorLabelNotation(d.name)} />
+                        {' = '}({d.v.map(asText).join(', ')})
                     </div>
                 ))}
             </div>
@@ -742,7 +763,9 @@ export function VisualResult({ op, state, vi }) {
             <div className="section-kicker">
                 {local(vi, 'VISUAL INTERPRETATION', 'DIỄN GIẢI TRỰC QUAN')}
             </div>
-            <p>{vi ? op.whyVi : op.whyEn}</p>
+            <p>
+                <VectorText value={operationReason(op, lang)} />
+            </p>
             {polynomial ? (
                 <PolynomialPlot
                     a={a}
@@ -751,7 +774,7 @@ export function VisualResult({ op, state, vi }) {
                     vi={vi}
                 />
             ) : null}
-            {['solve', 'least-squares'].includes(op.id) && <SystemPlot a={a} b={b} vi={vi} />}
+            {op.id === 'solve' && <SystemPlot a={a} b={b} vi={vi} />}
             {vectorGeometry &&
                 [2, 3].map((dim) => {
                     const vs = vectors.filter((x) => x.v.length === dim);

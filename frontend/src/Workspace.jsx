@@ -1,8 +1,12 @@
 import React from 'react';
-import { AnswerDisplay, WorkedSolution, VisualResult } from './Learning.jsx';
-import { operations, groups, labels } from './catalog.js';
+import { AnswerDisplay, WorkedSolution, VisualResult, MathLine } from './Learning.jsx';
+
+import { operations, groups, labels, operationTitle, operationReason } from './catalog.js';
+
 import { rationalValue, format, valid } from './api.js';
-import ExploreLab from './visualization/ExploreLab.jsx';
+import ExploreLab from './visualization/v5/ExploreV5.jsx';
+
+import VectorSymbol, { VectorText } from './components/VectorSymbol.jsx';
 
 const clone = (m) => m && m.map((row) => [...row]);
 const pack = (m) => m.map((row) => row.map(rationalValue));
@@ -19,10 +23,157 @@ function Editor({ name, matrix, vector, change, vi }) {
                 : matrix.map((row) => (delta > 0 ? [...row, '0'] : row.slice(0, -1)))
         );
     }
+
+    function moveToCell(currentInput, row, col) {
+        const grid = currentInput.closest('.editor-grid');
+
+        if (!grid) {
+            return;
+        }
+
+        const nextInput = grid.querySelector(`input[data-row="${row}"][data-col="${col}"]`);
+
+        if (!nextInput) {
+            return;
+        }
+
+        // Remove the old highlight first.
+        grid.querySelectorAll('input[data-matrix-nav-selected="true"]').forEach((input) => {
+            delete input.dataset.matrixNavSelected;
+        });
+
+        nextInput.focus();
+
+        // Highlight the newly entered cell.
+        nextInput.dataset.matrixNavSelected = 'true';
+
+        requestAnimationFrame(() => {
+            nextInput.select();
+        });
+    }
+
+    function handleMatrixKeyDown(event, row, col) {
+        const input = event.currentTarget;
+        const value = input.value ?? '';
+
+        const start = input.selectionStart ?? 0;
+        const end = input.selectionEnd ?? start;
+
+        const rows = matrix.length;
+        const cols = matrix[0].length;
+
+        const navSelected = input.dataset.matrixNavSelected === 'true';
+
+        // The user has just entered this cell from another cell.
+        if (navSelected) {
+            if (event.key === 'ArrowLeft') {
+                event.preventDefault();
+
+                delete input.dataset.matrixNavSelected;
+
+                input.setSelectionRange(0, 0);
+                return;
+            }
+
+            if (event.key === 'ArrowRight') {
+                event.preventDefault();
+
+                delete input.dataset.matrixNavSelected;
+
+                input.setSelectionRange(value.length, value.length);
+                return;
+            }
+
+            if (event.key === 'ArrowUp') {
+                if (row > 0) {
+                    event.preventDefault();
+                    moveToCell(input, row - 1, col);
+                }
+
+                return;
+            }
+
+            if (event.key === 'ArrowDown') {
+                if (row < rows - 1) {
+                    event.preventDefault();
+                    moveToCell(input, row + 1, col);
+                }
+
+                return;
+            }
+
+            // Typing replaces the whole selected cell value.
+            if (event.key.length === 1 || event.key === 'Backspace' || event.key === 'Delete') {
+                delete input.dataset.matrixNavSelected;
+                return;
+            }
+        }
+
+        // LEFT: move through characters first.
+        if (event.key === 'ArrowLeft') {
+            if (start !== end) {
+                return;
+            }
+
+            if (start > 0) {
+                return;
+            }
+
+            if (col > 0) {
+                event.preventDefault();
+                moveToCell(input, row, col - 1);
+            }
+
+            return;
+        }
+
+        // RIGHT: move through characters first.
+        if (event.key === 'ArrowRight') {
+            if (start !== end) {
+                return;
+            }
+
+            if (end < value.length) {
+                return;
+            }
+
+            if (col < cols - 1) {
+                event.preventDefault();
+                moveToCell(input, row, col + 1);
+            }
+
+            return;
+        }
+
+        // UP/DOWN change rows immediately.
+        if (event.key === 'ArrowUp') {
+            if (row > 0) {
+                event.preventDefault();
+                moveToCell(input, row - 1, col);
+            }
+
+            return;
+        }
+
+        if (event.key === 'ArrowDown') {
+            if (row < rows - 1) {
+                event.preventDefault();
+                moveToCell(input, row + 1, col);
+            }
+        }
+    }
+
     return (
         <div className="sub-editor">
             <div className="panel-heading">
-                <strong>{name}</strong>
+                <strong>
+                    {vector && ['u', 'v', 'b', 'x'].includes(name) ? (
+                        <VectorSymbol>{name}</VectorSymbol>
+                    ) : (
+                        name
+                    )}
+                </strong>
+
                 <span className="dimension-label">
                     {matrix.length} × {matrix[0].length}
                 </span>
@@ -72,9 +223,15 @@ function Editor({ name, matrix, vector, change, vi }) {
                             <input
                                 key={`${i}-${j}`}
                                 aria-label={`${name} ${i + 1},${j + 1}`}
+                                data-row={i}
+                                data-col={j}
                                 maxLength={24}
                                 aria-invalid={!valid(value)}
                                 value={value}
+                                onKeyDown={(event) => handleMatrixKeyDown(event, i, j)}
+                                onBlur={(event) => {
+                                    delete event.currentTarget.dataset.matrixNavSelected;
+                                }}
                                 onChange={(e) =>
                                     change(
                                         matrix.map((r, ri) =>
@@ -179,6 +336,7 @@ export default class Workspace extends React.Component {
                             : 'Compute with the original Java library and exact fractions.'}
                     </p>
                 </div>
+
                 <div className="operation-tabs">
                     {operations
                         .filter((o) => o.group === page)
@@ -188,14 +346,17 @@ export default class Workspace extends React.Component {
                                 className={o.id === s.id ? 'selected' : ''}
                                 onClick={() => this.choose(o.id)}
                             >
-                                {o[lang]}
+                                <VectorText value={operationTitle(o, lang)} />
                             </button>
                         ))}
                 </div>
+
                 <div className="calculator-layout">
                     <section className="panel">
                         <span className="section-kicker">01 / {vi ? 'Dữ liệu' : 'Inputs'}</span>
-                        <h2>{op[lang]}</h2>
+                        <h2>
+                            <VectorText value={operationTitle(op, lang)} />
+                        </h2>
                         <p className="muted">{t.inputHint}</p>
                         <Editor
                             name={
@@ -205,6 +366,7 @@ export default class Workspace extends React.Component {
                                       ? 'u'
                                       : 'A'
                             }
+
                             matrix={s.matrix}
                             vector={op.vector}
                             vi={vi}
@@ -255,13 +417,19 @@ export default class Workspace extends React.Component {
                         {s.second && (
                             <Editor
                                 name={
-                                    op.id === 'polynomial'
-                                        ? 'q'
-                                        : op.secondVector
-                                          ? ['solve', 'least-squares', 'span'].includes(op.id)
-                                              ? 'b'
-                                              : 'v'
-                                          : 'B'
+                                    op.id.startsWith('row-')
+                                        ? vi
+                                            ? 'Chi so hang'
+                                            : 'Row indices'
+                                        : op.id === 'polynomial'
+                                          ? 'q'
+                                          : op.id === 'abstract-map'
+                                            ? '[p]'
+                                            : op.secondVector
+                                              ? ['solve', 'least-squares', 'span'].includes(op.id)
+                                                  ? 'b'
+                                                  : 'v'
+                                              : 'B'
                                 }
                                 matrix={s.second}
                                 vector={op.secondVector}
@@ -343,7 +511,7 @@ export default class Workspace extends React.Component {
                                         <AnswerDisplay section={section} vi={vi} />
                                     </div>
                                 ))}
-                                <VisualResult op={op} state={s} vi={vi} />
+                                {mode !== 'explore' && <VisualResult op={op} state={s} vi={vi} />}
                             </div>
                         ) : (
                             <p className="empty">{t.waiting}</p>
@@ -369,8 +537,12 @@ export default class Workspace extends React.Component {
                 ) : (
                     <section className="panel concept">
                         <h2>{vi ? 'Công thức & ý nghĩa' : 'Formula & reasoning'}</h2>
-                        <div className="formula">{op.formula}</div>
-                        <p>{vi ? op.whyVi : op.whyEn}</p>
+                        <div className="formula">
+                            <MathLine value={op.formula} />
+                        </div>
+                        <p>
+                            <VectorText value={operationReason(op, lang)} />
+                        </p>
                     </section>
                 )}
             </div>

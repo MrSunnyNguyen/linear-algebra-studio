@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://linear-algebra-studio-jet6.onrender.com/sitemap.xml

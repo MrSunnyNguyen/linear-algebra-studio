@@ -7,7 +7,10 @@ import { groups } from './catalog.js';
 import ExploreLab from './visualization/v5/ExploreV5.jsx';
 import ConceptMap from './visualization/v5/ConceptMap.jsx';
 import Logo from './visualization/v5/Logo.jsx';
+import SecretCountdown from './components/SecretCountdown.jsx';
+import BackToTop from './components/BackToTop.jsx';
 import { formatRowSwap, formatRowScale, formatRowReplacement } from './mathNotation.js';
+import AboutRelease from './components/AboutRelease.jsx';
 
 function Icon({ name }) {
     const paths = {
@@ -684,7 +687,7 @@ function Settings({ state, model, t }) {
             <div className="panel-heading">
                 <h2>{t.settings}</h2>
                 <button
-                    className="text-button"
+                    className="text-button settings-close"
                     onClick={() => model.settings(false)}
                     aria-label={t.close}
                 >
@@ -843,6 +846,8 @@ export default function App({ state, model }) {
                         <div className="home-page">
                             <Overview t={t} model={model} />
 
+                            <SecretCountdown lang={state.lang} />
+
                             <section className="home-topics">
                                 <div className="page-heading">
                                     <h2>{t.topicsTitle}</h2>
@@ -869,15 +874,7 @@ export default function App({ state, model }) {
                         />
                     ) : (
                         <section className="panel about">
-                            <h1>{t.about}</h1>
-                            <p>{t.aboutText}</p>
-                            <p>
-                                Created by: Minh Nhat Nguyen (Sunny Nguyen)
-                                <br />
-                                Instructor: Luke Rawlings
-                            </p>
-                            <h2>{t.roadmap}</h2>
-                            <p>{t.roadmapText}</p>
+                            <AboutRelease lang={state.lang} />
                         </section>
                     )}
                     <footer>
@@ -889,6 +886,7 @@ export default function App({ state, model }) {
                     </footer>
                 </main>
             </div>
+            <BackToTop lang={state.lang} />
         </div>
     );
 }

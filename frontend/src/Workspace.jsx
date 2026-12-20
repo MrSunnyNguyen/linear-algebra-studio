@@ -6,6 +6,8 @@ import { operations, groups, labels, operationTitle, operationReason } from './c
 import { rationalValue, format, valid } from './api.js';
 import ExploreLab from './visualization/v5/ExploreV5.jsx';
 
+import MatrixComparison from './components/MatrixComparison.jsx';
+
 import VectorSymbol, { VectorText } from './components/VectorSymbol.jsx';
 
 const clone = (m) => m && m.map((row) => [...row]);
@@ -259,6 +261,7 @@ export default class Workspace extends React.Component {
                 operations.find((op) => op.group === props.page)
         );
     }
+
     initial(op) {
         return {
             id: op.id,
@@ -267,24 +270,86 @@ export default class Workspace extends React.Component {
             scalar: op.scalar,
             result: null,
             error: '',
-            busy: false
+            busy: false,
+            comparisonOriginal: null
         };
     }
+
     componentWillUnmount() {
         this.generation++;
     }
+
     choose(id) {
         this.generation++;
         this.setState(this.initial(operations.find((op) => op.id === id)));
     }
+
     edit(update) {
         this.generation++;
-        this.setState({ ...update, result: null, error: '', busy: false });
+
+        this.setState({
+            ...update,
+            result: null,
+            error: '',
+            busy: false,
+            comparisonOriginal: null
+        });
     }
+
+    changeComparison(action) {
+        const s = this.state;
+
+        if (s.id !== 'matrix-equal' || s.busy || !s.comparisonOriginal) {
+            return;
+        }
+
+        let matrix = clone(s.matrix);
+        let second = clone(s.second);
+
+        if (action === 'copy-b-to-a') {
+            matrix = clone(s.second);
+        } else if (action === 'copy-a-to-b') {
+            second = clone(s.matrix);
+        } else if (action === 'original') {
+            matrix = clone(s.comparisonOriginal.matrix);
+            second = clone(s.comparisonOriginal.second);
+        } else {
+            return;
+        }
+
+        this.generation++;
+
+        this.setState(
+            {
+                matrix,
+                second,
+                result: null,
+                error: '',
+                busy: false
+            },
+            () => this.run()
+        );
+    }
+
     async run() {
         const state = this.state;
         const token = ++this.generation;
-        this.setState({ busy: true, error: '', result: null });
+
+        const comparisonOriginal =
+            state.id === 'matrix-equal'
+                ? state.comparisonOriginal || {
+                      matrix: clone(state.matrix),
+                      second: clone(state.second)
+                  }
+                : null;
+
+        this.setState({
+            busy: true,
+            error: '',
+            result: null,
+            comparisonOriginal
+        });
+
         try {
             const body = { matrix: pack(state.matrix) };
             if (state.second) body.second = pack(state.second);
@@ -484,7 +549,7 @@ export default class Workspace extends React.Component {
                         >
                             {s.busy ? t.calculating : t.calculate} →
                         </button>
-                        {mode === 'explore' && !s.result && !s.busy && (
+                        {mode === 'explore' && s.id !== 'matrix-equal' && !s.result && !s.busy && (
                             <p className="notice">
                                 {vi
                                     ? 'Bấm Tính toán để mở animation từ dữ liệu này.'
@@ -511,14 +576,16 @@ export default class Workspace extends React.Component {
                                         <AnswerDisplay section={section} vi={vi} />
                                     </div>
                                 ))}
-                                {mode !== 'explore' && <VisualResult op={op} state={s} vi={vi} />}
+                                {mode !== 'explore' && s.id !== 'matrix-equal' && (
+                                    <VisualResult op={op} state={s} vi={vi} />
+                                )}
                             </div>
                         ) : (
                             <p className="empty">{t.waiting}</p>
                         )}
                     </section>
                 </div>
-                {mode === 'explore' && s.result && (
+                {mode === 'explore' && s.result && s.id !== 'matrix-equal' && (
                     <ExploreLab
                         op={op}
                         state={s}
@@ -532,6 +599,17 @@ export default class Workspace extends React.Component {
                         }}
                     />
                 )}
+
+                {s.id === 'matrix-equal' && s.comparisonOriginal && (
+                    <MatrixComparison
+                        a={s.matrix}
+                        b={s.second}
+                        vi={vi}
+                        busy={s.busy}
+                        onAction={(action) => this.changeComparison(action)}
+                    />
+                )}
+
                 {s.result ? (
                     <WorkedSolution op={op} state={s} lang={lang} />
                 ) : (

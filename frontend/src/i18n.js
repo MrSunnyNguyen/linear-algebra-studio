@@ -25,7 +25,7 @@ export const translations = {
         title: 'Row reduction',
 
         intro: 'Learn how elementary row operations reveal the structure of a matrix.',
-        exact: 'Exact rational engine',
+        exact: 'Support calculating exact rational engine',
         input: 'Matrix A',
         inputHint: 'Enter integers, decimals or fractions, such as 1/3.',
         rows: 'Rows',
@@ -125,7 +125,7 @@ export const translations = {
         /// Catalog updating
         changelog: "What's New",
         changelogKicker: 'Development history',
-        changelogTitle: 'The journey so far',
+        changelogTitle: "My website's journey so far",
         changelogIntro:
             'From a small Java library to an interactive learning platform. Every release is another step forward.',
         latestRelease: 'Latest release',
@@ -162,7 +162,7 @@ export const translations = {
         eyebrow: 'MA TRẬN / PHÉP KHỬ',
         title: 'Khử hàng ma trận',
         intro: 'Tìm hiểu cách các phép biến đổi hàng làm rõ cấu trúc của ma trận.',
-        exact: 'Tính toán hữu tỉ chính xác',
+        exact: 'Công cụ hỗ trợ tính toán các con số hữu tỉ một cách chính xác',
         input: 'Ma trận A',
         inputHint: 'Nhập số nguyên, số thập phân hoặc phân số, ví dụ 1/3.',
         rows: 'Hàng',

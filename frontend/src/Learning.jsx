@@ -713,6 +713,8 @@ function SystemPlot({ a, b, vi }) {
     );
 }
 export function VisualResult({ op, state, vi }) {
+    const lang = vi ? 'vi' : 'en';
+
     const r = state.result;
     if (!r) return null;
     const { matrix: a, second: b } = state;
@@ -894,7 +896,7 @@ export function Lessons({ lang, model }) {
                         'Các phép hàng sơ cấp bảo toàn tính tương đương hàng. REF tìm trụ; RREF còn khử phía trên trụ.'
                     )}
                 </p>
-                <MathLine value="R₂ ← R₂ − kR₁" />
+                <MathLine value="kR₁ + R₂ → R₂ (k ∈ ℝ)" />
                 <button className="secondary" onClick={() => model.navigate('reduction')}>
                     {local(vi, 'Open calculator', 'Mở công cụ')}
                 </button>

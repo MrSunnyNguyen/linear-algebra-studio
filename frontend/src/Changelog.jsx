@@ -1,19 +1,46 @@
-import React from 'react';
+import React, { useRef } from 'react';
+
+import AboutRelease from './components/AboutRelease.jsx';
 
 import { CURRENT_VERSION, releases, upcomingRelease } from './releases.js';
 
 export default function Changelog({ lang }) {
     const vi = lang === 'vi';
 
+    const upcomingRef = useRef(null);
+
+    function scrollToUpcoming() {
+        upcomingRef.current?.scrollIntoView({
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'instant'
+                : 'smooth',
+            block: 'start'
+        });
+    }
+
     return (
         <section className="changelog">
-            {/* Page heading */}
-            <div className="page-heading">
-                <span className="section-kicker">
-                    {vi ? 'LỊCH SỬ PHÁT TRIỂN' : 'DEVELOPMENT HISTORY'}
-                </span>
+            <div className="page-heading changelog-heading">
+                <h1>{vi ? 'Hành trình phát triển của website' : "My website's journey so far"}</h1>
 
-                <h1>{vi ? 'Hành trình phát triển' : 'The journey so far'}</h1>
+                <button type="button" className="changelog-jump-button" onClick={scrollToUpcoming}>
+                    <span>{vi ? 'Xem bản cập nhật sắp tới' : "Jump to What's Next"}</span>
+
+                    <svg
+                        width="18"
+                        height="18"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        aria-hidden="true"
+                    >
+                        <path d="M12 5v14" />
+                        <path d="m5 12 7 7 7-7" />
+                    </svg>
+                </button>
             </div>
 
             {/* Historical releases */}
@@ -48,8 +75,7 @@ export default function Changelog({ lang }) {
                 ))}
             </div>
 
-            {/* Upcoming release */}
-            <article className="panel upcoming-release">
+            <article ref={upcomingRef} className="panel upcoming-release">
                 <span className="section-kicker">{vi ? 'SẮP RA MẮT' : "WHAT'S NEXT"}</span>
 
                 <h2>

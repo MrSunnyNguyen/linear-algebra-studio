@@ -3,26 +3,74 @@ export const CURRENT_VERSION = '0.5';
 export const releases = [
     {
         version: '0.5',
+
         title: {
-            en: 'A Better Learning Experience',
-            vi: 'Trải nghiệm học tập tốt hơn'
+            en: 'Mathematics in Motion',
+            vi: 'Toán học trong chuyển động'
         },
+
         changes: {
             en: [
-                'Rewritten bilingual homepage introduction.',
-                'Added the story behind the project.',
-                'Redesigned the Overview page.',
-                'Added version history.',
-                'Improved source code readability.',
-                'Fixed syntax and formatting issues.'
+                'Redesigned the interactive mathematical visualization system.',
+                'Introduced animated algebraic transformations and step-by-step playback.',
+                'Improved interactive 2D and 3D coordinate systems with zoom, pan and rotation.',
+                'Expanded geometric visualizations for vectors, linear transformations and eigenanalysis.',
+                'Improved visual explanations for matrix operations and abstract vector spaces.',
+                'Introduced an interactive Matrix Comparison Lab.',
+                'Improved mathematical notation, including vector arrows and elementary row operations.',
+                'Added intuitive keyboard navigation across matrix input fields.',
+                'Improved consistency between Study Mode and Explore Mode.',
+                'Redesigned the Linear Algebra Studio logo.',
+                'Fixed calculation display and visualization issues.',
+                'Introduced a mysterious countdown to an upcoming surprising event.',
+                'Improved website navigation with quick-jump and floating Back to Top buttons.',
+                'Restored missing release entries and refined the version history layout.',
+                'Improved accessibility and usability across the interface.'
             ],
+
             vi: [
-                'Viết lại phần giới thiệu song ngữ.',
+                'Thiết kế lại hệ thống trực quan hóa toán học tương tác.',
+                'Bổ sung animation biến đổi đại số và trình phát từng bước.',
+                'Cải thiện hệ tọa độ 2D và 3D với khả năng thu phóng, di chuyển và xoay.',
+                'Mở rộng trực quan hóa hình học cho vector, phép biến đổi tuyến tính và phân tích trị riêng.',
+                'Cải thiện giải thích trực quan cho các phép toán ma trận và không gian vector trừu tượng.',
+                'Ra mắt công cụ so sánh ma trận tương tác.',
+                'Hoàn thiện ký hiệu toán học, bao gồm mũi tên vector và phép biến đổi hàng sơ cấp.',
+                'Bổ sung điều hướng bằng bàn phím giữa các ô nhập ma trận.',
+                'Cải thiện tính nhất quán giữa Study Mode và Explore Mode.',
+                'Thiết kế lại logo Linear Algebra Studio.',
+                'Sửa lỗi hiển thị kết quả tính toán và trực quan hóa.',
+                'Cập nhật đồng hồ đếm ngược đến một sự kiện bất ngờ.',
+                'Cải thiện điều hướng website với nút chuyển nhanh và nút nổi quay về đầu trang.',
+                'Khôi phục các phiên bản còn thiếu và hoàn thiện giao diện lịch sử phát triển.',
+                'Cải thiện khả năng tiếp cận và trải nghiệm sử dụng trên toàn bộ giao diện.'
+            ]
+        }
+    },
+
+    {
+        version: '0.4.1',
+
+        title: {
+            en: 'Refining the Studio',
+            vi: 'Hoàn thiện không gian học tập'
+        },
+
+        changes: {
+            en: [
+                'Improved the bilingual homepage introduction.',
+                'Expanded the story behind the project.',
+                'Introduced the version history and development roadmap.',
+                'Refined mathematical notation and row operation formatting.',
+                'Improved interface consistency and source code readability.'
+            ],
+
+            vi: [
+                'Cải thiện phần giới thiệu song ngữ trên trang chủ.',
                 'Bổ sung câu chuyện đằng sau dự án.',
-                'Thiết kế lại trang tổng quan.',
-                'Bổ sung lịch sử cập nhật phiên bản.',
-                'Cải thiện khả năng đọc mã nguồn.',
-                'Sửa các lỗi cú pháp và định dạng code.'
+                'Giới thiệu lịch sử phiên bản và lộ trình phát triển.',
+                'Hoàn thiện ký hiệu toán học và cách trình bày phép biến đổi hàng.',
+                'Cải thiện tính nhất quán của giao diện và khả năng đọc mã nguồn.'
             ]
         }
     },
@@ -30,8 +78,8 @@ export const releases = [
     {
         version: '0.4',
         title: {
-            en: 'The Interactive Studio',
-            vi: 'Không gian học tập tương tác'
+            en: 'The Interactive and Dynamic Studio',
+            vi: 'Không gian học tập đầy tính tương tác và sinh động'
         },
         changes: {
             en: [
@@ -49,6 +97,29 @@ export const releases = [
                 'Trực quan hóa toán học tương tác.',
                 'Hỗ trợ tiếng Anh và tiếng Việt.',
                 'Giao diện sáng và tối.'
+            ]
+        }
+    },
+
+    {
+        version: '0.3.1',
+
+        title: {
+            en: 'Bringing Mathematics to the Website',
+            vi: 'Đưa toán học lên nền tảng websir'
+        },
+
+        changes: {
+            en: [
+                'Continued the transition from the Java application to an interactive website.',
+                'Refined the integration between the mathematical engine and the website interface.',
+                'Prepared the foundation for the next generation of interactive learning tools.'
+            ],
+
+            vi: [
+                'Tiếp tục chuyển đổi ứng dụng Java thành website học tập tương tác.',
+                'Hoàn thiện sự kết nối giữa bộ máy tính toán và giao diện website.',
+                'Chuẩn bị nền tảng cho thế hệ công cụ học tập tương tác tiếp theo.'
             ]
         }
     },
@@ -195,27 +266,26 @@ export const releases = [
 ];
 
 export const upcomingRelease = {
-    version: '0.5',
+    version: '0.5.1',
+
     title: {
-        en: 'What if we can see matrices moving infront of our eyes?',
-        vi: 'Sẽ ra sao chúng ta có thể nhìn thấy những ma trận chuyển động nhỉ?'
+        en: 'Something Unexpected',
+        vi: 'Một điều bất ngờ'
     },
+
     changes: {
         en: [
-            'Step-by-step algebraic animations.',
-            'Improved interactive coordinate systems.',
-            'Geometric linear transformations.',
-            'Eigenvalue and eigenvector visualizations.',
-            'CR factorization and inverse matrix animations.',
-            'Interactive least-squares regression.'
+            'A mysterious visual update is coming.',
+            'Improved workflow when switching between mathematical operations.',
+            'Reuse your existing matrix data across compatible calculations.',
+            'A little surprise for people supporting Linear Algebra Studio is on the way.'
         ],
+
         vi: [
-            'Animation từng bước biến đổi đại số.',
-            'Cải thiện hệ tọa độ tương tác.',
-            'Trực quan hóa các phép biến đổi tuyến tính.',
-            'Trực quan hóa trị riêng và vector riêng.',
-            'Animation phân tích CR và ma trận nghịch đảo.',
-            'Hồi quy bình phương tối thiểu tương tác.'
+            'Một bản cập nhật giao diện bí ẩn đang đến.',
+            'Cải thiện trải nghiệm khi chuyển đổi giữa các phép toán.',
+            'Khả năng tái sử dụng dữ liệu ma trận giữa các phép toán khác nhau.',
+            'Một bất ngờ nhỏ dành cho tất cả các bạn đang ủng hộ Linear Algebra Studio đang trên đường tới.'
         ]
     }
 };

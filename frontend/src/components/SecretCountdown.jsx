@@ -1,7 +1,7 @@
 /// Code for Event Countdown
 import React, { useEffect, useState } from 'react';
 
-const REVEAL_AT = '2026-12-22T00:00:00-00:00';
+const REVEAL_AT = '2026-12-22T00:00:00-08:00';
 const DEADLINE = new Date(REVEAL_AT).getTime();
 
 const pad = (value) => String(value).padStart(2, '0');
@@ -67,6 +67,36 @@ export default function SecretCountdown({ lang = 'en' }) {
                                 <span>{label}</span>
                             </div>
                         ))}
+                    </div>
+
+                    <div
+                        style={{
+                            display: 'flex',
+                            flexDirection: 'column',
+                            gap: '6px',
+                            margin: '16px 0 20px',
+                            color: '#c5d5ed',
+                            fontSize: '13px',
+                            lineHeight: '1.6'
+                        }}
+                    >
+                        <span>
+                            {vi
+                                ? 'Trước khi tới 12:00 a.m. theo giờ Washington, USA (UTC−8) 🇺🇸'
+                                : 'Until 12:00 a.m. Washington (USA) time (UTC−8) 🇺🇸'}
+                        </span>
+                    
+                        <span>
+                            {vi
+                                ? 'Trước khi tới 8:00 a.m. theo giờ chuẩn UTC (UTC+0) 🌐'
+                                : 'Until 8:00 a.m. UTC (UTC+0) 🌐'}
+                        </span>
+                    
+                        <span>
+                            {vi
+                                ? 'Trước khi tới 15:00 theo giờ Việt Nam (UTC+7) 🇻🇳'
+                                : 'Until 3:00 p.m. Vietnam time (UTC+7) 🇻🇳'}
+                        </span>
                     </div>
 
                     <p className="secret-countdown-hint">

@@ -523,7 +523,7 @@ export function mountWinter(host,lang){
       <button type="button" class="wx-feedback">${tr('Feedback & bugs','Góp ý & báo lỗi')} ↗</button></div>`);
     const playButton=find('.wx-play');
     function updateMusic(){
-        playButton.textContent=(desk.playing?'Ⅱ  ':'▶  ')+desk.titles[desk.song];
+        playButton.textContent=(desk.playing?'❚❚  ':'▶  ')+desk.titles[desk.song];
         playButton.setAttribute('aria-pressed',desk.playing);
         const list=find('.wx-dialog select[aria-label]:not([aria-label=Category])');
         if(list)list.value=desk.song;

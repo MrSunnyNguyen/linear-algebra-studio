@@ -1,6 +1,7 @@
 import React from 'react';
 import { rationalValue } from '../api.js';
 import { Fraction } from '../Learning.jsx';
+import { VectorText } from './VectorSymbol.jsx';
 
 const tr = (vi, en, vn) => (vi ? vn : en);
 
@@ -54,14 +55,14 @@ function cellStatus(matrix, other, i, j) {
     return equalEntries(matrix[i][j], other[i][j]) ? 'match' : 'different';
 }
 
-function ComparisonGrid({ rows, title, getStatus, vi }) {
+function ComparisonGrid({ rows, title, getStatus, vi, vector = false }) {
     return (
         <div className="matrix-comparison-card">
             <div className="panel-heading">
                 <strong>{title}</strong>
 
                 <span className="dimension-label">
-                    {rows.length} {'\u00D7'} {rows[0].length}
+                    {vector ? `${tr(vi, 'Dimension', 'Số chiều')}: ${rows[0].length}` : `${rows.length} × ${rows[0].length}`}
                 </span>
             </div>
 
@@ -116,7 +117,7 @@ function ComparisonGrid({ rows, title, getStatus, vi }) {
     );
 }
 
-export default function MatrixComparison({ a, b, vi, busy, onAction }) {
+export default function MatrixComparison({ a, b, vi, busy, onAction, vector = false }) {
     if (!a?.length || !b?.length) return null;
 
     const sameDimensions = a.length === b.length && a[0].length === b[0].length;
@@ -150,22 +151,18 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
         <section className="panel matrix-comparison">
             <div className="panel-heading">
                 <div>
-                    <span className="section-kicker">MATRIX COMPARISON</span>
+                    <span className="section-kicker">{vector ? 'VECTOR COMPARISON' : 'MATRIX COMPARISON'}</span>
 
                     <h2>{tr(vi, 'Entry-by-entry comparison', 'So sánh từng phần tử')}</h2>
                 </div>
 
                 <span className={`matrix-comparison-result ${equal ? 'match' : 'different'}`}>
-                    A {equal ? '=' : '\u2260'} B
+                    {vector ? <VectorText value={`@v(u) ${equal ? '=' : '\u2260'} @v(v)`} /> : `A ${equal ? '=' : '\u2260'} B`}
                 </span>
             </div>
 
             <p className="muted">
-                {tr(
-                    vi,
-                    'Two matrices are equal if they have the same dimensions and every corresponding entry is equal.',
-                    'Hai ma trận bằng nhau nếu chúng có cùng kích thước và mọi phần tử tương ứng đều bằng nhau.'
-                )}
+                {vector ? tr(vi, 'Two vectors are equal when they have the same dimension and all corresponding components are equal.', 'Hai vector bằng nhau khi có cùng số chiều và mọi thành phần tương ứng bằng nhau.') : tr(vi, 'Two matrices are equal if they have the same dimensions and every corresponding entry is equal.', 'Hai ma trận bằng nhau nếu chúng có cùng kích thước và mọi phần tử tương ứng đều bằng nhau.')}
             </p>
 
             <div className="matrix-comparison-actions">
@@ -175,7 +172,7 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
                     disabled={busy}
                     onClick={() => onAction('copy-b-to-a')}
                 >
-                    {tr(vi, 'Set A = B', 'Đặt A = B')}
+                    {vector ? <VectorText value={tr(vi, 'Set @v(u) = @v(v)', 'Đặt @v(u) = @v(v)')} /> : tr(vi, 'Set A = B', 'Đặt A = B')}
                 </button>
 
                 <button
@@ -184,7 +181,7 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
                     disabled={busy}
                     onClick={() => onAction('copy-a-to-b')}
                 >
-                    {tr(vi, 'Set B = A', 'Đặt B = A')}
+                    {vector ? <VectorText value={tr(vi, 'Set @v(v) = @v(u)', 'Đặt @v(v) = @v(u)')} /> : tr(vi, 'Set B = A', 'Đặt B = A')}
                 </button>
 
                 <button
@@ -193,7 +190,7 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
                     disabled={busy}
                     onClick={() => onAction('original')}
                 >
-                    {tr(vi, 'Reset to Original Matrices', 'Khôi phục ma trận ban đầu')}
+                    {vector ? tr(vi, 'Reset to Original Vectors', 'Khôi phục vector ban đầu') : tr(vi, 'Reset to Original Matrices', 'Khôi phục ma trận ban đầu')}
                 </button>
             </div>
 
@@ -216,14 +213,16 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
             <div className="matrix-comparison-pair">
                 <ComparisonGrid
                     rows={a}
-                    title="Matrix A"
+                    title={vector ? <VectorText value="Vector @v(u)" /> : tr(vi, "Matrix A", "Ma trận A")}
+                    vector={vector}
                     vi={vi}
                     getStatus={(i, j) => cellStatus(a, b, i, j)}
                 />
 
                 <ComparisonGrid
                     rows={b}
-                    title="Matrix B"
+                    title={vector ? <VectorText value="Vector @v(v)" /> : tr(vi, "Matrix B", "Ma trận B")}
+                    vector={vector}
                     vi={vi}
                     getStatus={(i, j) => cellStatus(b, a, i, j)}
                 />
@@ -232,13 +231,14 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
             <div className="matrix-comparison-difference">
                 {delta ? (
                     <>
-                        <h3>{tr(vi, 'Difference matrix', 'Ma trận hiệu')}</h3>
+                        <h3>{vector ? tr(vi, 'Difference vector', 'Vector hiệu') : tr(vi, 'Difference matrix', 'Ma trận hiệu')}</h3>
 
-                        <div className="formula">D = A {'\u2212'} B</div>
+                        <div className="formula">{vector ? <VectorText value="@v(d) = @v(u) − @v(v)" /> : 'D = A − B'}</div>
 
                         <ComparisonGrid
                             rows={delta}
-                            title="D"
+                            title={vector ? <VectorText value="@v(d)" /> : "D"}
+                            vector={vector}
                             vi={vi}
                             getStatus={(i, j) =>
                                 delta[i][j].numerator === '0' ? 'match' : 'different'
@@ -249,13 +249,13 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
                             {equal
                                 ? tr(
                                       vi,
-                                      'The difference is a zero matrix. Therefore, A = B.',
-                                      'Ma trận hiệu là ma trận không. Do đó, A = B.'
+                                      vector ? 'The difference is the zero vector. Therefore, u = v.' : 'The difference is a zero matrix. Therefore, A = B.',
+                                      vector ? 'Vector hiệu là vector không. Do đó, u = v.' : 'Ma trận hiệu là ma trận không. Do đó, A = B.'
                                   )
                                 : tr(
                                       vi,
-                                      'Nonzero entries identify exactly where the matrices differ.',
-                                      'Các phần tử khác 0 chỉ ra chính xác vị trí mà hai ma trận khác nhau.'
+                                      vector ? 'Nonzero components identify exactly where the vectors differ.' : 'Nonzero entries identify exactly where the matrices differ.',
+                                      vector ? 'Các thành phần khác 0 chỉ ra chính xác vị trí mà hai vector khác nhau.' : 'Các phần tử khác 0 chỉ ra chính xác vị trí mà hai ma trận khác nhau.'
                                   )}
                         </p>
                     </>
@@ -263,8 +263,8 @@ export default function MatrixComparison({ a, b, vi, busy, onAction }) {
                     <p className="notice">
                         {tr(
                             vi,
-                            'The matrices have different dimensions. A and B are not equal, and A - B is undefined.',
-                            'Hai ma trận có kích thước khác nhau. A và B không bằng nhau, đồng thời A - B không xác định.'
+                            vector ? 'The vectors have different dimensions. u and v are not equal, and u − v is undefined.' : 'The matrices have different dimensions. A and B are not equal, and A − B is undefined.',
+                            vector ? 'Hai vector có số chiều khác nhau. u và v không bằng nhau, đồng thời u − v không xác định.' : 'Hai ma trận có kích thước khác nhau. A và B không bằng nhau, đồng thời A − B không xác định.'
                         )}
                     </p>
                 )}

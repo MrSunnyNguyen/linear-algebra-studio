@@ -2,9 +2,10 @@ import React, { useRef } from 'react';
 
 import AboutRelease from './components/AboutRelease.jsx';
 
-import { CURRENT_VERSION, releases, upcomingRelease } from './releases.js';
+import { CURRENT_VERSION, releases, upcomingRelease, secretRelease } from './releases.js';
 
-export default function Changelog({ lang }) {
+export default function Changelog({ lang, releaseVersion= CURRENT_VERSION }) {
+    const next=releaseVersion==="0.5"?secretRelease:upcomingRelease;
     const vi = lang === 'vi';
 
     const upcomingRef = useRef(null);
@@ -45,11 +46,11 @@ export default function Changelog({ lang }) {
 
             {/* Historical releases */}
             <div className="release-list">
-                {releases.map((release) => (
+                {releases.filter(r=>releaseVersion!=="0.5"||r.version!=="0.5.1").map((release) => (
                     <article
                         key={release.version}
                         className={
-                            release.version === CURRENT_VERSION
+                            release.version === releaseVersion
                                 ? 'panel release-card release-current'
                                 : 'panel release-card'
                         }
@@ -57,7 +58,7 @@ export default function Changelog({ lang }) {
                         <div className="release-header">
                             <span className="release-version">v{release.version}</span>
 
-                            {release.version === CURRENT_VERSION && (
+                            {release.version === releaseVersion && (
                                 <span className="release-badge">
                                     {vi ? 'Mới nhất' : 'Latest release'}
                                 </span>
@@ -79,13 +80,13 @@ export default function Changelog({ lang }) {
                 <span className="section-kicker">{vi ? 'SẮP RA MẮT' : "WHAT'S NEXT"}</span>
 
                 <h2>
-                    v{upcomingRelease.version} — {upcomingRelease.title[lang]}
+                    v{next.version} — {next.title[lang]}
                 </h2>
 
                 <span className="planned-badge">{vi ? 'Đang lên kế hoạch' : 'Planned'}</span>
 
                 <ul className="release-changes">
-                    {upcomingRelease.changes[lang].map((change, index) => (
+                    {next.changes[lang].map((change, index) => (
                         <li key={index}>{change}</li>
                     ))}
                 </ul>
@@ -93,3 +94,4 @@ export default function Changelog({ lang }) {
         </section>
     );
 }
+

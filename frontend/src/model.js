@@ -1,3 +1,6 @@
+import {operations} from './catalog.js';
+import {transferChoices} from './matrixTransfer.js';
+import { DEADLINE } from './components/winterTime.js';
 import { calculate, valid } from './api.js';
 
 const example = () => [
@@ -32,6 +35,7 @@ export function createModel() {
     };
     const listeners = new Set();
     let generation = 0;
+    let reader, pending;
     const set = (update) => {
         state = { ...state, ...update };
         listeners.forEach((listener) => listener(state));
@@ -40,14 +44,44 @@ export function createModel() {
         generation++;
         set({ matrix, stale: !!state.result, busy: false, error: '' });
     };
+    function ask(source,target,apply){
+        if(state.transfer)return;
+        if(!source || Date.now()<DEADLINE){apply(null);return}
+        const choices=transferChoices(source,target,state.lang==='vi');
+        pending=choice=>apply(choice);
+        set({transfer:{choices, target:target.id}});
+    }
     return {
+        registerWorkspace(fn){
+            reader=fn;
+            return ()=>{if(reader===fn)reader=null};
+        },
+        requestTransfer(source,target,apply){ask(source,target,apply)},
+        finishTransfer(id){
+            const choice=state.transfer?.choices.find(c=>c.id===id);
+            const fn=pending;
+            pending=null;
+            set({transfer:null});
+            if(choice&&fn)fn(choice);
+        },
         get: () => state,
         subscribe(listener) {
             listeners.add(listener);
             return () => listeners.delete(listener);
         },
         navigate(page, requestedOperation = null) {
-            set({ page, requestedOperation });
+            if(page===state.page && (requestedOperation===state.requestedOperation||!requestedOperation))return;
+            if(state.transfer)return;
+            const target=page==='reduction'?{id:'reduction',matrix:example(),second:null}:operations.find(op=>op.group===page&&op.id===requestedOperation)||operations.find(op=>op.group===page);
+            const source=state.page==='reduction'?{id:'reduction',matrix:state.matrix}:reader?.();
+            const proceed=choice=>{
+                generation++;
+                const update={ page, requestedOperation, transferSeed:choice, busy:false, navigationId:(state.navigationId||0)+1 };
+                if(page==='reduction')Object.assign(update,{matrix:choice?.matrix||state.matrix,result:null,step:0,busy:false,stale:false,error:''});
+                set(update);
+            };
+            if(source&&target)ask(source,target,proceed);
+            else proceed(null);
         },
         settings(open) {
             set({ settings: open });
@@ -110,3 +144,4 @@ export function createModel() {
         }
     };
 }
+

@@ -1,7 +1,7 @@
 import React from 'react';
 import { CURRENT_VERSION } from '../releases.js';
 
-export default function AboutRelease({ lang = 'en' }) {
+export default function AboutRelease({ lang = 'en', releaseVersion = CURRENT_VERSION }) {
     const vi = lang === 'vi';
 
     const technologies = ['Java', 'React', 'JavaScript', 'HTML5', 'CSS3', 'SVG', 'REST API'];
@@ -13,10 +13,10 @@ export default function AboutRelease({ lang = 'en' }) {
             <h2>Linear Algebra Studio</h2>
 
             <div className="about-release-version">
-                <span className="release-badge">v{CURRENT_VERSION}</span>
+                <span className="release-badge">v{releaseVersion}</span>
 
                 <span className="muted">
-                    Mathematics in Motion
+                    {releaseVersion === '0.5.1' ? 'Christmas Edition' : 'Mathematics in Motion'}
                     {' · '}
                     {vi ? 'Tháng 12, 2026' : 'December 2026'}
                 </span>

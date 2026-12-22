@@ -1,6 +1,14 @@
-export const CURRENT_VERSION = '0.5';
+export const CURRENT_VERSION = '0.5.1';
 
 export const releases = [
+    {
+        version:'0.5.1',
+        title:{en:'A Little Christmas Magic',vi:'Một chút phép màu nho nhỏ mùa Giáng sinh'},
+        changes:{
+            en:['Seasonal decorations across the workspace, interactive snowfall and rotating fireworks.','Add theme-based background music to your website, all of which you can select the music you prefer and adjust its volume level.','Choose where to transfer your matrices when switching calculations.','Curated learning resources, a customizable PNG snowflake postcard and Early Supporter sticker.','Feedback and bug reporting via Google Forms.'],
+            vi:['Trang trí toàn bộ workspace, tuyết tương tác và pháo hoa xoay.','Thêm nhạc nền website theo chủ đề, các bạn có thể chọn cho mình nhạc nền như mong muốn và độ lớn của âm thanh','Chọn ma trận muốn giữ khi chuyển phép tính.','Liên kết học tập chọn lọc, thiệp bông tuyết PNG tùy chỉnh và sticker người ủng hộ.','Báo lỗi và phản hồi qua Google Forms.']
+        }
+    },
     {
         version: '0.5',
 
@@ -265,7 +273,7 @@ export const releases = [
     }
 ];
 
-export const upcomingRelease = {
+export const secretRelease = {
     version: '0.5.1',
 
     title: {
@@ -289,3 +297,6 @@ export const upcomingRelease = {
         ]
     }
 };
+
+
+export const upcomingRelease={version:'0.6-alpha',title:{en:'Data import',vi:'Nhập dữ liệu'},changes:{en:['Planned import of Excel, CSV and text matrices.','Selectable separators for pasted data.'],vi:['Dự kiến nhập ma trận từ Excel, CSV và văn bản.','Tùy chọn dấu phân cách dữ liệu.']}};

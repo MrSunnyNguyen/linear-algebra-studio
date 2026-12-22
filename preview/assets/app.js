@@ -157,11 +157,11 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.labels = exports.operations = exports.groups = void 0;
 // Display metadata only. All mathematical answers come from Java.
 exports.groups = [
-    ['matrices', 'Matrix calculator', 'Máy tính ma trận', 'grid'],
-    ['vectors', 'Vector calculator', 'Máy tính vector', 'chart'],
+    ['matrices', 'Matrix calculator', 'Các phép toán với ma trận', 'grid'],
+    ['vectors', 'Vector calculator', 'Các phép toán với vector', 'chart'],
     ['systems', 'Linear systems', 'Hệ phương trình', 'steps'],
     ['spaces', 'Vector spaces', 'Không gian vector', 'grid'],
-    ['transforms', 'Transformations', 'Phép biến đổi', 'chart'],
+    ['transforms', 'Transformations', 'Ánh xạ tuyến tính (phép biến đổi)', 'chart'],
     ['eigen', 'Eigenanalysis', 'Trị riêng & vector riêng', 'chart'],
     ['abstract', 'Abstract spaces', 'Không gian trừu tượng', 'book']
 ];

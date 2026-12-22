@@ -10,6 +10,7 @@ import MatrixComparison from './components/MatrixComparison.jsx';
 
 import VectorSymbol, { VectorText } from './components/VectorSymbol.jsx';
 
+const isComparison = id => id === 'matrix-equal' || id === 'vector-equal';
 const clone = (m) => m && m.map((row) => [...row]);
 const pack = (m) => m.map((row) => row.map(rationalValue));
 
@@ -260,6 +261,11 @@ export default class Workspace extends React.Component {
             operations.find((op) => op.id === props.initialOperation && op.group === props.page) ||
                 operations.find((op) => op.group === props.page)
         );
+        if(props.transferSeed)Object.assign(this.state,{matrix:clone(props.transferSeed.matrix),second:clone(props.transferSeed.second)});
+    }
+
+    componentDidMount(){
+        this.unregister=this.props.model?.registerWorkspace(()=>({...operations.find(o=>o.id===this.state.id),matrix:this.state.matrix,second:this.state.second}));
     }
 
     initial(op) {
@@ -276,12 +282,23 @@ export default class Workspace extends React.Component {
     }
 
     componentWillUnmount() {
+        this.unregister?.();
         this.generation++;
     }
 
     choose(id) {
-        this.generation++;
-        this.setState(this.initial(operations.find((op) => op.id === id)));
+        const target=operations.find(op=>op.id===id);
+        if(id===this.state.id){
+            this.generation++;
+            this.setState(this.initial(target));
+            return;
+        }
+        const apply=choice=>{
+            this.generation++;
+            this.setState({...this.initial(target),...(choice?{matrix:clone(choice.matrix),second:clone(choice.second)}:{})});
+        };
+        if(this.props.model)this.props.model.requestTransfer({...operations.find(o=>o.id===this.state.id),matrix:this.state.matrix,second:this.state.second},target,apply);
+        else apply(null);
     }
 
     edit(update) {
@@ -299,7 +316,7 @@ export default class Workspace extends React.Component {
     changeComparison(action) {
         const s = this.state;
 
-        if (s.id !== 'matrix-equal' || s.busy || !s.comparisonOriginal) {
+        if (!isComparison(s.id) || s.busy || !s.comparisonOriginal) {
             return;
         }
 
@@ -336,7 +353,7 @@ export default class Workspace extends React.Component {
         const token = ++this.generation;
 
         const comparisonOriginal =
-            state.id === 'matrix-equal'
+            isComparison(state.id)
                 ? state.comparisonOriginal || {
                       matrix: clone(state.matrix),
                       second: clone(state.second)
@@ -392,7 +409,7 @@ export default class Workspace extends React.Component {
         if (s.id === 'cross') dimensionError ||= s.matrix[0].length !== 3;
         if (s.id === 'eigen') dimensionError ||= s.matrix.length !== 2;
         return (
-            <div className="lab-page">
+            <div className="lab-page" data-calculated={!!s.result} data-operation={s.id}>
                 <div className="page-heading">
                     <h1>{group[vi ? 2 : 1]}</h1>
                     <p>
@@ -409,7 +426,7 @@ export default class Workspace extends React.Component {
                             <button
                                 key={o.id}
                                 className={o.id === s.id ? 'selected' : ''}
-                                onClick={() => this.choose(o.id)}
+                                onClick={() => { if(o.id!==s.id)this.choose(o.id); }}
                             >
                                 <VectorText value={operationTitle(o, lang)} />
                             </button>
@@ -549,7 +566,7 @@ export default class Workspace extends React.Component {
                         >
                             {s.busy ? t.calculating : t.calculate} →
                         </button>
-                        {mode === 'explore' && s.id !== 'matrix-equal' && !s.result && !s.busy && (
+                        {mode === 'explore' && !isComparison(s.id) && !s.result && !s.busy && (
                             <p className="notice">
                                 {vi
                                     ? 'Bấm Tính toán để mở animation từ dữ liệu này.'
@@ -576,7 +593,7 @@ export default class Workspace extends React.Component {
                                         <AnswerDisplay section={section} vi={vi} />
                                     </div>
                                 ))}
-                                {mode !== 'explore' && s.id !== 'matrix-equal' && (
+                                {mode !== 'explore' && !isComparison(s.id) && (
                                     <VisualResult op={op} state={s} vi={vi} />
                                 )}
                             </div>
@@ -585,7 +602,7 @@ export default class Workspace extends React.Component {
                         )}
                     </section>
                 </div>
-                {mode === 'explore' && s.result && s.id !== 'matrix-equal' && (
+                {mode === 'explore' && s.result && !isComparison(s.id) && (
                     <ExploreLab
                         op={op}
                         state={s}
@@ -600,10 +617,11 @@ export default class Workspace extends React.Component {
                     />
                 )}
 
-                {s.id === 'matrix-equal' && s.comparisonOriginal && (
+                {isComparison(s.id) && s.comparisonOriginal && (
                     <MatrixComparison
                         a={s.matrix}
                         b={s.second}
+                        vector={s.id === 'vector-equal'}
                         vi={vi}
                         busy={s.busy}
                         onAction={(action) => this.changeComparison(action)}
@@ -648,3 +666,4 @@ export function TopicCards({ model, lang }) {
         </div>
     );
 }
+

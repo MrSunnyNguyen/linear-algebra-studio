@@ -7,6 +7,8 @@ import { groups } from './catalog.js';
 import ExploreLab from './visualization/v5/ExploreV5.jsx';
 import ConceptMap from './visualization/v5/ConceptMap.jsx';
 import Logo from './visualization/v5/Logo.jsx';
+import { AudioSettings, TransferDialog } from './components/ReleaseControls.jsx';
+import { useWinter, WinterScene } from './components/WinterScene.jsx';
 import SecretCountdown from './components/SecretCountdown.jsx';
 import BackToTop from './components/BackToTop.jsx';
 import { formatRowSwap, formatRowScale, formatRowReplacement } from './mathNotation.js';
@@ -47,6 +49,8 @@ function Icon({ name }) {
 /// Updating catalog
 import Changelog from './Changelog.jsx';
 import { CURRENT_VERSION } from './releases.js';
+import { DEADLINE } from './components/winterTime.js';
+import { FORM_URL, GITHUB_URL } from './components/winter.js';
 
 function Flag({ lang }) {
     return lang === 'vi' ? (
@@ -563,7 +567,7 @@ function Steps({ state, model, t }) {
     );
 }
 
-function Overview({ t, model }) {
+function Overview({ t, model, releaseVersion }) {
     const pillars = [
         ['compute', 'computeText', 'grid'],
         ['explain', 'explainText', 'book'],
@@ -576,7 +580,7 @@ function Overview({ t, model }) {
                 <div className="hero-heading">
                     <span className="section-kicker">LINEAR ALGEBRA STUDIO</span>
 
-                    <span className="hero-version">v{CURRENT_VERSION}</span>
+                    <span className="hero-version">v{releaseVersion}</span>
                 </div>
 
                 <h1>{t.hero}</h1>
@@ -590,7 +594,7 @@ function Overview({ t, model }) {
                     </button>
 
                     <button className="secondary" onClick={() => model.navigate('changelog')}>
-                        {t.viewRelease} v{CURRENT_VERSION}?
+                        {t.viewRelease} v{releaseVersion}?
                     </button>
                 </div>
             </div>
@@ -679,7 +683,7 @@ function ProjectStory({ t }) {
     );
 }
 
-function Settings({ state, model, t }) {
+function Settings({ state, model, t, winter }) {
     if (!state.settings) return null;
 
     return (
@@ -726,15 +730,18 @@ function Settings({ state, model, t }) {
                     </button>
                 ))}
             </div>
+            {winter && <AudioSettings lang={state.lang} />}
             <p className="muted">{t.preferences}</p>
         </div>
     );
 }
 
 export default function App({ state, model }) {
+    const winter = useWinter();
+    const releaseVersion = Date.now() >= DEADLINE ? CURRENT_VERSION : "0.5";
     const t = translations[state.lang];
     return (
-        <div className="studio" data-theme={state.theme} data-mode={state.mode}>
+        <div className="studio" data-theme={state.theme} data-mode={state.mode} data-winter={winter} data-page={state.page}>
             <header className="topbar">
                 <div className="brand">
                     <span className="brand-mark">
@@ -768,8 +775,9 @@ export default function App({ state, model }) {
                         <span>{t.settings}</span>
                     </button>
                 </div>
-                <Settings state={state} model={model} t={t} />
+                <Settings winter={winter} state={state} model={model} t={t} />
             </header>
+            {winter && <WinterScene lang={state.lang} />}
             <div className="shell">
                 <aside className="sidebar">
                     <span className="section-kicker">{t.workspace}</span>
@@ -802,7 +810,7 @@ export default function App({ state, model }) {
                     </nav>
                     <div className="sidebar-bottom">
                         <span className="section-kicker">{t.preview}</span>
-                        <span>v{CURRENT_VERSION} · Java · React · SVG</span>
+                        <span>v{releaseVersion} · Java · React · SVG</span>
                     </div>
                 </aside>
                 <main className="workspace">
@@ -841,12 +849,12 @@ export default function App({ state, model }) {
                     ) : state.page === 'lessons' ? (
                         <Lessons lang={state.lang} model={model} />
                     ) : state.page === 'changelog' ? (
-                        <Changelog lang={state.lang} t={t} />
+                        <Changelog lang={state.lang} releaseVersion={releaseVersion} t={t} />
                     ) : state.page === 'home' ? (
                         <div className="home-page">
-                            <Overview t={t} model={model} />
+                            <Overview t={t} model={model} releaseVersion={releaseVersion} />
 
-                            <SecretCountdown lang={state.lang} />
+                            {!winter && <SecretCountdown lang={state.lang} />}
 
                             <section className="home-topics">
                                 <div className="page-heading">
@@ -865,8 +873,8 @@ export default function App({ state, model }) {
                         </div>
                     ) : groups.some((g) => g[0] === state.page) ? (
                         <Workspace
-                            key={`${state.page}:${state.requestedOperation || ''}`}
-                            initialOperation={state.requestedOperation}
+                            key={`${state.page}:${state.navigationId || 0}`}
+                            initialOperation={state.requestedOperation} model={model} transferSeed={state.transferSeed}
                             page={state.page}
                             lang={state.lang}
                             mode={state.mode}
@@ -874,7 +882,7 @@ export default function App({ state, model }) {
                         />
                     ) : (
                         <section className="panel about">
-                            <AboutRelease lang={state.lang} />
+                            <AboutRelease lang={state.lang} releaseVersion={releaseVersion} />
                         </section>
                     )}
                     <footer>
@@ -883,10 +891,16 @@ export default function App({ state, model }) {
                         </div>
                         <div>Created by: Minh Nhat Nguyen (Sunny Nguyen)</div>
                         <div>Instructor: Luke Rawlings</div>
+                        {releaseVersion !== '0.5' && <div className="las-release-links">
+                            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            <a href={FORM_URL} target="_blank" rel="noopener noreferrer">{state.lang === 'vi' ? 'Góp ý / Báo lỗi' : 'Feedback / Bug reports'} ↗</a>
+                        </div>}
                     </footer>
                 </main>
             </div>
+            <TransferDialog pending={state.transfer} model={model} lang={state.lang} />
             <BackToTop lang={state.lang} />
         </div>
     );
 }
+

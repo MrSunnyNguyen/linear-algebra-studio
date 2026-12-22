@@ -1,9 +1,13 @@
 /// Code for Event Countdown
 import React, { useEffect, useState } from 'react';
 
+<<<<<<< Updated upstream
 const REVEAL_AT = '2026-12-22T00:00:00-13:30';
 const DEADLINE = new Date(REVEAL_AT).getTime();
 
+=======
+import { DEADLINE, END } from './winterTime.js';
+>>>>>>> Stashed changes
 const pad = (value) => String(value).padStart(2, '0');
 
 export default function SecretCountdown({ lang = 'en' }) {
@@ -26,6 +30,7 @@ export default function SecretCountdown({ lang = 'en' }) {
     const seconds = remaining % 60;
 
     const finished = remaining === 0;
+    if (now >= END) return null;
 
     const units = [
         [hours, vi ? 'Giờ' : 'Hours'],
@@ -82,20 +87,35 @@ export default function SecretCountdown({ lang = 'en' }) {
                     >
                         <span>
                             {vi
+<<<<<<< Updated upstream
                                 ? 'Trước khi tới 5:30 a.m. theo giờ Washington, USA (UTC−8) 🇺🇸'
                                 : 'Until 5:30 a.m. Washington (USA) time (UTC−8) 🇺🇸'}
+=======
+                                ? 'Trước khi tới 2:00 a.m. theo giờ Washington, USA (UTC−8) 🇺🇸'
+                                : 'Until 2:00 a.m. Washington (USA) time (UTC−8) 🇺🇸'}
+>>>>>>> Stashed changes
                         </span>
                     
                         <span>
                             {vi
+<<<<<<< Updated upstream
                                 ? 'Trước khi tới 1:30 p.m. theo giờ chuẩn UTC (UTC+0) 🌐'
                                 : 'Until 1:30 p.m. UTC (UTC+0) 🌐'}
+=======
+                                ? 'Trước khi tới 10:00 a.m. theo giờ chuẩn UTC (UTC+0) 🌐'
+                                : 'Until 10:00 a.m. UTC (UTC+0) 🌐'}
+>>>>>>> Stashed changes
                         </span>
                     
                         <span>
                             {vi
+<<<<<<< Updated upstream
                                 ? 'Trước khi tới 20h30p theo giờ Việt Nam (UTC+7) 🇻🇳'
                                 : 'Until 8:30 p.m. Vietnam time (UTC+7) 🇻🇳'}
+=======
+                                ? 'Trước khi tới 17:00 theo giờ Việt Nam (UTC+7) 🇻🇳'
+                                : 'Until 5:00 p.m. Vietnam time (UTC+7) 🇻🇳'}
+>>>>>>> Stashed changes
                         </span>
                     </div>
 
@@ -109,3 +129,4 @@ export default function SecretCountdown({ lang = 'en' }) {
         </section>
     );
 }
+

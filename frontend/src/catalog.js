@@ -1,10 +1,10 @@
 // Display metadata only. All mathematical answers come from Java.
 export const groups = [
-    ['matrices', 'Matrix calculator', 'Máy tính ma trận', 'grid'],
-    ['vectors', 'Vector calculator', 'Máy tính vector', 'chart'],
+    ['matrices', 'Matrix calculator', 'Các phép toán với ma trận', 'grid'],
+    ['vectors', 'Vector calculator', 'Các phép toán với vector', 'chart'],
     ['systems', 'Linear systems', 'Hệ phương trình', 'steps'],
     ['spaces', 'Vector spaces', 'Không gian vector', 'grid'],
-    ['transforms', 'Transformations', 'Phép biến đổi', 'chart'],
+    ['transforms', 'Transformations', 'Ánh xạ tuyến tính (phép biến đổi)', 'chart'],
     ['eigen', 'Eigenanalysis', 'Trị riêng & vector riêng', 'chart'],
     ['abstract', 'Abstract spaces', 'Không gian trừu tượng', 'book']
 ];
@@ -412,7 +412,7 @@ export const operations = [
         'transform',
         'transforms',
         'Linear transformation',
-        'Ánh xạ tuyến tính',
+        'Ánh xạ tuyến tính (Phép biến đổi)',
         'T(v) = Av',
         'Apply the matrix and inspect kernel, image and rank. Use a 2×2 matrix for the geometric view.',
         'Áp dụng ma trận và xem kernel, ảnh, hạng. Dùng ma trận 2×2 để xem hình học.',

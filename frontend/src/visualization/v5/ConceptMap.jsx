@@ -68,7 +68,7 @@ export default function ConceptMap({ model, lang }) {
                     <h3>{tr(vi, 'Geometric perspective', 'Góc nhìn hình học')}</h3>
                     {node(
                         'Linear transformations',
-                        'Ánh xạ tuyến tính',
+                        'Ánh xạ tuyến tính (Ánh xạ tuyến tính)',
                         'Input space → output space',
                         'Không gian nguồn → không gian đích',
                         'transforms',

@@ -1,0 +1,553 @@
+.las-winter {position:relative; font-family:inherit}
+.wx-banner {position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(105deg,#e8f6ff,#b1dced 62%,#69abcc);color:#113d49}
+[data-theme=dark] .wx-banner {background:radial-gradient(ellipse at 80% 120%,#168e85,transparent 61%),linear-gradient(115deg,#071732,#153665);color:#fff6db}
+.wx-copy{position:relative;width:fit-content;padding:28px 4vw 24px;z-index:1}
+.wx-kicker{font:bold 10px/1.5 system-ui;letter-spacing:2px;color:#11675e}
+[data-theme=dark] .wx-kicker{color:#95ebd8}
+.wx-title{font:italic bold clamp(32px,4.4vw,60px)/1.2 Georgia,serif;letter-spacing:-1.5px;margin:6px 0 14px}
+.wx-art{position:absolute;bottom:0;right:0;width:min(57%,770px);height:auto}
+.wx-glow{filter:drop-shadow(0 0 4px #ffcd63)}
+.wx-wire{position:absolute;width:min(37%,440px);right:9%;top:-2px}
+.wx-buttons{display:flex;gap:8px}
+.las-winter button{font:600 13px/1.2 system-ui;border:1px solid #fff7;border-radius:30px;padding:10px 16px;cursor:pointer;color:white;background:#08544e;min-height:38px}
+.las-winter button:first-child{background:#ac2240}
+.las-winter button:hover{filter:brightness(1.16)}
+.las-winter > canvas,.wx-show{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:80}
+.las-winter [hidden]{display:none}
+.wx-show{z-index:81;overflow:hidden}
+.wx-show button{position:absolute;right:16px;bottom:75px;pointer-events:auto;background:#142b49}
+.wx-sled{position:absolute;top:0;left:0;width:clamp(290px,43vw,620px);filter:drop-shadow(0 5px 8px #07153366)}
+.wx-deer{animation:wx-gallop .68s ease-in-out infinite alternate}
+@keyframes wx-gallop{from{transform:translateY(-6px) rotate(-6deg)}to{transform:translateY(7px) rotate(5deg)}}
+@media(max-width:800px){
+.wx-copy{padding:29px 12px 0;margin:auto;text-align:center}
+.wx-buttons{justify-content:center}
+.wx-banner{padding-bottom:min(30vw,188px)}
+.wx-art{width:min(100%,620px)}
+.wx-wire{width:250px;right:calc(50% - 125px)}
+.wx-kicker{letter-spacing:1px}
+.las-winter button{padding:10px 12px}
+}
+.wx-pine{transform-box:fill-box;transform-origin:50% 100%}
+.las-winter .wx-object{background:none;border:none;font-size:clamp(23px,2.5vw,38px);position:absolute;padding:0;display:grid;place-items:center;min-width:40px;min-height:40px;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 4px #002e4150);z-index:2}
+.las-winter .wx-object:hover{filter:drop-shadow(0 0 9px #ffcc69);scale:1.05}
+.wx-bell{left:69%;top:18%;transform-origin:50% 0}
+.wx-deer.wx-object{left:89%;top:84%;animation:none}
+.wx-snow{left:56%;top:27%;color:#fff!important;text-shadow:0 1px 4px #3686b9}
+.wx-santa{left:95%;top:30%}
+.las-winter .wx-tree{left:calc(100% - min(26.08%,352px));bottom:0;transform:translateX(-50%);width:min(10%,125px);height:76%;color:transparent}
+.las-winter .wx-tree:hover,.las-winter .wx-tree:focus-visible{color:#ffed93}
+.wx-spark{color:#ffdd91;position:fixed;pointer-events:none;font-size:21px;z-index:99;text-shadow:0 0 5px #207785}
+.wx-buttons{flex-wrap:wrap}
+.wx-buttons .wx-gift{background:#ffe3a1;color:#542912;border-color:#ffefc2}
+.wx-bar{display:flex;align-items:center;justify-content:center;gap:6px 14px;padding:8px 3%;flex-wrap:wrap;background:var(--panel,#fff);border-bottom:1px solid var(--border,#ccdce3)}
+.wx-bar a,.wx-bar button,.wx-bar button:first-child{background:transparent;color:inherit;font:600 13px system-ui;border:none;text-decoration:none;min-height:32px;padding:5px 9px}
+.wx-bar .wx-play:first-child{color:#006759;background:#dbf5ec;padding-inline:16px}
+.wx-bar button:hover,.wx-bar a:hover{text-decoration:underline}
+.las-winter .wx-dialog{color:#133245;background:#f5fbff;border:1px solid #9bbfcd;border-radius:22px;padding:25px;width:min(450px,92vw);box-sizing:border-box;max-height:90dvh;font:15px/1.45 system-ui;box-shadow:0 22px 100px #01172e66}
+.wx-dialog::backdrop{background:#041022ad;backdrop-filter:blur(5px)}
+[data-theme=dark] .wx-dialog{background:#11263b;color:#f8f2df;border-color:#335672}
+.wx-dialog h2{font:italic bold 30px Georgia;margin:10px 0;color:inherit}
+.wx-dialog p{color:inherit;font-size:14px;opacity:.88}
+.wx-dialog small{font:bold 10px system-ui;letter-spacing:2px}
+.wx-dialog .wx-x{position:absolute;right:14px;top:12px;padding:0;width:36px;font-size:22px}
+.wx-dialog label{display:block;margin:12px 0;font-weight:600}
+.wx-dialog output{float:right}
+.wx-dialog input,.wx-dialog textarea,.wx-dialog select{width:100%;box-sizing:border-box;accent-color:#179a91;margin:8px 0;display:block}
+.wx-dialog input[type=range]{padding:0;height:20px}
+.wx-dialog select,.wx-dialog textarea{padding:10px;background:#fff;color:#15334a;border:1px solid #8fb2c7;border-radius:8px}
+.wx-card svg{width:100%;height:auto;display:block}
+.wx-formula{display:flex;align-items:center;justify-content:center;gap:12px;font:15px/1.4 monospace;white-space:pre}
+.wx-formula span{text-align:right}
+@media(max-width:800px){
+.wx-banner{padding-bottom:min(32vw,199px)}
+.wx-santa,.wx-bell,.wx-snow,.wx-deer.wx-object{top:auto;bottom:min(15vw,100px);transform:translateX(-50%)}
+.wx-snow{left:9%}.wx-bell{left:33%}.wx-santa{left:83%}.wx-deer.wx-object{left:70%;bottom:4px}
+.las-winter .wx-tree{left:54%;height:min(28vw,174px);width:16%}
+.wx-buttons{justify-content:center}
+.wx-bar{gap:4px}
+.wx-bar button,.wx-bar a,.wx-bar button:first-child{font-size:12px;padding:4px 6px}
+}
+.las-winter,.las-winter *:not(svg *){font-family:system-ui,"Segoe UI",Arial,sans-serif}
+.wx-title,.wx-dialog h2{font-style:normal;letter-spacing:-.6px;font-weight:700}
+.wx-title{font-size:clamp(27px,3.8vw,52px)}
+.wx-stage{position:absolute;bottom:0;right:0;width:min(57%,770px);aspect-ratio:660/205}
+.wx-stage .wx-art{width:100%}
+.wx-stage .wx-object{bottom:auto;transform:translate(-50%,-50%);min-height:0;min-width:0;width:6%;height:19%;font-size:clamp(13px,1.45vw,22px);line-height:1;z-index:3}
+.wx-stage .wx-tree{width:17%;height:60%}
+.wx-stage .wx-santa{width:25%;height:17%}
+.wx-stage .wx-star{color:#ffdd77}
+.wx-stage .wx-moon{width:12%;height:32%}
+.wx-stage .wx-deer,.wx-stage .wx-man{font-size:clamp(18px,2.3vw,34px)}
+.wx-color .wx-glow{filter:hue-rotate(135deg) drop-shadow(0 0 5px #ff5)}
+.wx-sky .wx-art{filter:hue-rotate(50deg) brightness(1.15)}
+.wx-flight{position:absolute;left:0;pointer-events:none}
+.wx-flight .wx-sled{width:100%}
+.wx-wire{pointer-events:none}
+.wx-prize,.wx-ticket{padding:16px;border:1px solid #94adbb66;border-radius:14px;margin:12px 0}
+.wx-ticket{color:#fff6d4;background:linear-gradient(125deg,#064843,#0f303a);border:2px dashed #ebb86a}
+.wx-ticket strong{display:block;font-size:34px;color:#ffdb88}
+.settings-popover{max-height:calc(100dvh - 90px);overflow:auto;z-index:100!important}
+@media(min-width:801px){.wx-copy{max-width:49%;padding-left:3vw;padding-right:0}}
+@media(max-width:800px){.wx-stage{width:min(100%,620px);right:50%;transform:translateX(50%)}}
+
+.wx-stage .wx-bell{height:30%;width:5%;transform-origin:50% 0}
+.wx-bell .wx-bell-art{width:100%;height:100%;overflow:visible}
+.studio[data-winter="true"] .topbar{background:linear-gradient(115deg,#153f46,#142b49 70%,#522d40);box-shadow:inset 0 -2px #e7bd70}
+.studio[data-winter="true"] .sidebar{background-image:radial-gradient(circle at 15% 97%,#6ba6ad25,transparent 24%);border-right:1px solid var(--border)}
+.studio[data-winter="true"] .sidebar nav button[aria-current="page"]{box-shadow:inset 3px 0 #c49745}
+.studio[data-winter="true"] .workspace{--season:#238477;--decor:"❄　✦　❄";background-image:radial-gradient(ellipse at top right,#74aab512,transparent 40%)}
+.studio[data-winter="true"][data-page="reduction"] .workspace{--season:#bc5c65;--decor:"✧　🔔　✧"}
+.studio[data-winter="true"][data-page="matrices"] .workspace{--season:#d0a351;--decor:"✦　🎁　✦"}
+.studio[data-winter="true"][data-page="vectors"] .workspace{--season:#53a3c2;--decor:"❄　❄　❄"}
+.studio[data-winter="true"][data-page="systems"] .workspace{--season:#b96d47;--decor:"✦　🕯　✦"}
+.studio[data-winter="true"][data-page="spaces"] .workspace{--season:#329078;--decor:"✧　🎄　✧"}
+.studio[data-winter="true"][data-page="transforms"] .workspace{--season:#b588ba;--decor:"✦　✷　✦"}
+.studio[data-winter="true"][data-page="eigen"] .workspace{--season:#c7a65b;--decor:"✦　★　✦"}
+.studio[data-winter="true"][data-page="abstract"] .workspace{--season:#b9749c;--decor:"✧　❄　✧"}
+.studio[data-winter="true"][data-page="lessons"] .workspace{--season:#ac8d5e;--decor:"✦　📚　✦"}
+.studio[data-winter="true"][data-page="changelog"] .workspace{--season:#be676a;--decor:"✦　🎀　✦"}
+.studio[data-winter="true"][data-page="about"] .workspace{--season:#6da69f;--decor:"✧　♡　✧"}
+.studio[data-winter="true"] .workspace .page-heading,.studio[data-winter="true"] .workspace .hero{border-top:2px solid var(--season);padding-top:22px;position:relative}
+.studio[data-winter="true"] .workspace .page-heading::after,.studio[data-winter="true"] .workspace .hero::after{content:var(--decor);display:block;text-align:right;color:var(--season);font-size:17px;line-height:1.1;margin-top:6px;pointer-events:none}
+.studio[data-winter="true"] .workspace .panel{border-top-color:var(--season)}
+.studio[data-winter="true"] footer{border-top:2px solid var(--season)}
+.las-audio label{display:block;margin:9px 0 0}
+.las-audio input[type=range],.las-audio select{width:100%;accent-color:#248e81}
+.las-audio output{float:right}
+.las-transfer{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:16px;padding:25px;max-width:min(450px,92vw);box-shadow:0 15px 55px #07182a55}
+.las-transfer::backdrop{background:#04162699}
+.las-transfer-actions{display:flex;flex-wrap:wrap;gap:8px}
+
+
+/* Bell centers share the village viewBox coordinates. The rope's top is the pivot. */
+.wx-stage .wx-object.wx-bell {
+    width: max(26px, 5%);
+    height: max(28px, 16%);
+    transform: translate(-50%, 0);
+    transform-origin: 50% 0;
+    overflow: visible;
+    filter: none;
+    scale: 1;
+}
+.wx-stage .wx-bell .wx-bell-art {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    margin-left: -25%;
+    width: 50%;
+    height: auto;
+    transform-origin: 50% 0;
+    filter: drop-shadow(0 1px 1px #40200c88);
+}
+.wx-stage .wx-bell:hover svg { filter: drop-shadow(0 0 4px #ffd36a); }
+.wx-stage .wx-bell:focus-visible { outline: 2px solid #e6b452; outline-offset: 2px; }
+.las-winter .wx-dialog {width:min(620px,92vw);max-height: min(85dvh,810px);overflow:auto}
+.wx-resource-grid {display:grid;gap:8px;margin:16px 0}
+.wx-resource {border:1px solid #82a6b577;border-radius:12px;overflow:hidden}
+.wx-resource summary {padding:12px 14px;font-size:15px;font-weight:650;cursor:pointer}
+.wx-resource-link {display:block;padding:12px 16px;border-top:1px solid #82a6b544;color:inherit;text-decoration:none}
+.wx-resource-link span {display:block;font-size:13px;line-height:1.45;opacity:.82;margin-top:4px}
+.wx-resource-link:hover {background:#1c99891a;text-decoration:underline}
+.wx-attribution {font-size:12px!important;opacity:.77}
+.las-winter .wx-dialog button {margin:3px 3px 3px 0;}
+.studio[data-winter="true"] .sidebar nav button.nav-active {box-shadow:inset 3px 0 #c49745}
+.studio[data-winter="true"][data-theme="light"] .workspace {background-image:radial-gradient(ellipse at top right,#a9ddea35,transparent 44%)}
+.studio[data-winter="true"] .workspace .panel {border-top-color:var(--season,#238477)}
+.studio[data-winter="true"] .workspace .page-heading::after,
+.studio[data-winter="true"] .workspace .hero::after {font-family:system-ui,sans-serif;line-height:1.35}
+.las-release-links {display:flex;gap:8px 16px;justify-content:center;flex-wrap:wrap;margin:3px 0}
+.las-release-links a {color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.wx-deer{animation:none}}
+
+/* 2026 winter collection — raster illustration, paper stationery and subtle trim. */
+.wx-banner {background:#dfeae9;color:#304e48}
+[data-theme=dark] .wx-banner {background:#18323d;color:#f5eddb}
+.wx-kicker {color:#54766b;letter-spacing:1.4px}
+[data-theme=dark] .wx-kicker {color:#d8bd85}
+.wx-title {font-family:Georgia,"Times New Roman",serif!important;font-weight:600;font-size:clamp(31px,4.1vw,55px);letter-spacing:-.9px}
+.wx-copy {z-index:4}
+.wx-stage .wx-layer {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.wx-stage .wx-pine {transform-origin:54.24% 94.6%;transform-box:border-box}
+.wx-stage .wx-gift-snow {opacity:0;transition:opacity .8s ease-in-out .45s}
+.wx-stage.wx-snowed .wx-gift-snow {opacity:1}
+.wx-stage .wx-object.wx-tree {height:56%;width:18%;top:46%;bottom:auto;border-radius:20%;filter:none}
+.wx-stage .wx-object.wx-star {height:16%;width:7%;filter:none}
+.wx-stage .wx-object.wx-santa {filter:none}
+.wx-character {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.wx-stage .wx-man,.wx-stage .wx-deer {width:6.5%;height:23%;filter:none}
+.wx-man-wave .wx-character {transform:rotate(-12deg)}
+.wx-color .wx-pine {filter:saturate(1.45) drop-shadow(0 0 4px #e8b95c77)}
+.wx-sky .wx-village {filter:hue-rotate(12deg) brightness(1.18)}
+.wx-tree-flake {position:absolute;background:#f8fbf4;border:1px solid #a3bdc0;border-radius:50%;width:4px;height:4px;pointer-events:none;z-index:4}
+.wx-stage .wx-object.wx-bell {width:5%;height:18%}
+.wx-stage .wx-bell .wx-bell-art {width:38%;margin-left:-19%}
+.las-winter .wx-buttons button {background:#365b51;border:1px solid #526f65;color:#fffdf4;border-radius:7px;box-shadow:none}
+.las-winter .wx-buttons button:first-child {background:#8e424b;border-color:#8e424b}
+.las-winter .wx-buttons .wx-gift {background:#e3c88f;color:#40372a;border-color:#c5a775}
+.wx-bar {gap:6px 12px}
+.wx-bar a,.wx-bar button,.wx-bar button:first-child {display:inline-flex;align-items:center;justify-content:center;gap:6px;vertical-align:middle;min-height:36px;padding:6px 12px;line-height:1.25;margin:0}
+.wx-bar .wx-play:first-child {background:#dae9df;color:#365b51}
+.las-winter > canvas {z-index:80}
+.las-winter .wx-dialog {border-radius:15px;border-color:#a2afa1;background:#f6f2e9;color:#304b42;padding:24px}
+[data-theme=dark] .las-winter .wx-dialog {background:#192d33;color:#eae9db;border-color:#48615d}
+.wx-dialog::backdrop {backdrop-filter:none;background:#071923b0}
+.wx-dialog h2 {padding-right:40px;font-family:Georgia,"Times New Roman",serif!important;font-weight:600}
+.wx-dialog small {color:#6a7966;letter-spacing:1px;text-transform:uppercase}
+[data-theme=dark] .wx-dialog small {color:#cfbb91}
+.las-winter .wx-dialog .wx-x {position:absolute;right:14px;top:14px;width:36px;height:36px;min-width:36px;min-height:36px;max-width:36px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0;padding:0;line-height:1;font-family:Arial,sans-serif!important;font-size:24px;font-weight:400;background:#8e424b;color:#fff;border:1px solid #a86569}
+.las-winter .wx-dialog button:not(.wx-x),.wx-gift-link {background:#365b51;color:white;border-radius:6px;border:1px solid #476c5d;padding:10px 14px;min-height:38px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-size:13px;font-weight:600;box-sizing:border-box}
+.wx-card {border-radius:6px;overflow:hidden;border:1px solid #b8aa90}
+.wx-card-canvas {position:static;display:block;width:100%;height:auto;max-width:100%;pointer-events:none}
+.wx-keepsakes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0 26px}
+.wx-keepsake {border:1px solid #9baa9b80;border-radius:8px;padding:13px;display:flex;flex-direction:column;gap:6px}
+.wx-keepsake h3 {margin:5px 0 0;font:600 17px/1.3 Georgia,serif}
+.wx-keepsake p {margin:0 0 8px;font-size:13px}
+.wx-keepsake .wx-gift-link,.wx-keepsake .wx-bonus {align-self:start;margin-top:auto!important}
+.wx-gift-preview {height:160px;display:flex;align-items:center;justify-content:center;background:#eae7dc;border:1px solid #a9b5a342;border-radius:4px;overflow:hidden}
+.wx-gift-preview img {width:100%;height:100%;object-fit:contain;max-width:240px;padding:9px;box-sizing:border-box}
+.wx-learning-title {font:600 20px Georgia,serif;margin-bottom:0}
+.wx-resource {border-color:#9baa9b80;border-radius:7px}
+.wx-resource summary {background:#7a99841a;letter-spacing:0;padding:10px 12px}
+.wx-resource-link strong {font-size:14px;font-weight:600}
+.wx-resource-link strong span {display:inline;font-size:inherit;margin:0}
+.wx-resource-link:hover {background:#70948016}
+.studio[data-winter="true"] .topbar {background:#243e40;box-shadow:inset 0 -2px #bd9d62}
+.studio[data-winter="true"] .sidebar {background-image:none}
+.studio[data-winter="true"] .workspace {background-image:none}
+.studio[data-winter="true"][data-theme="light"] .workspace {background-image:linear-gradient(180deg,#deede746,transparent 13rem)}
+.studio[data-winter="true"] .workspace .page-heading::after,.studio[data-winter="true"] .workspace .hero::after {content:"";display:block;width:72px;margin:10px 0 0 auto;height:4px;border-radius:2px;background:repeating-linear-gradient(90deg,var(--season,#517e69) 0 9px,transparent 9px 13px,#c0a56a 13px 21px,transparent 21px 25px)}
+.studio[data-winter="true"] .workspace .panel {border-top-color:color-mix(in srgb,var(--season,#517e69) 65%,var(--border))}
+.studio[data-winter="true"] .workspace .page-heading,.studio[data-winter="true"] .workspace .hero {border-top-color:var(--season,#517e69)}
+.studio[data-winter="true"] .workspace .page-heading::after {pointer-events:none}
+@media(max-width:480px){.wx-gift-preview{height:118px}.wx-keepsake{padding:9px;gap:4px}.wx-keepsake h3{font-size:15px}.wx-dialog h2{font-size:26px}.las-winter .wx-dialog{padding:17px}.wx-bar a,.wx-bar button,.wx-bar button:first-child{padding:6px 7px;min-height:32px}}
+@media(prefers-reduced-motion:reduce){.wx-stage .wx-gift-snow{transition:none}}
+.wx-stage .wx-bell .wx-bell-art {display:block;height:auto;pointer-events:none;user-select:none;transform-origin:50% 0}
+.wx-sled {height:auto;pointer-events:none;user-select:none}
+@media(min-width:801px){.wx-banner{min-height:clamp(180px,18vw,245px);display:flex;align-items:center}.wx-copy{padding-top:34px;padding-bottom:32px}.wx-stage{z-index:0}.wx-wire{z-index:1}}
+@media(max-width:800px){.wx-banner{padding-bottom:max(31vw,126px)}.wx-copy{max-width:100%;box-sizing:border-box}.wx-stage{z-index:0}}
+
+/* Unified panorama: a single full-width 1600 × 365 world. All interactive
+   sprites inherit the exact same transform; nothing is independently capped. */
+.wx-banner {
+    display:block;
+    min-height:0;
+    padding:0;
+    background:linear-gradient(180deg,#dce8e7,#bed6d8);
+    overflow:hidden;
+}
+[data-theme=dark] .wx-banner {
+    background:linear-gradient(180deg,#18323d 0%,#274855 72%,#39565b 100%);
+}
+.wx-stage.wx-world {
+    display:block;
+    position:relative;
+    width:100%;
+    max-width:none;
+    aspect-ratio:1600 / 365;
+    height:auto;
+    left:auto;
+    right:auto;
+    bottom:auto;
+    transform:none;
+    z-index:0;
+    isolation:isolate;
+}
+.wx-world-art {
+    position:absolute;inset:0;display:block;
+    width:100%;height:100%;object-fit:contain;
+    pointer-events:none;user-select:none;
+}
+.wx-copy {
+    position:absolute;left:0;top:0;
+    width:fit-content;max-width:66%;
+    margin:0;padding:clamp(22px,3.1vw,60px) 3vw 12px;
+    z-index:4;pointer-events:none;
+    text-shadow:0 1px 8px color-mix(in srgb,#dce8e7 55%,transparent);
+}
+[data-theme=dark] .wx-copy {text-shadow:0 2px 10px #102a36aa}
+.wx-copy button,.wx-welcome-choice {pointer-events:auto}
+.wx-copy .wx-title {font-size:clamp(32px,4.15vw,68px)}
+.wx-wire {z-index:2;right:4%;top:0;width:46%;max-width:none}
+.wx-flight {z-index:9;left:0;position:absolute;pointer-events:none}
+.wx-trail-star {
+    position:absolute;z-index:8;pointer-events:none;
+    background:#ffe8a0;clip-path:polygon(50% 0%,62% 36%,100% 38%,70% 62%,80% 100%,50% 77%,20% 100%,30% 62%,0 38%,38% 36%);
+    filter:drop-shadow(0 0 4px #ffe4a5);
+}
+.wx-map-item {
+    position:absolute;display:block;
+    pointer-events:none;
+}
+.las-winter .wx-world .wx-map-item .wx-object {
+    position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;
+    padding:0;margin:0;border:none;border-radius:0;box-shadow:none;
+    background:none;transform:none;scale:1;filter:none;pointer-events:auto;
+    overflow:visible;display:block;outline:none;
+}
+.wx-map-image {display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none;transform-origin:center bottom}
+.wx-map-item.wx-hit,.wx-map-item:has(.wx-object:focus-visible) {filter:drop-shadow(0 0 6px #ffd679) drop-shadow(0 0 2px #fff3b5)}
+.wx-map-item .wx-bell .wx-map-image {transform-origin:50% 0}
+.wx-smoke {
+    position:absolute;pointer-events:none;z-index:11;
+    border-radius:50%;background:radial-gradient(ellipse,#fffdf5d9 8%,#f6f8f3b3 40%,#eef3f064 63%,transparent 76%);
+    filter:blur(1px);opacity:0;
+}
+.wx-tree-flake {pointer-events:none;z-index:10}
+.wx-welcome-choice {
+    max-width:min(440px,100%);margin-top:9px;padding:10px 12px;
+    background:#f0f4efeb;border:1px solid #b19768;border-radius:9px;
+    box-shadow:0 6px 18px #18323d25;color:#294b40;
+    text-shadow:none;
+}
+[data-theme=dark] .wx-welcome-choice {background:#1e3a43f5;color:#faefda}
+.wx-welcome-choice p {font:600 13px/1.4 system-ui;margin:0 0 7px;color:inherit}
+.las-winter .wx-welcome-choice button {font-size:12px;min-height:32px;padding:6px 10px;border-radius:6px;margin:2px 4px 0 0}
+.las-winter .wx-welcome-choice .wx-welcome-sound {background:#8e424b}
+.las-winter .wx-welcome-choice .wx-welcome-silent {background:#365b51}
+.wx-welcome-choice[hidden] {display:none}
+@media(max-width:1050px) {
+    .wx-banner {display:flex;flex-direction:column;align-items:stretch;padding:0;min-height:0}
+    .wx-copy {position:relative;order:-1;max-width:100%;width:auto;text-align:center;padding:22px 16px 2px}
+    .wx-copy .wx-title {font-size:clamp(29px,5vw,49px)}
+    .wx-buttons {justify-content:center}
+    .wx-welcome-choice {margin:8px auto 0}
+    .wx-stage.wx-world {width:100%;max-width:none;transform:none}
+    .wx-wire {width:38%;right:3%;top:0}
+}
+/* The snow canvas is a direct child of body, not a transformed page wrapper. */
+.wx-viewport-snow {
+    position:fixed!important;inset:0!important;
+    width:100vw!important;height:100vh!important;
+    height:100dvh!important;max-width:none!important;max-height:none!important;
+    z-index:80;pointer-events:none;display:block;margin:0;padding:0;
+}
+.wx-viewport-snow[hidden] {display:none!important}
+
+/* Each ornament lives wholly inside the card. Keep an actual reserved top
+   strip so labels, version badges, matrices and plot controls cannot overlap. */
+.studio[data-winter="true"] .workspace .page-heading::after,
+.studio[data-winter="true"] .workspace .hero::before,
+.studio[data-winter="true"] .workspace .hero::after {content:none!important;display:none!important}
+.studio[data-winter="true"] .workspace .wx-decorated {
+    position:relative;
+    --wx-ornament-h:54px;
+    padding-top:calc(var(--wx-ornament-h) + 19px);
+}
+.studio[data-winter="true"] .workspace .hero.wx-decorated {--wx-ornament-h:68px;padding-top:86px}
+.studio[data-winter="true"] .workspace .pillars>.wx-decorated {--wx-ornament-h:46px;padding-top:62px}
+.studio[data-winter="true"] .workspace .topic-card.wx-decorated {--wx-ornament-h:62px;padding-top:80px}
+.studio[data-winter="true"] .workspace .wx-decorated > .wx-trim {
+    position:absolute;top:9px;right:13px;bottom:auto;left:auto;
+    width:clamp(70px,13vw,145px);max-width:42%;height:var(--wx-ornament-h);
+    border:0;background:none;box-shadow:none;padding:0;margin:0;min-width:0;min-height:0;
+    display:flex;align-items:center;justify-content:flex-end;z-index:2;
+    cursor:pointer;transition:filter .18s ease;
+}
+.studio[data-winter="true"] .workspace .wx-decorated > .wx-trim .wx-trim-image {
+    width:auto;height:100%;max-width:100%;object-fit:contain;display:block;
+    pointer-events:none;user-select:none;
+}
+.studio[data-winter="true"] .workspace .wx-decorated > .wx-trim:hover,
+.studio[data-winter="true"] .workspace .wx-decorated > .wx-trim:focus-visible,
+.studio[data-winter="true"] .workspace .topic-card:hover > .wx-trim {
+    filter:drop-shadow(0 0 5px #e7b955) drop-shadow(0 0 2px #ffe3a5);
+}
+.studio[data-winter="true"] .workspace .wx-decorated-result {padding-bottom:calc(var(--wx-ornament-h) + 16px)}
+.studio[data-winter="true"] .workspace .wx-decorated-result > .wx-result-trim {top:auto;bottom:9px;right:13px;height:calc(var(--wx-ornament-h)*.90)}
+/* Wider decorative garland is deliberately a non-overlapping sidebar strip. */
+.studio[data-winter="true"] .sidebar {
+    background-image:url('/winter/art/panorama/trim-lights.png');
+    background-repeat:repeat-x;background-position:top center;
+    background-size:auto 24px;padding-top:39px;
+}
+@media(max-width:650px) {
+    .studio[data-winter="true"] .workspace .wx-decorated {--wx-ornament-h:36px;padding-top:53px}
+    .studio[data-winter="true"] .workspace .hero.wx-decorated {--wx-ornament-h:44px;padding-top:60px}
+    .studio[data-winter="true"] .workspace .topic-card.wx-decorated {--wx-ornament-h:42px;padding-top:60px}
+    .studio[data-winter="true"] .workspace .pillars>.wx-decorated {--wx-ornament-h:36px;padding-top:53px}
+    .studio[data-winter="true"] .workspace .wx-decorated-result {padding-bottom:58px}
+    .studio[data-winter="true"] .workspace .wx-decorated > .wx-trim {right:10px;width:85px}
+}
+@media(prefers-reduced-motion:reduce){.wx-flight,.wx-trail-star,.wx-smoke {display:none}}
+
+.wx-map-item.wx-lamp-lit {filter:drop-shadow(0 0 9px #ffcc66) brightness(1.2)}
+.wx-wire circle {pointer-events:visiblePainted;cursor:pointer;transition:filter .2s}
+.wx-wire circle:hover,.wx-wire circle:focus-visible {filter:drop-shadow(0 0 7px #ffe59f) brightness(1.35);outline:none}
+.studio[data-winter="true"] .sidebar {
+    position:relative;background-image:none;padding-top:50px;
+}
+.studio[data-winter="true"] .sidebar > .wx-sidebar-trim {
+    position:absolute;left:10px;right:10px;top:7px;min-width:0;min-height:0;
+    padding:0;border:0;background:none;box-shadow:none;height:33px;
+    display:grid;place-items:center;cursor:pointer;
+}
+.wx-sidebar-trim img {max-width:100%;height:100%;object-fit:contain}
+.wx-sidebar-trim:hover,.wx-sidebar-trim:focus-visible,.wx-sidebar-trim.wx-lit {filter:drop-shadow(0 0 5px #ffd676)}
+/* Where the original panel has a heading, use the heading line itself rather
+   than an empty decorative strip. The ornament reserves the right-hand space. */
+@media(min-width:1000px) {
+    .studio[data-winter="true"] .workspace .wx-header-trim {padding-top:24px}
+    .studio[data-winter="true"] .workspace .wx-header-trim > :is(.panel-heading,.hero-heading) {
+        min-height:calc(var(--wx-ornament-h) + 8px);
+        padding-right:clamp(100px,15vw,160px);
+    }
+    .studio[data-winter="true"] .workspace .hero.wx-header-trim {padding-top:22px}
+    .studio[data-winter="true"] .workspace .topic-card.wx-decorated {padding-top:24px;padding-right:clamp(100px,16vw,166px);min-height:132px}
+}
+@media(max-width:650px) {
+    .studio[data-winter="true"] .sidebar > .wx-sidebar-trim {height:25px}
+}
+
+.wx-map-item {transform-origin:center bottom}
+.wx-map-item:has(.wx-bell) {transform-origin:center top}
+.wx-map-item.wx-covered-present::after {
+    content:"";position:absolute;top:0;left:8%;right:8%;height:16%;
+    border-radius:40% 45% 32% 35%;background:#f6faf6;pointer-events:none;
+    box-shadow:0 2px 1px #deebe7;z-index:1;
+}
+
+/* Panorama refinement: every sprite retains its original paint order.
+   Filter, transform and focus no longer promote children across sprites. */
+.wx-map-item {isolation:isolate;transform-origin:center bottom}
+.wx-map-item:has(.wx-bell),.wx-map-item:has(.wx-santa) {transform-origin:center top}
+.wx-smoke {z-index:70}
+.wx-tree-flake {z-index:69}
+
+/* The sky layer shares the world aspect ratio. Its width is always live,
+   including browser zoom and a resize occurring in the middle of a flight. */
+.wx-flight-layer {
+    position:absolute;left:0;right:0;bottom:0;width:100%;
+    aspect-ratio:1600 / 365;z-index:9;pointer-events:none;
+}
+.wx-flight-layer .wx-flight {position:absolute;left:0;height:auto}
+.wx-flight-layer .wx-flight .wx-sled {
+    display:block;position:relative;top:auto;left:auto;width:100%;
+    height:auto;max-width:none;
+}
+.wx-flight-layer .wx-trail-star,.wx-gift-spark {
+    background:none;clip-path:none;filter:drop-shadow(0 0 4px #ffce55);
+}
+.wx-flight-layer .wx-trail-star::after,.wx-gift-spark::after,.wx-pine-star::after {
+    content:"";position:absolute;inset:0;
+    clip-path:polygon(50% 0%,61.8% 35%,100% 38%,70% 62%,81% 100%,50% 77%,19% 100%,30% 62%,0 38%,38.2% 35%);
+    background:linear-gradient(140deg,#fff7ca 10%,#ffd46c 55%,#d89a38);
+}
+.wx-gift-spark {
+    position:fixed;z-index:92;pointer-events:none;filter:drop-shadow(0 0 5px #ffce55);
+}
+
+/* The tree's tip and ornaments are attached to its own stacking context.
+   Their paths are not part of the pointer-hit mask. */
+.wx-tree-jewels {
+    position:absolute;inset:0;display:block;pointer-events:none;
+    margin:0!important;padding:0!important;
+}
+.wx-pine-star,.wx-crystal {
+    position:absolute;display:block;margin:0!important;padding:0!important;
+    pointer-events:none;
+}
+.wx-pine-star {
+    left:50%;top:0;width:24%;aspect-ratio:1;
+    transform:translate(-50%,-90%);
+    filter:drop-shadow(0 0 4px #ffd66a) drop-shadow(0 0 7px #e6ab42);
+}
+.wx-pine-star-main {transform:translate(-50%,0);width:22%}
+.wx-crystal {
+    width:8%;aspect-ratio: .80;transform-origin:50% -45%;
+    transform:translateX(-50%);
+    border:1px solid #fff7e6a0;border-radius:38% 38% 49% 49%;
+    background:radial-gradient(ellipse at 30% 24%,#fffde9 0 12%,var(--crystal-tone) 28%,#5e929a95 80%,#f2e2b599);
+    box-shadow:inset -1px -1px 2px #133e4a97,0 0 3px #ffe1a866;
+}
+.wx-crystal::before {
+    position:absolute;content:"";bottom:100%;left:50%;width:1px;
+    height:55%;background:#d9ba78;transform:translateX(-50%);
+}
+.wx-decorated-pine.wx-hit .wx-crystal,.wx-trim[data-kind="tree"]:hover .wx-crystal {
+    animation:wx-crystal-sway 1.5s ease-in-out infinite alternate;
+    animation-delay:var(--crystal-delay);
+}
+@keyframes wx-crystal-sway {
+    from {transform:translateX(-50%) rotate(-11deg)}
+    to {transform:translateX(-50%) rotate(11deg)}
+}
+.wx-tree-trim-image {
+    position:relative;display:block;height:100%;aspect-ratio:279 / 494;
+    margin:0!important;flex:none;
+}
+.wx-tree-trim-image > .wx-trim-image {width:100%!important;height:100%!important}
+.studio[data-winter="true"] .workspace .wx-decorated > .wx-trim[data-kind="gifts"] {
+    transform-origin:center top;
+}
+
+/* Compact panels: decoration uses the space to the right of the heading,
+   never a separate empty row. Only the header reserves its width. */
+.studio[data-winter="true"] .workspace .wx-decorated {
+    --wx-ornament-width:clamp(55px,19%,132px);
+    --wx-title-inset:calc(var(--wx-ornament-width) + 4px);
+}
+.studio[data-winter="true"] .workspace .wx-decorated > .wx-trim {
+    width:var(--wx-ornament-width);
+    max-width:32%;right:13px;
+}
+.studio[data-winter="true"] .workspace .wx-decorated:is(.wx-header-trim,:has(> h1),:has(> h2),:has(> h3),:has(> .section-kicker)) {
+    padding-top:24px;
+}
+.studio[data-winter="true"] .workspace .wx-decorated > :is(.panel-heading,.hero-heading) {
+    padding-inline-end:var(--wx-title-inset);
+    min-height:0;
+}
+.studio[data-winter="true"] .workspace .wx-decorated > :is(h1,h2,h3):first-of-type,
+.studio[data-winter="true"] .workspace .wx-decorated > .section-kicker {
+    max-width:calc(100% - var(--wx-title-inset));
+    overflow-wrap:anywhere;
+}
+.studio[data-winter="true"] .workspace .wx-decorated > .section-kicker {
+    display:block;
+}
+.studio[data-winter="true"] .workspace .wx-decorated > :is(h1,h2,h3):first-of-type + p,
+.studio[data-winter="true"] .workspace .wx-decorated > .panel-heading + p {
+    padding-inline-end:var(--wx-title-inset);
+}
+.studio[data-winter="true"] .workspace .hero.wx-decorated {
+    padding-top:32px;
+}
+.studio[data-winter="true"] .workspace .hero.wx-decorated > .hero-heading {
+    min-height:42px;
+}
+.studio[data-winter="true"] .workspace .pillars > .wx-decorated {
+    padding-top:24px;
+}
+.studio[data-winter="true"] .workspace .topic-card.wx-decorated {
+    padding-top:24px;padding-right:24px;min-height:0;
+}
+.studio[data-winter="true"] .workspace .topic-card.wx-decorated > :is(h2,h3,.section-kicker) {
+    max-width:calc(100% - var(--wx-title-inset));
+}
+.studio[data-winter="true"][data-page="reduction"] .workspace .page-heading > h1:has(.wx-row-size) {
+    display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+}
+.studio[data-winter="true"] .wx-row-size {
+    display:inline-flex;align-items:center;flex:none;
+    font:650 clamp(12px,1.15vw,16px)/1.3 system-ui,sans-serif;
+    white-space:nowrap;padding:6px 11px;border-radius:7px;
+    color:var(--muted);background:var(--sidebar);border:1px solid var(--border);
+}
+.studio[data-winter="true"][data-page="reduction"]:has(.wx-row-size) .editor .panel-heading > .dimension-label {
+    display:none;
+}
+@media(max-width:650px) {
+    .studio[data-winter="true"] .workspace .wx-decorated {--wx-ornament-width:clamp(48px,20%,85px)}
+    .studio[data-winter="true"] .workspace .wx-decorated:is(.wx-header-trim,:has(> h1),:has(> h2),:has(> h3),:has(> .section-kicker)),
+    .studio[data-winter="true"] .workspace :is(.hero,.topic-card).wx-decorated,
+    .studio[data-winter="true"] .workspace .pillars > .wx-decorated {
+        padding-top:20px;
+    }
+    .studio[data-winter="true"] .workspace .wx-decorated > .wx-trim {right:10px}
+    .studio[data-winter="true"] .workspace .hero.wx-decorated > .hero-heading {min-height:34px}
+}
+@media(prefers-reduced-motion:reduce) {
+    .wx-flight-layer,.wx-gift-spark {display:none}
+    .wx-crystal {animation:none!important}
+}

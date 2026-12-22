@@ -1,7 +1,7 @@
 /// Code for Event Countdown
 import React, { useEffect, useState } from 'react';
 
-const REVEAL_AT = '2026-12-22T00:00:00-13:30';
+const REVEAL_AT = '2026-12-22T00:00:00-13:45';
 const DEADLINE = new Date(REVEAL_AT).getTime();
 
 const pad = (value) => String(value).padStart(2, '0');
@@ -82,20 +82,20 @@ export default function SecretCountdown({ lang = 'en' }) {
                     >
                         <span>
                             {vi
-                                ? 'Trước khi tới 5:30 a.m. theo giờ Washington, USA (UTC−8) 🇺🇸'
-                                : 'Until 5:30 a.m. Washington (USA) time (UTC−8) 🇺🇸'}
+                                ? 'Trước khi tới 5:45 a.m. theo giờ Washington, USA (UTC−8) 🇺🇸'
+                                : 'Until 5:45 a.m. Washington (USA) time (UTC−8) 🇺🇸'}
                         </span>
                     
                         <span>
                             {vi
-                                ? 'Trước khi tới 1:30 p.m. theo giờ chuẩn UTC (UTC+0) 🌐'
-                                : 'Until 1:30 p.m. UTC (UTC+0) 🌐'}
+                                ? 'Trước khi tới 1:45 p.m. theo giờ chuẩn UTC (UTC+0) 🌐'
+                                : 'Until 1:45 p.m. UTC (UTC+0) 🌐'}
                         </span>
                     
                         <span>
                             {vi
-                                ? 'Trước khi tới 20h30p theo giờ Việt Nam (UTC+7) 🇻🇳'
-                                : 'Until 8:30 p.m. Vietnam time (UTC+7) 🇻🇳'}
+                                ? 'Trước khi tới 20h45p theo giờ Việt Nam (UTC+7) 🇻🇳'
+                                : 'Until 8:45 p.m. Vietnam time (UTC+7) 🇻🇳'}
                         </span>
                     </div>
 

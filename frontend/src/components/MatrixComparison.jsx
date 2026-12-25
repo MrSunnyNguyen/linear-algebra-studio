@@ -61,9 +61,6 @@ function ComparisonGrid({ rows, title, getStatus, vi, vector = false }) {
             <div className="panel-heading">
                 <strong>{title}</strong>
 
-                <span className="dimension-label">
-                    {vector ? `${tr(vi, 'Dimension', 'Số chiều')}: ${rows[0].length}` : `${rows.length} × ${rows[0].length}`}
-                </span>
             </div>
 
             <div className="matrix-comparison-scroll">

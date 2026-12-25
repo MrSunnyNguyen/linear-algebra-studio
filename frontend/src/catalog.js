@@ -285,8 +285,8 @@ export const operations = [
     entry(
         'solve',
         'systems',
-        'Solve Ax = b',
-        'Giải Ax = b',
+        'Solve A𝐱 = 𝐛',
+        'Giải A𝐱 = 𝐛',
         'Ax = b',
         'Reduce [A | b] and identify pivots, free variables or contradictions.',
         'Khử [A | b], tìm trụ, biến tự do hoặc mâu thuẫn.',

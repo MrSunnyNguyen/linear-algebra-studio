@@ -1,3 +1,4 @@
+import CoordinateScene from './v5/CoordinateScene.jsx';
 import React from 'react';
 import {
     number,
@@ -14,7 +15,8 @@ import {
     project3
 } from './animation.js';
 
-import VectorSymbol, { VectorText } from '../components/VectorSymbol.jsx';
+import SvgVectorLabel, { vectorLabelNotation } from '../components/SvgVectorLabel.jsx';
+import { VectorText } from '../components/VectorSymbol.jsx';
 
 import { MathMatrix } from '../Learning.jsx';
 const L = (vi, en, vn) => (vi ? vn : en);
@@ -164,127 +166,24 @@ function Scene({ scene, t, camera, vi, compare, onPointer, onWheel, onEdit }) {
         ...edges.flatMap((e) => e.flatMap((v) => [v, multiply(map, v)])),
         ...grid.flatMap((e) => e.flatMap((v) => [v, multiply(map, v)]))
     ];
-    const extent = Math.max(2, ...all.map((v) => Math.hypot(...v)));
-    const scale = (145 / extent) * camera.zoom;
-    const project = (v) => {
-        const p = dim === 3 ? project3(v, camera.yaw, camera.pitch) : v;
-        return [280 + camera.x + p[0] * scale, 205 + camera.y - p[1] * scale];
-    };
-    const point = (v) => project(v).join(',');
-    const line = (a, b, color, props = {}) => {
-        const p = project(a),
-            q = project(b);
-        return <line x1={p[0]} y1={p[1]} x2={q[0]} y2={q[1]} stroke={color} {...props} />;
-    };
-    const arrow = (v, color, label, key, draggable = false) => {
-        const p = project(v),
-            o = project(origin(dim)),
-            angle = Math.atan2(p[1] - o[1], p[0] - o[0]);
-        const s = 9;
-        return (
-            <g key={key}>
-                {line(origin(dim), v, color, { strokeWidth: 3 })}
-                {Math.hypot(p[0] - o[0], p[1] - o[1]) > 1 && (
-                    <polygon
-                        fill={color}
-                        points={`${p.join(',')} ${p[0] - s * Math.cos(angle - 0.45)},${p[1] - s * Math.sin(angle - 0.45)} ${p[0] - s * Math.cos(angle + 0.45)},${p[1] - s * Math.sin(angle + 0.45)}`}
-                    />
-                )}
-                <circle
-                    cx={p[0]}
-                    cy={p[1]}
-                    r={draggable ? 7 : 4}
-                    fill={color}
-                    className={draggable ? 'drag-point' : ''}
-                    onMouseDown={
-                        draggable
-                            ? (e) => {
-                                  e.stopPropagation();
-                                  onEdit(e, scale);
-                              }
-                            : undefined
-                    }
-                >
-                    <title>
-                        {label}: ({coordinates(v)})
-                    </title>
-                </circle>
-                <text x={p[0] + 9} y={p[1] - 8} fill={color} fontSize="12" fontWeight="600">
-                    {label}
-                </text>
-            </g>
-        );
-    };
-    return (
-        <svg
-            className="explore-scene"
-            viewBox="0 0 560 410"
-            role="img"
-            aria-label={L(vi, 'Interactive coordinate space', 'Không gian tọa độ tương tác')}
-            onMouseDown={onPointer}
-            onWheel={onWheel}
-        >
-            <defs>
-                <clipPath id="explore-clip">
-                    <rect width="560" height="410" rx="12" />
-                </clipPath>
-            </defs>
-            <g clipPath="url(#explore-clip)">
-                {unit.map((v, i) => (
-                    <g key={i}>
-                        {line(
-                            v.map((x) => -extent * x),
-                            v.map((x) => extent * x),
-                            'currentColor',
-                            { opacity: 0.4 }
-                        )}
-                        <text
-                            x={project(v.map((x) => extent * x))[0] + 5}
-                            y={project(v.map((x) => extent * x))[1] - 5}
-                            fill="currentColor"
-                            fontSize="12"
-                        >
-                            {['x', 'y', 'z'][i]}
-                        </text>
-                    </g>
-                ))}
-                {grid.map(([v, w], i) => (
-                    <g key={i}>
-                        {compare && line(v, w, B, { opacity: 0.18, strokeDasharray: '3 4' })}
-                        {line(multiply(frame, v), multiply(frame, w), C, { opacity: 0.38 })}
-                    </g>
-                ))}
-                {edges.map(([v, w], i) => (
-                    <g key={i}>
-                        {compare && line(v, w, B, { opacity: 0.4, strokeDasharray: '4 4' })}
-                        {line(multiply(frame, v), multiply(frame, w), C, { strokeWidth: 2 })}
-                    </g>
-                ))}
-                {map && dim === 2 && (
-                    <polygon
-                        points={[
-                            [0, 0],
-                            [1, 0],
-                            [1, 1],
-                            [0, 1]
-                        ]
-                            .map((v) => point(multiply(frame, v)))
-                            .join(' ')}
-                        fill={C}
-                        fillOpacity=".13"
-                    />
-                )}
-                {pairs.map((p, i) => (
-                    <g key={i}>
-                        {compare && arrow(vector(p.before), B, `${p.name}₀`, 'before')}
-                        {compare && arrow(vector(p.after), A, `${p.name}₁`, 'after')}
-                        {arrow(current(p), C, p.name, 'current', false)}
-                        {onEdit && i === 0 && arrow(vector(p.before), B, '↔', 'edit', true)}
-                    </g>
-                ))}
-            </g>
-        </svg>
-    );
+    const vectors=pairs.flatMap(p=>[
+        ...(compare?[{to:vector(p.before),color:B,name:p.name+'₀',opacity:.65},
+                     {to:vector(p.after),color:A,name:p.name+'₁',opacity:.7}]:[]),
+        {to:current(p),name:p.name,color:C}
+    ]);
+    const segments=[...edges,...grid].flatMap(([a,b],i)=>[
+        ...(compare?[{a,b,color:B,opacity:.25,dashed:true}]:[]),
+        {a:multiply(frame,a),b:multiply(frame,b),color:C,opacity:i<edges.length?.85:.32}
+    ]);
+    const planes=map&&dim===2?[{points:[[0,0],[1,0],[1,1],[0,1]].map(v=>multiply(frame,v)),color:C}]:[];
+    return <CoordinateScene {...{dim,vi,vectors,segments,planes}} extentPoints={all}>
+        {(project,factor)=>{
+            if(!onEdit||!pairs.length)return null;
+            const [x,y]=project(vector(pairs[0].before));
+            return <circle cx={x} cy={y} r="6" fill={B} className="drag-point"
+               onPointerDown={e=>{e.stopPropagation();onEdit(e,factor)}}/>;
+        }}
+    </CoordinateScene>
 }
 
 export default class ExploreLab extends React.Component {
@@ -345,7 +244,7 @@ export default class ExploreLab extends React.Component {
         this.cleanup?.();
         const svg = e.currentTarget.closest('svg');
         const box = svg.getBoundingClientRect();
-        const ratio = 560 / box.width;
+        const ratio = Math.max(540 / box.width,380 / box.height);
         let x = e.clientX,
             y = e.clientY;
         const start = [x, y];
@@ -426,9 +325,6 @@ export default class ExploreLab extends React.Component {
                         <span className="section-kicker">EXPLORE / INTERACTIVE LAB</span>
                         <h2>{text('Mathematics in motion', 'Toán học chuyển động')}</h2>
                     </div>
-                    <span className="dimension-label">
-                        {reduction ? 'REF / RREF' : hasScene ? `${scene.dim}D` : 'DATA'}
-                    </span>
                 </div>
                 <p className="muted">
                     {text(
@@ -436,151 +332,6 @@ export default class ExploreLab extends React.Component {
                         'Phát lại phép toán bằng dữ liệu bạn nhập và kết quả Java.'
                     )}
                 </p>
-                {hasScene ? (
-                    <div className="explore-viewport">
-                        {op?.id === 'inverse' && (
-                            <p className="muted">
-                                {text(
-                                    'Showing the inverse transformation A⁻¹ on the unit basis.',
-                                    'Hiển thị phép biến đổi nghịch đảo A⁻¹ trên cơ sở đơn vị.'
-                                )}
-                            </p>
-                        )}
-                        {op?.id === 'compose' && (
-                            <p className="muted">
-                                {text(
-                                    'Showing the composed transformation AB on the unit basis.',
-                                    'Hiển thị ánh xạ hợp thành AB trên cơ sở đơn vị.'
-                                )}
-                            </p>
-                        )}
-                        <Scene
-                            scene={scene}
-                            t={t}
-                            camera={camera}
-                            vi={vi}
-                            compare={compare}
-                            onPointer={(e) => this.drag(e, scene.dim)}
-                            onWheel={(e) =>
-                                this.setState((s) => ({
-                                    camera: {
-                                        ...s.camera,
-                                        zoom: Math.max(
-                                            0.25,
-                                            Math.min(4, s.camera.zoom * (e.deltaY > 0 ? 0.9 : 1.1))
-                                        )
-                                    }
-                                }))
-                            }
-                            onEdit={canEdit ? (e, scale) => this.drag(e, scene.dim, scale) : null}
-                        />
-                        <p className="muted small">
-                            {text(
-                                scene.dim === 3
-                                    ? 'Drag to orbit; Shift+drag to pan; wheel to zoom.'
-                                    : 'Drag to pan; wheel to zoom.',
-                                'Kéo để xoay/di chuyển; Shift+kéo để pan; cuộn để zoom.'
-                            )}
-                            {canEdit &&
-                                text(
-                                    ' Drag the blue vector endpoint to edit it (recalculates on release).',
-                                    ' Kéo đầu vector xanh để chỉnh sửa (tính lại khi thả).'
-                                )}
-                        </p>
-                        <div className="explore-legend">
-                            <span style={{ color: B }}>{text('Before', 'Trước')}</span>
-                            <span style={{ color: C }}>{text('Current', 'Hiện tại')}</span>
-                            <span style={{ color: A }}>{text('After', 'Sau')}</span>
-                        </div>
-                        <div className="editor-tools">
-                            <button
-                                className="secondary"
-                                onClick={() =>
-                                    this.setState({
-                                        camera: { yaw: 0.55, pitch: 0.35, zoom: 1, x: 0, y: 0 }
-                                    })
-                                }
-                            >
-                                {text('Reset camera', 'Đặt lại góc nhìn')}
-                            </button>
-                            <button
-                                className="secondary"
-                                onClick={() =>
-                                    this.setState((s) => ({
-                                        camera: {
-                                            ...s.camera,
-                                            zoom: Math.min(4, s.camera.zoom * 1.2)
-                                        }
-                                    }))
-                                }
-                            >
-                                Zoom +
-                            </button>
-                            <button
-                                className="secondary"
-                                onClick={() =>
-                                    this.setState((s) => ({
-                                        camera: {
-                                            ...s.camera,
-                                            zoom: Math.max(0.25, s.camera.zoom / 1.2)
-                                        }
-                                    }))
-                                }
-                            >
-                                Zoom −
-                            </button>
-                        </div>
-                    </div>
-                ) : reduction ? (
-                    <div className="explore-matrix-pair">
-                        <div>
-                            <h3>{text('Before operation', 'Trước phép hàng')}</h3>
-                            <MathMatrix rows={frame.before} />
-                        </div>
-                        <div
-                            style={{
-                                opacity: frame.index === frame.next ? 1 : 0.3 + 0.7 * frame.progress
-                            }}
-                        >
-                            <h3>{text('Next exact state', 'Trạng thái chính xác tiếp theo')}</h3>
-                            <MathMatrix rows={frame.after} step={frame.operation} />
-                        </div>
-                        <p>
-                            {frame.operation.operation} · {frame.index + 1}/{result.steps.length}{' '}
-                            {text('states', 'trạng thái')}
-                        </p>
-                    </div>
-                ) : rows ? (
-                    <div className="explore-reveal">
-                        <h3>
-                            {text('Reveal exact output cells', 'Hiện từng ô kết quả chính xác')}
-                        </h3>
-                        <MathMatrix rows={reveal} />
-                        <p>
-                            {shown}/{rows.flat().length}
-                        </p>
-                    </div>
-                ) : (
-                    <div className="explore-reveal">
-                        {data.sections
-                            .slice(0, Math.max(1, Math.ceil(t * data.sections.length)))
-                            .map((s, i) => (
-                                <p key={i}>
-                                    {s.label}:{' '}
-                                    {s.kind === 'rational'
-                                        ? exact(s.value)
-                                        : s.kind === 'boolean' ||
-                                            s.kind === 'text' ||
-                                            s.kind === 'integer'
-                                          ? String(s.value)
-                                          : text(
-                                                'See exact result above',
-                                                'Xem kết quả chính xác phía trên'
-                                            )}
-                                </p>
-                            ))}
-                    </div>
-                )}
                 <div className="explore-controls">
                     <div className="editor-tools">
                         <button className="secondary" onClick={() => this.seek(0)}>
@@ -660,6 +411,99 @@ export default class ExploreLab extends React.Component {
                         )}
                     </div>
                 </div>
+                {hasScene ? (
+                    <div className="explore-viewport">
+                        {op?.id === 'inverse' && (
+                            <p className="muted">
+                                {text(
+                                    'Showing the inverse transformation A⁻¹ on the unit basis.',
+                                    'Hiển thị phép biến đổi nghịch đảo A⁻¹ trên cơ sở đơn vị.'
+                                )}
+                            </p>
+                        )}
+                        {op?.id === 'compose' && (
+                            <p className="muted">
+                                {text(
+                                    'Showing the composed transformation AB on the unit basis.',
+                                    'Hiển thị ánh xạ hợp thành AB trên cơ sở đơn vị.'
+                                )}
+                            </p>
+                        )}
+                        <Scene
+                            scene={scene}
+                            t={t}
+                            vi={vi} compare={compare}
+                            onEdit={canEdit ? (e, scale) => this.drag(e, scene.dim, scale) : null}
+                        />
+                        <p className="muted small">
+                            {text(
+                                scene.dim === 3
+                                    ? 'Drag to orbit; Shift+drag to pan; wheel to zoom.'
+                                    : 'Drag to pan; wheel to zoom.',
+                                'Kéo để xoay/di chuyển; Shift+kéo để pan; cuộn để zoom.'
+                            )}
+                            {canEdit &&
+                                text(
+                                    ' Drag the blue vector endpoint to edit it (recalculates on release).',
+                                    ' Kéo đầu vector xanh để chỉnh sửa (tính lại khi thả).'
+                                )}
+                        </p>
+                        <div className="explore-legend">
+                            <span style={{ color: B }}>{text('Before', 'Trước')}</span>
+                            <span style={{ color: C }}>{text('Current', 'Hiện tại')}</span>
+                            <span style={{ color: A }}>{text('After', 'Sau')}</span>
+                        </div>
+                    </div>
+                ) : reduction ? (
+                    <div className="explore-matrix-pair">
+                        <div>
+                            <h3>{text('Before operation', 'Trước phép hàng')}</h3>
+                            <MathMatrix rows={frame.before} />
+                        </div>
+                        <div
+                            style={{
+                                opacity: frame.index === frame.next ? 1 : 0.3 + 0.7 * frame.progress
+                            }}
+                        >
+                            <h3>{text('Next exact state', 'Trạng thái chính xác tiếp theo')}</h3>
+                            <MathMatrix rows={frame.after} step={frame.operation} />
+                        </div>
+                        <p>
+                            {frame.operation.operation} · {frame.index + 1}/{result.steps.length}{' '}
+                            {text('states', 'trạng thái')}
+                        </p>
+                    </div>
+                ) : rows ? (
+                    <div className="explore-reveal">
+                        <h3>
+                            {text('Reveal exact output cells', 'Hiện từng ô kết quả chính xác')}
+                        </h3>
+                        <MathMatrix rows={reveal} />
+                        <p>
+                            {shown}/{rows.flat().length}
+                        </p>
+                    </div>
+                ) : (
+                    <div className="explore-reveal">
+                        {data.sections
+                            .slice(0, Math.max(1, Math.ceil(t * data.sections.length)))
+                            .map((s, i) => (
+                                <p key={i}>
+                                    {s.label}:{' '}
+                                    {s.kind === 'rational'
+                                        ? exact(s.value)
+                                        : s.kind === 'boolean' ||
+                                            s.kind === 'text' ||
+                                            s.kind === 'integer'
+                                          ? String(s.value)
+                                          : text(
+                                                'See exact result above',
+                                                'Xem kết quả chính xác phía trên'
+                                            )}
+                                </p>
+                            ))}
+                    </div>
+                )}
                 {hasScene && (
                     <div className="coordinate-table">
                         <h3>{text('Coordinate inspector', 'Theo dõi tọa độ')}</h3>
@@ -678,7 +522,7 @@ export default class ExploreLab extends React.Component {
                                                 : interpolate(before, after, t);
                                 return (
                                     <div key={i}>
-                                        <strong>{p.name}</strong>
+                                        <strong><VectorText value={vectorLabelNotation(p.name)} /></strong>
                                         <span>
                                             {text('Before', 'Trước')}: (
                                             {p.before.map(exact).join(', ')})

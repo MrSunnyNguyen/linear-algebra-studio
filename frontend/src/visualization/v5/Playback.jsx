@@ -46,7 +46,6 @@ export default function Playback({ vi, count = 0, children, duration = 4500, tit
     return (
         <div className="v5-playback">
             {title && <h3>{title}</h3>}
-            {children({ t, index, compare, labels })}
             <div className="v5-controls">
                 <div className="v5-buttons">
                     <button className="primary" onClick={toggle}>
@@ -115,6 +114,7 @@ export default function Playback({ vi, count = 0, children, duration = 4500, tit
                     </label>
                 </div>
             </div>
+            {children({ t, index, compare, labels })}
         </div>
     );
 }

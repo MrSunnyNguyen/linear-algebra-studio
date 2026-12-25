@@ -9,8 +9,8 @@ function Root() {
     const [state, setState] = useState(model.get());
     useEffect(() => model.subscribe(setState), []);
     useEffect(() => {
-        document.documentElement.lang = model.get().lang;
-    }, []);
+        document.documentElement.lang = state.lang;
+    }, [state.lang]);
     return <App state={state} model={model} />;
 }
 createRoot(document.getElementById('root')).render(<Root />);

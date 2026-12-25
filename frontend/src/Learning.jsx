@@ -1,7 +1,8 @@
+import CoordinateScene,{palette} from './visualization/v5/CoordinateScene.jsx';
 import React from 'react';
 import { format, rationalValue } from './api.js';
 
-import { groups, operations, labels, operationReason } from './catalog.js';
+import { groups, operations, labels, operationTitle, operationReason } from './catalog.js';
 
 import { formatMathNotation, formatRowTrace } from './mathNotation.js';
 import VectorSymbol, { VectorText } from './components/VectorSymbol.jsx';
@@ -20,7 +21,7 @@ export function Fraction({ value }) {
     return parts.length === 2 ? (
         <span className="math-fraction">
             <span>{parts[0].replace('-', '−')}</span>
-            <span>{parts[1]}</span>
+            <span>{parts[1].replace('-', '−')}</span>
         </span>
     ) : (
         <span>{text.replace('-', '−')}</span>
@@ -32,15 +33,15 @@ export function MathLine({ value }) {
 
     return (
         <span className="math-line">
-            {text.split(/(-?\d+\/\d+|R\d+|\b[ABC]\[\d+,\d+\])/g).map((x, i) => {
-                if (/^-?\d+\/\d+$/.test(x)) {
+            {text.split(/([+-]?\d+\/[+-]?\d+|[Rw]\d+|\b[ABC]\[\d+,\d+\])/g).map((x, i) => {
+                if (/^[+-]?\d+\/[+-]?\d+$/.test(x)) {
                     return <Fraction key={i} value={x} />;
                 }
 
-                if (/^R\d+$/.test(x)) {
+                if (/^[Rw]\d+$/.test(x)) {
                     return (
                         <span key={i}>
-                            R<sub>{x.slice(1)}</sub>
+                            {x[0]}<sub>{x.slice(1)}</sub>
                         </span>
                     );
                 }
@@ -57,7 +58,7 @@ export function MathLine({ value }) {
                 return (
                     <span key={i}>
                         <VectorText
-                            value={x.replace(/\*/g, ' \u00D7 ').replace(/<->/g, ' \u2194 ')}
+                            value={x.replace(/-(?=\d|R|$)/g, '−').replace(/\*/g, ' \u00D7 ').replace(/<->/g, ' \u2194 ')}
                         />
                     </span>
                 );
@@ -337,6 +338,9 @@ export function WorkedSolution({ op, state, lang }) {
                     <span className="step-number">3</span>
                     <div>
                         <h3>{local(vi, 'Carry out the calculation', 'Thực hiện phép tính')}</h3>
+                        {op.id === 'multiply' && <p>{local(vi,
+                            'For each entry, pair a row of A with a column of B. Multiply matching terms and add the products.',
+                            'Với mỗi ô, lấy một hàng của A và một cột của B. Nhân từng cặp phần tử tương ứng rồi cộng các tích.')}</p>}
                         {equations.length > 0 ? (
                             <div className="equation-stack">
                                 {equations.map((e, i) => (
@@ -381,7 +385,7 @@ function Heatmap({ rows, title, vi }) {
         h = 40;
     return (
         <figure className="data-figure">
-            <figcaption>{title}</figcaption>
+            <figcaption><VectorText value={vectorLabelNotation(title)} /></figcaption>
             <svg
                 viewBox={`0 0 ${w * values[0].length + 8} ${h * values.length + 8}`}
                 role="img"
@@ -437,146 +441,16 @@ function Arrows({ items, vi, gridMatrix }) {
             : null;
     const apply = (x, y) =>
         mat ? [mat[0][0] * x + mat[0][1] * y, mat[1][0] * x + mat[1][1] * y] : [x, y];
-    const corners = mat ? [-1, 1].flatMap((x) => [-1, 1].map((y) => apply(x, y))).flat() : [];
-    const extent = Math.max(1, ...data.flatMap((x) => x.p.map(Math.abs)), ...corners.map(Math.abs));
-    const scale = 108 / extent,
-        px = (x) => 160 + x * scale,
-        py = (y) => 136 - y * scale;
-    const colors = ['#2563eb', '#0d9488', '#d97706', '#a855f7', '#e11d48', '#0891b2'];
-    return (
-        <figure className="data-figure vector-view">
-            <figcaption>
-                {local(
-                    vi,
-                    dim === 3 ? '3D vectors (oblique projection)' : 'Vector geometry',
-                    dim === 3 ? 'Vector 3D (hình chiếu xiên)' : 'Hình học vector'
-                )}
-            </figcaption>
-            <svg viewBox="0 0 320 272" role="img" aria-label="Input-derived vector geometry">
-                <defs>
-                    {colors.map((c, i) => (
-                        <marker
-                            key={i}
-                            id={`arrow-${i}`}
-                            markerWidth="6"
-                            markerHeight="6"
-                            refX="5"
-                            refY="3"
-                            orient="auto"
-                        >
-                            <path d="M0 0L6 3L0 6Z" fill={c} />
-                        </marker>
-                    ))}
-                </defs>
-                {Array.from({ length: 9 }, (_, i) => (
-                    <g key={i}>
-                        <line
-                            x1={52 + i * 27}
-                            x2={52 + i * 27}
-                            y1="28"
-                            y2="244"
-                            className="plot-grid"
-                        />
-                        <line
-                            x1="52"
-                            x2="268"
-                            y1={28 + i * 27}
-                            y2={28 + i * 27}
-                            className="plot-grid"
-                        />
-                    </g>
-                ))}
-                <path d="M20 136H300M160 12V258" className="plot-axis" />
-                <text x="302" y="132">
-                    x
-                </text>
-                <text x="166" y="14">
-                    y
-                </text>
-                <text x="145" y="150">
-                    0
-                </text>
-                {dim === 3 && (
-                    <g>
-                        <line
-                            x1="160"
-                            y1="136"
-                            x2={px(-0.55)}
-                            y2={py(-0.35)}
-                            className="plot-axis"
-                        />
-                        <text x={px(-0.55) - 12} y={py(-0.35) + 12}>
-                            z
-                        </text>
-                    </g>
-                )}
-                {mat &&
-                    [-1, -0.5, 0, 0.5, 1].flatMap((t, i) =>
-                        [
-                            [apply(t, -1), apply(t, 1)],
-                            [apply(-1, t), apply(1, t)]
-                        ].map(([a, b], j) => (
-                            <line
-                                key={`${i}-${j}`}
-                                x1={px(a[0])}
-                                y1={py(a[1])}
-                                x2={px(b[0])}
-                                y2={py(b[1])}
-                                stroke="#0d9488"
-                                strokeOpacity=".5"
-                                strokeDasharray="3 3"
-                            />
-                        ))
-                    )}
-                {data.map((d, i) => (
-                    <g key={i}>
-                        <line
-                            x1="160"
-                            y1="136"
-                            x2={px(d.p[0])}
-                            y2={py(d.p[1])}
-                            stroke={colors[i % 6]}
-                            strokeWidth="2.5"
-                            markerEnd={`url(#arrow-${i % 6})`}
-                        />
-                        <circle cx={px(d.p[0])} cy={py(d.p[1])} r="3" fill={colors[i % 6]} />
-
-                        <SvgVectorLabel
-                            x={px(d.p[0]) + 5}
-                            y={py(d.p[1]) - 6 - (i % 3) * 10}
-                            fontSize="11"
-                            fill={colors[i % 6]}
-                            value={d.name}
-                        />
-                    </g>
-                ))}
-            </svg>
-            <div className="plot-legend">
-                {data.map((d, i) => (
-                    <div key={i}>
-                        <i style={{ background: colors[i % 6] }} />
-                        <VectorText value={vectorLabelNotation(d.name)} />
-                        {' = '}({d.v.map(asText).join(', ')})
-                    </div>
-                ))}
-            </div>
-            <small>
-                {local(
-                    vi,
-                    'Coordinates are exact; screen geometry is approximate.',
-                    'Tọa độ chính xác; hình chiếu trên màn hình là gần đúng.'
-                )}
-                {mat &&
-                    local(
-                        vi,
-                        ' Dashed grid is the image of a unit grid under A.',
-                        ' Lưới nét đứt là ảnh của lưới đơn vị qua A.'
-                    )}
-            </small>
-        </figure>
-    );
+    const segments=mat?[-2,-1,0,1,2].flatMap(k=>[
+        {a:apply(-2,k),b:apply(2,k),color:palette[1],opacity:.4},
+        {a:apply(k,-2),b:apply(k,2),color:palette[1],opacity:.4}
+    ]):[];
+    return <CoordinateScene dim={dim} vi={vi} segments={segments}
+        vectors={items.map(({v,name})=>({to:v.map(num),name}))}/>;
 }
+
 function Components({ items, vi }) {
+    if (!items.length) return null;
     return (
         <div>
             {items.map(({ v, name }, i) => (
@@ -603,26 +477,10 @@ function PolynomialPlot({ a, b, result, vi }) {
             <figcaption>
                 {local(vi, 'Polynomial curves on [−2, 2]', 'Đồ thị đa thức trên [−2, 2]')}
             </figcaption>
-            <svg viewBox="0 0 320 200" role="img" aria-label="Polynomial curves">
-                <path d="M16 100H304M160 12V188" className="plot-axis" />
-                {series.map((d, i) => (
-                    <polyline
-                        key={i}
-                        points={d.y
-                            .map((y, j) => `${16 + j * 2.88},${100 - (82 * y) / max}`)
-                            .join(' ')}
-                        fill="none"
-                        stroke={['#2563eb', '#d97706', '#0d9488'][i]}
-                        strokeWidth="2.5"
-                    />
-                ))}
-                <text x="16" y="115">
-                    −2
-                </text>
-                <text x="288" y="115">
-                    2
-                </text>
-            </svg>
+            <CoordinateScene vi={vi} extentPoints={[[2,max],[-2,-max]]}>
+              {project=>series.map((d,i)=><polyline key={i} points={d.y.map((y,j)=>project([xs[j],y]).join(',')).join(' ')}
+                stroke={['#2563eb','#d97706','#0d9488'][i]} fill="none" strokeWidth="2"/>)}
+            </CoordinateScene>
             <div className="plot-legend">
                 {series.map((d, i) => (
                     <div key={i}>
@@ -661,39 +519,15 @@ function SystemPlot({ a, b, vi }) {
             <figcaption>
                 {local(vi, 'Lines of the input system', 'Các đường thẳng của hệ đã nhập')}
             </figcaption>
-            <svg viewBox="0 0 320 260" role="img" aria-label="System of equations">
-                <defs>
-                    <clipPath id="system-clip">
-                        <rect x="18" y="12" width="284" height="236" />
-                    </clipPath>
-                </defs>
-                <path d="M18 130H302M160 12V248" className="plot-axis" />
-                <g clipPath="url(#system-clip)">
-                    {m.map(([x, y], i) =>
-                        y !== 0 ? (
-                            <line
-                                key={i}
-                                x1={px(-extent)}
-                                y1={py((v[i] + x * extent) / y)}
-                                x2={px(extent)}
-                                y2={py((v[i] - x * extent) / y)}
-                                stroke={colors[i % 5]}
-                                strokeWidth="2.4"
-                            />
-                        ) : x !== 0 ? (
-                            <line
-                                key={i}
-                                x1={px(v[i] / x)}
-                                x2={px(v[i] / x)}
-                                y1="12"
-                                y2="248"
-                                stroke={colors[i % 5]}
-                                strokeWidth="2.4"
-                            />
-                        ) : null
-                    )}
-                </g>
-            </svg>
+            <CoordinateScene vi={vi} extentPoints={[[extent,extent]]}>
+               {(project,factor)=>m.map(([x,y],i)=>{
+                  const length=Math.hypot(x,y);
+                  if(!length)return null;
+                  const [cx,cy]=project([x*v[i]/length**2,y*v[i]/length**2]);
+                  const r=(Math.hypot(cx,cy)+800)/length;
+                  return <line key={i} x1={cx-y*r} y1={cy-x*r} x2={cx+y*r} y2={cy+x*r} stroke={colors[i%5]} strokeWidth="2"/>;
+               })}
+            </CoordinateScene>
             <div className="plot-legend">
                 {a.map((r, i) => (
                     <div key={i}>
@@ -744,7 +578,7 @@ export function VisualResult({ op, state, vi }) {
             })
         );
     const polynomial = op.id === 'polynomial' || op.id === 'polynomial-scale';
-    const vectorGeometry =
+    const vectorGeometry = !(op.group==="transforms" && ![a.length,a[0].length].every(n=>[2,3].includes(n))) && (
         op.id.startsWith('vector-') ||
         [
             'dot',
@@ -759,9 +593,9 @@ export function VisualResult({ op, state, vi }) {
             'left-null-space',
             'basis',
             'spaces'
-        ].includes(op.id);
+        ].includes(op.id));
     return (
-        <section className="visual-result">
+        <section className="visual-result wide-visual">
             <div className="section-kicker">
                 {local(vi, 'VISUAL INTERPRETATION', 'DIỄN GIẢI TRỰC QUAN')}
             </div>
@@ -833,15 +667,12 @@ export function VisualResult({ op, state, vi }) {
                     />
                 ))}
             </div>
-            <a className="solution-link" href="#worked-solution">
-                {local(vi, 'Read the worked solution ↓', 'Xem lời giải từng bước ↓')}
-            </a>
         </section>
     );
 }
 export function ReductionVisual({ result, vi }) {
     return (
-        <section className="visual-result">
+        <section className="visual-result wide-visual reduction-pair">
             <Heatmap
                 rows={result.steps[0].matrixAfter}
                 title={local(vi, 'Original matrix', 'Ma trận gốc')}
@@ -908,11 +739,11 @@ export function Lessons({ lang, model }) {
                         .filter((o) => o.group === g[0])
                         .map((o) => (
                             <article key={o.id} className="lesson-entry">
-                                <h3>{o[lang]}</h3>
+                                <h3><VectorText value={operationTitle(o, lang)} /></h3>
                                 <div className="formula">
                                     <MathLine value={o.formula} />
                                 </div>
-                                <p>{vi ? o.whyVi : o.whyEn}</p>
+                                <p><VectorText value={operationReason(o, lang)} /></p>
                                 <button
                                     className="secondary"
                                     onClick={() => model.navigate(g[0], o.id)}

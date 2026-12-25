@@ -21,9 +21,14 @@ export function vectorLabelNotation(value) {
         return expressions[text];
     }
 
+    const transformed = /^T\(v(\d+)\)$/.exec(text);
+    if (transformed) return 'T(@v(v,' + transformed[1] + '))';
     return text.replace(
         /^([abcepqruvwxEN])([0-9\u2080-\u2089]*)(?=$| \()/,
-        (_, symbol, index) => `@v(${symbol})${index}`
+        (_, symbol, index) => {
+            const digits = index.replace(/[₀-₉]/g, char => String(char.charCodeAt(0) - 0x2080));
+            return digits ? '@v(' + symbol + ',' + digits + ')' : '@v(' + symbol + ')';
+        }
     );
 }
 

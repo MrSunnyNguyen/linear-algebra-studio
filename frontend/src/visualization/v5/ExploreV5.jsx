@@ -128,6 +128,11 @@ function Explorer({ op, state, result, vi, onVectorEdit }) {
     const choices = groups.length && hasNew && geo ? ['both', 'algebra', 'geometry'] : [];
     const showLab = hasNew && (!choices.length || view !== 'algebra');
     const showReduction = groups.length > 0 && (!choices.length || view !== 'geometry');
+    // Do not project an unsupported domain or codomain into a false 2D scene.
+    if(op && ((['transform','transform-batch'].includes(op.id) &&
+       ![state.matrix.length,state.matrix[0].length].every(n=>[2,3].includes(n))) ||
+       (op.group==='vectors' && ![2,3].includes(state.matrix[0].length)))) return null;
+    if(!hasNew&&!groups.length&&op)return <ExploreLab {...{ op,state,vi,onVectorEdit }} />;
     return (
         <section className="panel explore-lab v5-lab">
             <div className="panel-heading">
@@ -135,15 +140,6 @@ function Explorer({ op, state, result, vi, onVectorEdit }) {
                     <span className="section-kicker">EXPLORE / v0.5</span>
                     <h2>{tr(vi, 'Mathematics in motion', 'Toán học chuyển động')}</h2>
                 </div>
-                <span className="dimension-label">
-                    {!hasNew && !groups.length
-                        ? tr(vi, 'Original view', 'Góc nhìn cũ')
-                        : type === 'algebra'
-                          ? tr(vi, 'Algebra', 'Đại số')
-                          : type === 'geometry'
-                            ? tr(vi, 'Geometry', 'Hình học')
-                            : tr(vi, 'Both perspectives', 'Hai góc nhìn')}
-                </span>
             </div>
             <p className="muted">
                 {tr(
@@ -172,16 +168,6 @@ function Explorer({ op, state, result, vi, onVectorEdit }) {
             )}
             {showLab && <Lab {...{ op, state, vi, onVectorEdit }} />}
             {showReduction && <ReductionAnimator groups={groups} vi={vi} />}
-            {!hasNew && !groups.length && (
-                <p className="notice">
-                    {tr(
-                        vi,
-                        'This operation keeps its existing visualization. Result reveal is not a sequence of mathematical operations.',
-                        'Phép toán này giữ visualization cũ. Hiện dần kết quả không phải là các bước biến đổi toán học.'
-                    )}
-                </p>
-            )}
-            {!hasNew && !groups.length && op && <ExploreLab {...{ op, state, vi, onVectorEdit }} />}
         </section>
     );
 }

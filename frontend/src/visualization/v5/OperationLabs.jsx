@@ -102,11 +102,11 @@ export function VectorLab({ op, state, vi }) {
                 <p>
                     <VectorText value={'@v(u) \u00B7 @v(v) = '} />
                     <Fraction value={raw} /> ·{' '}
-                    {tr(
+                    <VectorText value={tr(
                         vi,
-                        'Projection is onto the line spanned by u (when u ≠ 0).',
-                        'Chiếu lên đường thẳng sinh bởi u (khi u ≠ 0).'
-                    )}
+                        'Projection is onto the line spanned by @v(u) (when @v(u) ≠ 0).',
+                        'Chiếu lên đường thẳng sinh bởi @v(u) (khi @v(u) ≠ 0).'
+                    )} />
                 </p>
             )}
             {op.id === 'cross' && (

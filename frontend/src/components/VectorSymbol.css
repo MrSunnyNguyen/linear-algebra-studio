@@ -37,13 +37,13 @@
 /* Short lowercase letters: x, u, v, etc. */
 
 .vector-symbol__letter[data-short='true'] > svg.vector-symbol__accent {
-    bottom: 0.8;
+    bottom: 0.68em;
 }
 
 /* Vector symbols with an additional hat. */
 
 .vector-symbol__letter > svg.vector-symbol__accent--hat {
-    height: 0.8;
+    height: 0.64em;
 }
 
 .vector-symbol sub {

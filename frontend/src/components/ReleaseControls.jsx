@@ -23,9 +23,20 @@ export function TransferDialog({pending,model,lang}){
         if(pending&&!ref.current.open)ref.current.showModal();
         if(!pending&&ref.current.open)ref.current.close();
     },[pending]);
-    return <dialog className="las-transfer" ref={ref} onCancel={e=>{e.preventDefault();model.finishTransfer(null)}}>
-        <h2>{vi?'Giữ dữ liệu đã nhập?':'Keep your entries?'}</h2>
-        <p>{vi?'Chọn vị trí ma trận ở phép tính mới. Ô còn lại dùng dữ liệu mẫu. Kích thước được kiểm tra khi tính.':'Choose which matrices to carry into the next operation. Other fields use defaults. Dimensions are checked before calculation.'}</p>
+    const canKeep = pending?.choices.some(choice => choice.id !== 'default');
+    return <dialog aria-labelledby="transfer-title" aria-describedby="transfer-details" className="las-transfer" ref={ref} onCancel={e=>{e.preventDefault();model.finishTransfer(null)}}>
+        <h2 id="transfer-title">
+            {canKeep
+                ? (vi ? 'Giữ dữ liệu đã nhập?' : 'Keep your entries?')
+                : (vi ? 'Không thể chuyển dữ liệu' : 'These entries cannot be carried over')}
+        </h2>
+        <p id="transfer-details">
+            {canKeep
+                ? (vi ? 'Chọn dữ liệu muốn giữ. Các ô còn lại sẽ dùng dữ liệu mẫu. Hãy kiểm tra kích thước trước khi tính.'
+                      : 'Choose what to keep. Other fields use sample values. Check the dimensions before calculating.')
+                : (vi ? 'Dữ liệu hiện tại không phù hợp với định dạng đầu vào mới. Dùng dữ liệu mẫu hoặc quay lại để giữ nguyên bài đang làm.'
+                      : 'Your entries do not fit the new input format. Use sample values or cancel to keep working on the current problem.')}
+        </p>
         <div className="las-transfer-actions">{pending?.choices.map(c=><button key={c.id} className={c.id==='default'?'secondary':'primary'} onClick={()=>model.finishTransfer(c.id)}>{c.label}</button>)}<button className="secondary" onClick={()=>model.finishTransfer(null)}>{vi?'Quay lại':'Cancel'}</button></div>
     </dialog>
 }

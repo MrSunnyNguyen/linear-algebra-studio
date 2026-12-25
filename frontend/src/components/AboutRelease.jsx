@@ -98,20 +98,6 @@ export default function AboutRelease({ lang = 'en', releaseVersion = CURRENT_VER
                 </p>
             </div>
 
-            {/* Philosophy */}
-
-            <div className="about-release-section">
-                <span className="section-kicker">
-                    {vi ? 'TRIẾT LÝ PHÁT TRIỂN' : 'PROJECT PHILOSOPHY'}
-                </span>
-
-                <blockquote className="about-release-quote">
-                    {vi
-                        ? 'Đáp án của một bài toán không bao giờ là đủ trước khi ta hiểu được bản chất toán học đằng sau nó.'
-                        : 'The answer to a math problem is never enough before being figured out by its underlying mathematical fundamentals.'}
-                </blockquote>
-            </div>
-
             {/* Copyright */}
 
             <div className="about-release-section">

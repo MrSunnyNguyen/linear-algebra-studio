@@ -1,0 +1,197 @@
+.studio .topbar{position:sticky!important;top:0;z-index:85;display:flex;flex-wrap:wrap;height:auto!important;gap:0 12px;padding:7px 2% 0!important}
+.studio button.brand{background:none;border:none;color:inherit;text-align:left;padding:0;min-width:0}
+.directory{flex:1 0 100%;display:flex;justify-content:center;margin-top:4px}
+.directory button,.pager button,.fold{font:inherit;font-weight:600;color:inherit;background:none;border:0;cursor:pointer}
+.directory button{padding:9px clamp(6px,.77vw,16px);font-size:clamp(12px,.89vw,15px)}
+.directory button:is(:hover,:focus-visible,[aria-current]),.directory .is-open>button,.pager button:hover,.fold:hover{background:#70baae30;color:var(--teal)}
+.directory [aria-current]{box-shadow:inset 0 -3px #e6bd74}
+.flyout{position:absolute;inset:100% 0 auto;background:var(--panel,#1b3540);color:var(--text);border-block:1px solid #819eaa66;box-shadow:0 16px 22px #00122029;padding:18px max(5vw,calc(50% - 640px));display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));max-height:65vh;overflow:auto}
+.flyout section{border-left:1px solid #899ea23d;padding-inline:15px}
+.flyout strong{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+.flyout button{display:block;text-align:left;width:100%;font-weight:500;border-radius:5px}
+.flyout section:only-child{columns:3}
+.flyout section:only-child strong{column-span:all}
+.studio .sidebar{top:104px;max-height:calc(100dvh - 104px)}
+.fold{float:right;font-size:22px;letter-spacing:1px;line-height:24px}
+.studio .sidebar nav button svg{width:26px;height:26px;flex:none}
+@media(min-width:961px){
+.studio[data-compact=true] .shell{grid-template-columns:78px minmax(0,1fr)}
+.studio[data-compact=true] .sidebar{padding:12px 7px;width:78px}
+.studio[data-compact=true] .sidebar :is(nav button span,.sidebar-bottom,.wx-sidebar-trim,.sidebar-label,.section-kicker){display:none!important}
+.studio[data-compact=true] .sidebar nav button{padding:9px;justify-content:center}
+.studio[data-compact=true] .fold{float:none;width:100%}
+}
+html{scroll-padding-top:116px}
+.pager{display:flex;justify-content:center;align-items:center}
+.pager button{padding:0;width:22px;height:36px;font-size:20px;border-radius:5px}
+.pager i{display:block;margin:auto;background:currentColor;width:7px;height:7px;border-radius:7px;opacity:.4}
+.pager [aria-current] i{width:19px;opacity:1;background:var(--teal)}
+.sketchbook{width:100%;max-width:520px;justify-self:center}
+.deck .las-start{min-height:360px}
+.studio :is(.las-key,.las-equation,.formula,.vector-symbol,.vector-symbol__letter,.las-sketch strong,.las-sketch figcaption,.las-sketch em,.las-sketch i){font-style:normal!important;font-family:inherit!important}
+.studio .formula{position:relative;display:table;max-width:100%;margin:13px 4px;padding:12px 22px;background:#def4ea;color:#124942;border-radius:26px 43px 34px 29px / 55% 61% 46% 48%;border:1px solid #92bfae;overflow-wrap:anywhere}
+.formula:before{content:'';position:absolute;right:9px;top:-7px;width:7px;height:19px;border:2px solid #998458;border-radius:8px;rotate:23deg}
+.input-pair{column-gap:32px!important}
+.input-pair>:nth-child(2){position:relative}
+.input-pair>:nth-child(2):before{content:'';position:absolute;left:-16px;top:5%;height:90%;border-left:1px solid #8299ae88}
+@media(max-width:960px){.directory,.fold{display:none}.studio .topbar{padding-bottom:6px!important}.studio .sidebar{max-height:none;top:0}.deck .las-start{min-height:0}}
+@media(max-width:680px){.input-pair>:nth-child(2):before{display:none}.pager button{width:19px}}
+/* Light hit areas stay stationary while the bulb dims. */
+.studio .rack{display:flex!important;align-items:flex-start;justify-content:center;pointer-events:auto;filter:none!important}
+.studio .sky-lights{position:absolute;top:0;left:50%;translate:-50%;width:min(34vw,570px);height:44px}
+.studio .rack>span{flex:1;display:grid;place-items:center;cursor:pointer;position:relative;pointer-events:auto;color:var(--tone);min-width:0;height:100%;margin:0;padding:0;line-height:1}
+.rack.strand:before{content:'';position:absolute;inset:0 0 auto;height:18px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 0Q25 27 50 0Q75 27 100 0' stroke='%23518373' stroke-width='1.8' fill='none'/%3E%3C/svg%3E") center/100% 100%}
+.rack>span>i{display:block;position:relative;width:min(70%,26px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff9 3%,currentColor 40%,#0002),currentColor;box-shadow:0 0 7px color-mix(in srgb,currentColor 68%,white),0 0 18px currentColor;transition:filter .2s,box-shadow .25s}
+.rack:not(.candles,.gifts)>span>i{position:absolute;top:calc(11px + var(--dip))}
+.rack:not(.candles,.gifts)>span>i:before{content:'';position:absolute;bottom:100%;height:calc(11px + var(--dip));left:50%;border-left:1px solid #b99e6d}
+.rack.strand>span>i{width:min(68%,14px);top:calc(6px + var(--dip))}
+.rack.strand>span>i:before{height:6px}
+.rack.lanterns>span>i{border:4px solid #46655d;border-radius:2px;aspect-ratio:.73;background:#ffe5a4;color:#ffd180}
+.lanterns b{position:absolute;inset:-10px -6px auto;height:10px;background:#567369;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.studio .rack:not(.candles)>span.unlit>i,.studio .wx-crystal.unlit,.wx-lamp.unlit{filter:brightness(.39)!important;box-shadow:none!important}
+.studio .wx-crystal{pointer-events:auto;cursor:pointer;animation:none!important;box-shadow:0 0 5px var(--crystal-tone)}
+.studio .wx-pine-star-main{width:24%}
+.rack.candles>span>i{width:min(58%,18px);height:50%;align-self:end;border-radius:25% 25% 3px 3px;background:linear-gradient(90deg,#ae5348,#f18a65,#aa4039);box-shadow:none}
+.candles i:before{content:'';position:absolute;left:46%;top:-6px;height:7px;border-left:2px solid #231911}
+.candles b{position:absolute;left:50%;bottom:110%;translate:-50%;width:10px;height:19px;background:radial-gradient(ellipse at bottom,#fffcef 23%,#ffbd46 65%,#ef772b);border-radius:90% 10% 55% 45%;box-shadow:0 0 18px 7px #ffc85699;transform-origin:bottom;transition:scale .62s,opacity .65s;animation:flicker 1s var(--lag) infinite alternate}
+.candles i:after{content:'';position:absolute;bottom:132%;left:40%;width:6px;height:11px;background:#fff7;filter:blur(3px);border-radius:50%;animation:smoke 2s var(--lag) infinite}
+.candles .unlit b{scale:0;opacity:0}
+.candles .unlit i:after{animation-iteration-count:1;opacity:0}
+.candles .unlit:after{content:'〰';position:absolute;top:20%;color:#698590;opacity:0;animation:breeze .55s}
+@keyframes smoke{from{transform:translateY(0);opacity:.3}to{transform:translate(7px,-29px) scale(2);opacity:0}}
+@keyframes breeze{from{transform:translateX(-18px);opacity:.9}to{transform:translateX(14px);opacity:0}}
+@keyframes flicker{from{transform:rotate(-10deg)}to{transform:rotate(7deg) scaleY(.83)}}
+.driveways{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:24}
+.studio .parcel{display:block;position:absolute;inset:25% 4% 2%;width:92%;height:73%;border-radius:2px;background:linear-gradient(90deg,transparent 42%,#ffe0a0 42% 57%,transparent 57%),var(--tone);box-shadow:none;pointer-events:none}
+.studio .gifts .parcel{height:55%;top:35%;width:92%}
+.parcel b{position:absolute;left:-4%;width:108%;height:29%;top:-9%;background:inherit;filter:brightness(1.13);box-shadow:0 2px 1px #0003;transition:transform .48s;transform-origin:left}
+.parcel b:after{content:'';position:absolute;bottom:96%;left:0;width:100%;height:calc(var(--pack,0%) * 4);background:#f8ffff;border-radius:60% 55% 4% 5%;transition:height .5s}
+.parcel b:before{content:'∞';position:absolute;bottom:32%;left:50%;translate:-50%;color:#ffc470;font:bold 16px/1 serif}
+.unwrapped .parcel b{transform:translate(-25%,-85%) rotate(-55deg)}
+.unwrapped .parcel b:after{height:0}
+.winter-mote,.flying-gold{position:fixed;pointer-events:none;z-index:10010;line-height:1;text-shadow:0 0 6px currentColor}
+.flying-gold{left:-100px;top:-100px;width:200px;height:200px;filter:drop-shadow(0 0 14px #ffbc38)}
+.flying-gold:before,.rack.stars i{content:'';display:block;width:100%;height:100%;background:#ffdf72;clip-path:polygon(50% 0,64% 31%,98% 35%,72% 57%,79% 91%,50% 73%,21% 91%,28% 57%,2% 35%,36% 31%)}
+.rack.stars i{height:auto}
+@media(max-width:1100px){.studio .sky-lights{width:30vw}.studio .topbar .engine-status{display:none}}
+@media(max-width:860px){.studio .sky-lights{position:relative;left:auto;translate:none;width:100%;order:10;height:32px}}
+@media(prefers-reduced-motion:reduce){.candles b,.candles i:after,.candles .unlit:after{animation:none}.parcel b,.candles b{transition:none}}
+.studio .topbar{z-index:85!important}
+@media(min-width:961px){.studio[data-winter] .shell>.sidebar{position:sticky!important;top:102px!important;max-height:calc(100dvh - 102px);overflow-y:auto;align-self:start}}
+@media(max-width:1750px){.studio[data-winter=true] .header-actions .engine-status{display:none}}
+.studio .entry-guide .formula,.studio .formula *{color:#124942!important;font-style:normal!important}
+.studio .entry-guide .formula{overflow:visible;font-size:1.17rem;padding:12px 21px;margin-top:20px}
+.studio .v5-scene>svg{height:clamp(230px,40vh,410px);max-height:72vw}
+.studio .v5-scene{padding:9px}
+.studio .v5-scene figcaption{display:inline-block}
+.studio .v5-camera{display:flex;justify-content:end;gap:6px;margin:0}
+.studio .v5-camera button{padding:4px 10px;min-height:30px}
+.studio .v5-tick{font-size:12px}
+.studio .v5-controls,.studio .explore-controls{display:flex;flex-wrap:wrap;align-items:center;gap:9px 14px;padding:8px 0;margin:4px 0 10px;border-top:0}
+.studio .explore-controls>* , .studio .v5-controls>*{margin:0}
+.studio .explore-controls button,.studio .v5-controls button{padding:6px 10px;min-height:34px}
+.studio :is(.v5-slider,.explore-timeline){flex:1 1 230px;min-width:0}
+.studio :is(.v5-slider,.explore-timeline) input{max-width:100%}
+.studio .v5-legend svg{width:100%;height:auto}
+.studio .lab-page:is([data-operation="transform"],[data-operation="transform-batch"]) .lab-input :is(.sub-editor,.editor-tools,.calculate){margin-block:10px}
+.studio .lab-page[data-operation=transform] .lab-input .sub-editor{padding-block:9px}
+.studio .lab-page .answer-section:has(.math-scroll) .math-scroll{margin-block:10px}
+@container(max-width:464px){.input-pair>:nth-child(2):before{display:none}}
+.studio .wx-trim.rack:is(.gifts,.candles,.lanterns){gap:4px}
+.studio .rack.gifts>span>i{color:#fff1c5;background:linear-gradient(90deg,transparent 42%,#ffe0a0 42% 57%,transparent 57%),color-mix(in srgb,var(--tone),#272024 39%)}
+.studio .rack.gifts>span:nth-child(2) i{top:20%;height:70%}
+.studio .rack.strand>span>i{box-shadow:0 0 5px currentColor,0 0 12px currentColor}
+.studio .wx-object.wx-santa{overflow:visible}
+.studio[data-winter=true] .directory>div:is(.is-open,:hover)>button,.studio[data-winter=true] .directory>div>button[aria-current]{color:#9ff1db}
+.studio .directory>div>button:focus-visible{outline:2px solid #fbd084}
+#las-result{position:relative}
+.answer-rule{display:flow-root}
+.answer-rule:not([data-fit=yes]){position:absolute;visibility:hidden;inset-inline:26px;top:0;pointer-events:none}
+.studio .las-sketch .v5-scene{background:none;border:none;padding:0}
+.las-sketch .v5-scene>:is(small,figcaption,.v5-legend){display:none}
+.studio .las-sketch .v5-scene>svg{height:auto;max-height:320px}
+.studio .v5-camera{gap:6px}
+.studio .v5-scene>figcaption{margin:0;max-width:70%}
+.studio .v5-scene>figcaption+.v5-camera{float:right}
+.studio .v5-scene>svg{clear:both}
+.studio .v5-scene .v5-vector-label{font:600 14px var(--las-face);paint-order:stroke;stroke:var(--bg);stroke-width:2px}
+.studio .v5-scene .v5-tick{font-size:12px}
+.studio .v5-coordinate-input{border:1px solid var(--border);background:var(--bg);color:var(--text);border-radius:5px;padding:6px 8px}
+.studio .v5-lab .v5-math-title h3{margin:6px 0}
+.studio .explore-lab>p.muted{margin:4px 0}
+.studio .v5-lab>.v5-buttons{margin:5px 0}
+.studio .v5-lab .v5-controls{padding:6px 8px;border:1px solid var(--border)}
+@media(min-width:960px) and (max-height:810px){
+.studio .explore-lab .v5-scene>svg{height:clamp(210px,35vh,285px)}
+.studio .explore-lab .v5-camera{float:right}
+.studio .explore-lab .v5-camera button{padding-block:1px}
+.studio .explore-lab .section-kicker{display:none}
+.studio .explore-lab .panel-heading h2{margin:0}
+}
+.studio .settings-popover{top:100%;max-height:calc(100dvh - 122px)}
+.studio .sidebar .wx-sidebar-trim.rack:hover,.studio .workspace .wx-decorated>.wx-trim.rack:hover{filter:none!important}
+.studio .rack>span:focus-visible,.studio .wx-crystal:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.studio .wx-map-item:not(.wx-lamp-lit):has(.wx-lamp){filter:none}
+.studio .wx-world .wx-crystal:not(.unlit){background:radial-gradient(circle at 33% 26%,#fffefa 3%,var(--crystal-tone) 62%);border:0}
+.studio .wx-world .wx-pine-star-main{top:0}
+.studio .v5-scene .v5-tick{font-size:13px}
+.studio .v5-scene .v5-vector-label{font-style:normal!important}
+.studio .deck .las-start{animation:slide-in .34s ease-out}
+@keyframes slide-in{from{transform:translateX(10px);opacity:.4}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){.studio .deck .las-start{animation:none}}
+/* A gift can start the same show away from the panorama. */
+.studio:not([data-page=home]) .las-winter:has(>.wx-show:not([hidden])){display:contents}
+.studio:not([data-page=home]) .las-winter>:not(.wx-show){display:none}
+
+
+/* Christmas village — tree ornaments */
+
+.studio .wx-world .wx-tree-jewels {
+    z-index: 10;
+}
+
+.studio .wx-world .wx-pine-star {
+    left: 50%;
+    top: 0;
+    width: 20%;
+    transform: translate(-50%, -90%);
+    filter: drop-shadow(0 0 3px #ffd66a88);
+}
+
+.studio .wx-world .wx-crystal {
+    width: clamp(2px, 6%, 6px);
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: none;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 2px var(--crystal-tone);
+}
+
+.studio .wx-world .wx-crystal:not(.unlit) {
+    background: var(--crystal-tone);
+}
+
+.studio .wx-world .wx-crystal::before {
+    display: none;
+}
+
+.studio .wx-world .wx-crystal.unlit {
+    box-shadow: none !important;
+    filter: brightness(0.4) !important;
+}
+
+.studio .wx-world .wx-pine-star-main {
+    left: 49.5%;
+    top: 6%;
+    width: 16%;
+    transform: translate(-50%, -75%);
+    filter: drop-shadow(0 0 3px #ffd66a88);
+}
+
+.studio .wx-world .wx-map-item
+.wx-object[data-item="reindeer-1"] {
+    scale: -1 1;
+    transform-origin: center;
+}

@@ -97,6 +97,7 @@ export function MapLab({ op, state, vi, onVectorEdit }) {
                             <CoordinateScene
                                 vi={vi}
                                 dim={n}
+                                fitVectors
                                 labels={labels}
                                 title={tr(vi, 'Codomain', 'Không gian đích')}
                                 extentPoints={[w]}
@@ -275,6 +276,7 @@ export function MapLab({ op, state, vi, onVectorEdit }) {
                             <CoordinateScene
                                 vi={vi}
                                 dim={n}
+                                fitVectors
                                 labels={labels}
                                 title={
                                     inv
@@ -285,7 +287,7 @@ export function MapLab({ op, state, vi, onVectorEdit }) {
                                           ? t <= 0.5
                                               ? 'B'
                                               : 'A'
-                                          : mapTitle
+                                          : undefined
                                 }
                                 vectors={vectors}
                                 segments={[...lines, ...eigLines]}
@@ -301,7 +303,7 @@ export function MapLab({ op, state, vi, onVectorEdit }) {
                                 }
                                 extentPoints={[
                                     ...probes.flatMap((p) => endpoints(p.v)),
-                                    ...grid.flatMap((g) => g.flatMap(endpoints))
+                                    ...eigen.map(e=>e.v)
                                 ]}
                             />
                             {id === 'determinant' && (
@@ -733,6 +735,7 @@ export function AbstractPolynomialLab({ op, state, vi }) {
                             <CoordinateScene
                                 vi={vi}
                                 dim={n}
+                                fitVectors
                                 labels={labels}
                                 title={tr(
                                     vi,
@@ -1089,7 +1092,7 @@ export function ProjectionLab({ state, vi, onVectorEdit }) {
                 )}
             </p>
             <p>
-                <VectorText value={'A\u1D40@v(r) \u2248 '} /> ≈ (
+                <VectorText value={'A\u1D40@v(r) \u2248 '} /> (
                 {label(a[0].map((_, j) => dot(column(a, j), r)))}) ·{' '}
                 {tr(vi, 'Sum of squared errors', 'Tổng bình phương sai số')}:{' '}
                 <Fraction value={section(state, 'squaredError')} />
@@ -1108,73 +1111,21 @@ function RegressionPlot({ a, b, fit, x, t, vi }) {
         min = Math.min(...ys),
         max = Math.max(...ys),
         pad = Math.max(1, max - min) * 0.15;
-    const px = (v) => 55 + ((v - left) / (right - left)) * 430,
-        py = (v) => 310 - ((v - min + pad) / (max - min + 2 * pad)) * 270;
     return (
-        <figure className="v5-scene">
-            <figcaption>
-                {tr(vi, 'Regression in data coordinates', 'Hồi quy trong hệ tọa độ dữ liệu')}
-            </figcaption>
-            <svg viewBox="0 0 540 380" role="img" aria-label="Regression plot">
-                {Array.from({ length: 6 }, (_, i) => {
-                    const xv = left + (i * (right - left)) / 5,
-                        yv = min - pad + (i * (max - min + 2 * pad)) / 5;
-                    return (
-                        <g key={i}>
-                            <line
-                                x1={px(xv)}
-                                x2={px(xv)}
-                                y1="40"
-                                y2="310"
-                                className="v5-gridline"
-                            />
-                            <text x={px(xv)} y="330" textAnchor="middle" className="v5-tick">
-                                {Number(xv.toPrecision(3))}
-                            </text>
-                            <line
-                                x1="55"
-                                x2="485"
-                                y1={py(yv)}
-                                y2={py(yv)}
-                                className="v5-gridline"
-                            />
-                            <text x="49" y={py(yv) + 3} textAnchor="end" className="v5-tick">
-                                {Number(yv.toPrecision(3))}
-                            </text>
-                        </g>
-                    );
-                })}
-                <path d="M55 40V310H485" className="v5-axis" fill="none" />
-                <text x="495" y="330" className="v5-axis-label">
-                    x
-                </text>
-                <text x="35" y="32" className="v5-axis-label">
-                    y
-                </text>
-                <line
-                    x1={px(left)}
-                    y1={py(x[0] + x[1] * left)}
-                    x2={px(right)}
-                    y2={py(x[0] + x[1] * right)}
-                    stroke={teal}
-                    strokeWidth="3"
-                />
-                {xs.map((v, i) => (
-                    <g key={i}>
-                        <line
-                            x1={px(v)}
-                            x2={px(v)}
-                            y1={py(b[i])}
-                            y2={py(b[i] + (fit[i] - b[i]) * t)}
-                            stroke={red}
-                            strokeWidth="2"
-                            strokeDasharray="4 3"
-                        />
-                        <circle cx={px(v)} cy={py(b[i])} r="5" fill={blue} />
-                        <circle cx={px(v)} cy={py(fit[i])} r="3" fill={teal} />
-                    </g>
-                ))}
-            </svg>
+        <figure className="data-figure">
+            <CoordinateScene vi={vi} title={tr(vi,'Regression in data coordinates','Hồi quy trong hệ tọa độ dữ liệu')}
+              extentPoints={[[left,min-pad],[right,max+pad]]}
+              segments={[{a:[left,x[0]+x[1]*left],b:[right,x[0]+x[1]*right],color:teal,width:3}]}>
+              {project=>xs.map((v,i)=>{
+                const [cx,cy]=project([v,b[i]]);
+                const fy=project([v,fit[i]])[1];
+                return <g key={i}>
+                   <line x1={cx} x2={cx} y1={cy} y2={cy+(fy-cy)*t} stroke={red} strokeWidth="2" strokeDasharray="4 3"/>
+                   <circle cx={cx} cy={cy} r="5" fill={blue}/>
+                   <circle cx={cx} cy={fy} r="3" fill={teal}/>
+                </g>
+              })}
+            </CoordinateScene>
             <p>
                 ŷ ≈ {Number(x[0].toPrecision(4))} + ({Number(x[1].toPrecision(4))})x
             </p>
@@ -1352,11 +1303,11 @@ export function SolveLab({ state, vi }) {
             </h3>
             <p>
                 {status === 'INCONSISTENT'
-                    ? tr(
+                    ? <VectorText value={tr(
                           vi,
-                          'No exact solution: b is outside the column space. Least squares can find the closest attainable output.',
-                          'Vô nghiệm: b nằm ngoài không gian cột. Bình phương tối thiểu tìm đầu ra khả thi gần nhất.'
-                      )
+                          'No exact solution: @v(b) is outside the column space. Least squares can find the closest attainable output.',
+                          'Vô nghiệm: @v(b) nằm ngoài không gian cột. Bình phương tối thiểu tìm đầu ra khả thi gần nhất.'
+                      )} />
                     : kernel.length
                       ? tr(
                             vi,

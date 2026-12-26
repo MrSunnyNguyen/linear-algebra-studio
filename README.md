@@ -1,76 +1,373 @@
-# Linear Algebra Studio — Preview 0.4
 
-An interactive educational workspace: Compute, Explain, Visualize. 47 selectable computations (45 extended calculators plus REF and RREF) use exact rational arithmetic. This is an expanded local preview, not the finished production MVP.
+# Linear Algebra Studio
 
-Created by: Minh Nhat Nguyen  
-Instructor: Luke Rawlings
+An interactive educational workspace designed to make linear algebra more approachable through exact computation, step-by-step explanations, and interactive mathematical visualizations.
 
-The project has received AI-assisted implementation and documentation support. Instructor credit identifies the course instructor; it does not imply endorsement or independent review.
+[![Version](https://img.shields.io/badge/version-v0.5.1-blue)](https://github.com/MrSunnyNguyen/linear-algebra-studio)
+![Java](https://img.shields.io/badge/Java-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Languages](https://img.shields.io/badge/languages-English%20%7C%20Vietnamese-blue)
 
-## Quick start (Windows / VS Code)
+**Created by:** Minh Nhat Nguyen (Sunny Nguyen)  
+**Course Instructor:** Dr. Luke Rawlings  
+**Current Release:** v0.5.1 — Christmas Edition
 
-**Double-click `START-STUDIO.cmd` in the project root** or run `java -jar linear-algebra-studio-preview.jar 8084` and open `http://127.0.0.1:8084`. The alternate port helps distinguish older local servers.
+## Live Website
 
-1. Install Java JDK 17 or 21 if needed. In VS Code choose File > Open Folder and select this directory. Install Extension Pack for Java if you want Java editing/debugging.
-2. Open Terminal > New Terminal (PowerShell). Run `java -version` (must be 17+).
-3. Run `java -jar .\linear-algebra-studio-preview.jar`.
-4. Open `http://127.0.0.1:8080` in a browser. If the port is busy, run `java -jar .\linear-algebra-studio-preview.jar 8081`, then use port 8081.
-5. Try a custom matrix, REF/RREF, the continuous worked solution below the result, and Settings > Light/Dark, English (US)/Tiếng Việt. Study and Explore are independent of the theme. Ctrl+C stops the server. This address is local to your computer, not a public URL.
+**[Launch Linear Algebra Studio](https://linear-algebra-studio-jet6.onrender.com)**
 
-Alternatively use VS Code Tasks: Run Task > Studio: start local preview. No Maven, npm, account, or internet access is required to run the prebuilt local JAR. It includes a temporary loopback-only JDK HTTP adapter and legacy React 16 runtime solely for offline evaluation; never deploy this JAR publicly. The production sources use Spring Boot and React 18 with Hooks, and share the same Java service and React view.
+No installation or account is required to use the online studio.
 
-## Normal development (Spring Boot + React)
+The website is hosted on Render. Depending on the hosting configuration, the first visit after a period of inactivity may take longer than usual.
 
-Install JDK 17+, Apache Maven 3.9+, Node.js 22 LTS, and npm. In two VS Code terminals from the project root:
+---
 
-Terminal 1:
-```powershell
-mvn clean install
-mvn -pl la-api spring-boot:run
+## About the Project
+
+Linear algebra can be challenging when students are introduced to abstract definitions, unfamiliar notation, and lengthy calculations at the same time.
+
+Linear Algebra Studio began as a Java programming project while I was studying linear algebra at Bellevue College. My goal was not simply to build a matrix calculator, but to create a learning environment where students could understand what happens during a calculation and why the mathematics works.
+
+The project has since evolved from a Java-based mathematical library into a bilingual, interactive web application that connects algebraic procedures with geometric intuition.
+
+Rather than only presenting a final answer, the studio encourages students to explore mathematical relationships, examine intermediate steps, and develop a deeper understanding of linear algebra.
+
+## Key Features
+
+- 47 selectable mathematical computations and learning operations.
+- Exact rational arithmetic for supported calculations.
+- Step-by-step solutions and mathematical explanations.
+- Interactive 2D and 3D visualizations.
+- Study Mode and Explore Mode.
+- Animated row reduction and mathematical transformations.
+- Custom matrix and vector inputs.
+- Keyboard navigation between matrix entries.
+- Matrix transfer between compatible calculator operations.
+- English and Vietnamese language support.
+- Light and Dark appearance settings.
+- An integrated learning library and mathematical concept map.
+- Seasonal interactive experiences.
+
+## Mathematical Topics
+
+| Category | Topics |
+| --- | --- |
+| Row Reduction | Row Echelon Form (REF), Reduced Row Echelon Form (RREF), elementary row operations |
+| Matrix Operations | Addition, subtraction, multiplication, scalar multiplication, transpose, determinant, inverse, identity matrices, CR factorization |
+| Vector Operations | Vector arithmetic, dot product, cross product, vector equality |
+| Linear Systems | Systems of linear equations, solution analysis, least squares |
+| Vector Spaces | Span, basis, dimension, rank, linear independence, column space, row space, null space, left null space |
+| Linear Transformations | Matrix transformations, composition, transformed vectors and geometric representations |
+| Eigenanalysis | Eigenvalues, eigenvectors and eigenspaces |
+| Abstract Spaces | Matrix spaces, polynomial spaces, coordinate representations and abstract linear maps |
+
+The available operations are organized into dedicated workspaces, allowing students to move between related mathematical concepts.
+
+## Learning Experience
+
+### Study Mode
+
+Study Mode focuses on understanding mathematical procedures.
+
+Students can enter their own matrices or vectors, calculate results, examine intermediate steps, and review explanations of the underlying mathematical rules.
+
+Supported row reduction operations display structured row-operation snapshots generated by the Java computation engine.
+
+### Explore Mode
+
+Explore Mode focuses on mathematical intuition through interactive visualization.
+
+Depending on the selected operation, students can explore:
+
+- Animated mathematical transformations.
+- Vector directions and geometric relationships.
+- Matrix entry comparisons and algebraic structures.
+- Row reduction sequences.
+- Projections and least-squares approximations.
+- Eigenvector behavior under linear transformations.
+- Interactive coordinate systems.
+
+Visualization controls include playback, timeline navigation, speed adjustment, before-and-after comparisons, panning, zooming, and 3D rotation where applicable.
+
+The studio uses geometric, algebraic, and hybrid visualizations depending on the mathematical nature of each operation.
+
+Not every mathematical operation can be represented meaningfully in a two-dimensional or three-dimensional coordinate system. In these cases, algebraic visualizations are used instead.
+
+## v0.5.1 — Christmas Edition
+
+Version 0.5.1 builds upon the interactive mathematical visualization system introduced in version 0.5.
+
+This release focuses on improving the overall learning experience, refining existing visualizations, and introducing a seasonal Christmas environment.
+
+### Learning and Interface Improvements
+
+- Refined calculator layouts and mathematical notation.
+- Improved interactive coordinate systems and visualization controls.
+- More consistent matrix and vector representations.
+- Improved matrix and vector comparison experiences.
+- Keyboard-friendly matrix input.
+- Matrix transfer between compatible operations.
+- Improved navigation and responsive layouts.
+- Refined English and Vietnamese interface text.
+- Improved consistency between Study and Explore modes.
+
+### Christmas Experience
+
+The Christmas Edition introduces an interactive winter village integrated into the studio.
+
+Seasonal features include:
+
+- Animated snowfall and winter scenery.
+- Interactive Christmas trees, ornaments, bells, candles, and gifts.
+- Animated Santa sleigh and reindeer.
+- Seasonal music and sound effects.
+- Christmas-themed Light and Dark appearances.
+- Seasonal decorations throughout the learning environment.
+
+The seasonal experience is intended to make studying during the holiday season more enjoyable without replacing the core mathematical functionality.
+
+## Technology Stack
+
+| Layer | Technology |
+| --- | --- |
+| Mathematical computation | Java |
+| Exact arithmetic | BigInteger-based rational arithmetic |
+| Backend | Spring Boot |
+| API | REST / JSON |
+| Frontend | React, JavaScript, JSX |
+| Styling | CSS |
+| Mathematical visualization | SVG and interactive coordinate rendering |
+| Frontend tooling | Vite |
+| Java build system | Apache Maven |
+| Production packaging | Docker |
+| Hosting | Render |
+| Version control | Git and GitHub |
+
+## System Architecture
+
+The project separates mathematical computation from application services and user-interface presentation.
+
+```mermaid
+flowchart TD
+    A[React User Interface] --> B[Spring Boot REST API]
+    B --> C[Java Mathematical Library]
+    C --> D[Exact Rational Arithmetic]
+    C --> E[Calculation Results and Steps]
+    E --> B
+    B --> F[Study and Explore Modes]
+    F --> G[Mathematical Explanations]
+    F --> H[Interactive Visualizations]
 ```
-Terminal 2:
-```powershell
+
+The Java mathematical library serves as the primary computation engine. The frontend presents results, explanations, and visual representations without unnecessarily duplicating the core mathematical algorithms.
+
+## Project Structure
+
+```text
+linear-algebra-studio/
+├── la-core/          # Java mathematical library
+├── la-api/           # Spring Boot backend and REST API
+├── frontend/         # React application
+│   ├── public/       # Public and seasonal assets
+│   └── src/          # Components, calculators and visualizations
+├── docs/             # Project documentation
+├── preview/          # Legacy offline preview tooling
+├── Dockerfile        # Production container configuration
+├── render.yaml       # Render deployment configuration
+├── pom.xml           # Maven project configuration
+└── README.md
+```
+
+### Java Mathematical Library
+
+The core library is responsible for mathematical objects, numerical representations, matrix and vector operations, and linear algebra algorithms.
+
+Its separation from the web application allows the mathematical functionality to remain independently reusable.
+
+### Backend
+
+The Spring Boot backend connects the mathematical library to the web application through REST endpoints.
+
+It handles mathematical requests, input validation, calculation results, and supported solution-step representations.
+
+### Frontend
+
+The React frontend provides the interactive learning environment, including calculators, matrix editors, language settings, mathematical explanations, animations, and visualizations.
+
+## Running Locally
+
+### Prerequisites
+
+Install the following development tools:
+
+- Java JDK 17 or later.
+- Apache Maven.
+- Node.js and npm.
+- Git.
+- Visual Studio Code (recommended).
+
+Verify the installations:
+
+```bash
+java -version
+mvn -version
+node -v
+npm -v
+git --version
+```
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/MrSunnyNguyen/linear-algebra-studio.git
+cd linear-algebra-studio
+```
+
+### 2. Start the Backend
+
+Open a terminal in the project root:
+
+```bash
+mvn clean install -DskipTests
+cd la-api
+mvn spring-boot:run
+```
+
+The backend normally runs at:
+
+```text
+http://localhost:8080
+```
+
+### 3. Start the Frontend
+
+Open a second terminal in the project root:
+
+```bash
 cd frontend
-npm install
-npm run test
+npm ci
 npm run dev
 ```
-Open the Vite URL printed in the terminal (normally http://localhost:5173). API requests are proxied to port 8080. Stop the offline preview before starting Spring Boot. These dependency-based commands are supplied for local verification; Maven/npm registry downloads were unavailable during creation, so the full Spring Boot / React 18 builds have not been executed here.
 
-## Build and test the offline preview from source
+Open the URL displayed by Vite, normally:
 
-`powershell -NoProfile -ExecutionPolicy Bypass -File .\build-preview.ps1` (Windows), or `bash build-preview.sh` (Linux). This recompiles Java, executes the old verification suite and new reduction checks, and packages the included built frontend. If editing frontend JSX, rebuild the offline JS with Node and TypeScript (`npm install --prefix preview typescript`, then `node preview/build-ui.cjs`); for normal production changes use Vite (`npm run build` in frontend). The TypeScript compiler here only transpiles JSX for the offline artifact; application source is JavaScript, not TypeScript.
+```text
+http://localhost:5173
+```
 
-Other checks: `node --test frontend/src/api.test.js`; with preview running `python preview/tests/http_checks.py`; optional Chromium bridge test: install `playwright requests` for Python, run `python -m playwright install chromium`, then `python preview/tests/browser_checks.py` (set CHROMIUM_PATH if using system Chromium). Browser harness uses real HTTP requests through Python and inline assets, since direct browser navigation was blocked in the evaluation environment. It uses an in-memory localStorage test double. Direct navigation, clipboard permissions and true persistence across page reloads remain to be verified on a normal browser.
+Keep both terminals running while using the local application.
 
-Legacy CLI remains available: `java -cp linear-algebra-studio-preview.jar cli.Main`.
+Press `Ctrl+C` in each terminal to stop the development servers.
 
-## Architecture and boundaries
+## Building and Testing
 
-- la-core: original 33 Java classes, original packages and tests; adds Matrix.zero, REF and structured row steps. Spring-free.
-- la-api: shared ReductionService and response DTO, Spring MVC controller and exception handling. `POST /api/matrices/ref` and `POST /api/matrices/rref` accept `{"matrix":[[{"numerator":"1","denominator":"3"}]]}`. Return exact fraction objects, pivot indices (zero-based), rank, nullity and ordered snapshots. Initial step is included. UI uses one-based row/column labels.
-- frontend: React JSX, Hooks entry, matrix editor, settings, i18n, API calls and SVG matrix map. No duplicate elimination code in JS.
-- preview: local adapter only. 1–8 rows/columns, 24 input characters per cell (server accepts up to 24 digits per integer), no exponent notation, 16 KiB request body limit. These are initial preview limits, not a complete public-server security model.
+### Java
 
-## Public deployment (not yet performed)
+From the project root:
 
-See [Vietnamese step-by-step deployment guide](docs/DEPLOYMENT-VI.md). The included Dockerfile builds React and Spring Boot in one production image. The optional Render configuration defaults to Free; choose a paid instance only after agreeing to the cost. Docker/production build has not been verified here.
+```bash
+mvn clean install
+```
 
-For a single production origin, build React (`npm run build` inside frontend) and copy the contents of `frontend/dist` into `la-api/src/main/resources/static/`, then run `mvn clean package` from the root. The Spring Boot executable JAR in `la-api/target/` can serve both frontend and API. Before publishing, verify the full build, dependency security, HTTP and end-to-end tests, input and computational limits, concurrency/rate limiting, and hosting configuration. Use a Java-capable HTTPS host; GitHub Pages alone cannot run a Java server. After an actual deployment, copy the host-assigned HTTPS URL and test it in an incognito window and from another device. No hosting account or public URL has been created.
+### Frontend
 
-## Current limits
+From the frontend directory:
 
-The website includes all seven extended calculator categories and REF/RREF. Both modes include input-derived figures: signed matrix heatmaps, vectors, oblique 3D projections, basis directions, two-variable system lines, polynomial curves, and 2D transformed grids where applicable. Explore adds row-state maps. Formula explanations and UI labels are bilingual; legacy calculation traces and some API errors remain English. REF/RREF has fully structured row-operation snapshots. Basic arithmetic has input-specific equation rendering; several complex algorithms use formatted legacy traces and some operations only rule/result explanations. General eigenvalues, arbitrary irrational rotations, rank-zero CR, and zero-sized matrices are not supported. Least Squares does not guarantee the minimum-norm solution for rank-deficient inputs. Some less-used library methods remain CLI/Java-only. The preview is not production ready. See `docs/feature-001.md` and `docs/development-log.md` for scope and verification.
+```bash
+npm ci
+npm test
+npm run build
+```
 
-## Expanded source and verification
+The production frontend build is generated in `frontend/dist/`.
 
-See `docs/source-guide.md`, `docs/feature-002.md`, and `docs/api-design.md`. All frontend source is in `frontend/` (HTML, CSS, JavaScript, JSX). There is no database.
+Generated dependencies and build outputs are not intended to be maintained as application source code.
 
-Run the expanded HTTP checks with the preview server running: `python preview/tests/studio_checks.py` (requires Node to read the example catalog). Optional UI test: `python preview/tests/v03_browser_checks.py` (requires Python Playwright, requests and Chromium; uses a bridge as described above). The Spring MVC test `StudioControllerTest.java` is included but not executed here.
+## Deployment
 
-## Public website name
+Linear Algebra Studio is publicly hosted on Render.
 
-Use the repository/service slug `linear-algebra-studio` (or an available variant), not a name containing AI or ChatGPT. A host-assigned domain will be a real address only after deployment; a custom domain can be configured if you own one. The local address `http://127.0.0.1:8080` already contains neither term. The product title is Linear Algebra Studio. Do not share the local URL with classmates as a public address.
+The production deployment uses a Docker-based configuration that packages the frontend and Spring Boot backend into a single application.
 
-## v0.4 interactive animation lab
-Open a calculator, calculate, and switch to Explore Mode. Scroll to Mathematics in motion. Play/Pause, timeline, speed, before/after and compare work from the calculated data. Drag to pan in 2D or orbit in 3D, Shift+drag to pan in 3D, wheel or buttons to zoom. At Before in a 2D transform, drag the blue input vector endpoint to submit a new exact decimal input. For reductions, the timeline displays exact Java row-operation states. Some operations currently have output reveal instead of a dedicated mathematical animation. See `docs/feature-004.md`.
+The public website and source repository are maintained separately from the local development environment.
+
+Official website:
+
+https://linear-algebra-studio-jet6.onrender.com
+
+## Release History
+
+| Version | Development Milestone |
+| --- | --- |
+| Early Java versions | Mathematical library and command-line learning tools |
+| v0.3 series | Bringing the mathematical library to the web |
+| v0.4 series | Expanded calculators and learning workspace |
+| v0.5 | Mathematics in Motion — interactive mathematical visualizations |
+| v0.5.1 | Learning experience refinements and Christmas Edition |
+
+For additional release information, see the What's New section inside the studio.
+
+## Current Limitations
+
+Linear Algebra Studio is an actively developed educational project.
+
+- Exact rational arithmetic does not represent every irrational or complex mathematical result.
+- General eigenanalysis is limited to supported cases.
+- Least-squares calculations may have limitations for rank-deficient systems.
+- The depth of step-by-step explanations varies between algorithms.
+- Some visualizations are simplified educational representations.
+- Certain mathematical library methods are not yet exposed through the web interface.
+- Some technical messages and calculation traces may remain in English.
+
+The studio is designed as a learning companion, not a replacement for mathematical reasoning, classroom instruction, or independent verification.
+
+## Future Development
+
+Potential directions for future releases include:
+
+- Expanded mathematical algorithms.
+- More detailed mathematical explanations.
+- Additional interactive visualizations.
+- Matrix and vector data import.
+- Improved accessibility and mobile usability.
+- Expanded bilingual learning materials.
+- More modular seasonal experiences.
+- Continued improvements to performance, testing, and maintainability.
+
+Future features are subject to development and testing and are not presented as completed functionality.
+
+## Feedback
+
+Feedback from students, educators, and anyone interested in mathematics is welcome.
+
+If you encounter an incorrect result, confusing explanation, visualization issue, or usability problem, please consider sharing your feedback.
+
+**[Submit feedback](https://forms.gle/a3YMrAKiSh9XMp256)**
+
+## Acknowledgments
+
+Linear Algebra Studio was created by **Minh Nhat Nguyen** during his studies at Bellevue College.
+
+Special thanks to **Luke Rawlings**, the linear algebra course instructor, for the mathematical instruction that helped inspire this project.
+
+Instructor and institutional references provide educational context and do not imply official endorsement or independent verification of the software.
+
+## Source Code and Third-Party Assets
+
+The repository is publicly accessible for viewing and educational reference.
+
+Public access does not automatically grant unrestricted permission to reproduce, redistribute, or commercially use the project.
+
+Third-party libraries, fonts, music, images, and other assets remain subject to their respective licenses and attribution requirements.
+
+Refer to the repository's applicable license and asset credits for additional information.
+
+---
+
+**Linear Algebra Studio**
+
+Created by Minh Nhat Nguyen
+
+*Mathematics is not just about finding the answer. It is also about understanding how we get there.*

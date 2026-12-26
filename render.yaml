@@ -2,7 +2,7 @@
 # For continuous availability, select a paid instance in the dashboard yourself.
 services:
   - type: web
-    name: las-v051
+    name: linear-algebra-studio
     runtime: docker
     plan: free
     healthCheckPath: /health

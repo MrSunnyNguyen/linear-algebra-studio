@@ -50,7 +50,7 @@ export default function ConceptMap({ model, lang }) {
                     <h3>{tr(vi, 'Algebraic perspective', 'Góc nhìn đại số')}</h3>
                     {node(
                         'Row reduction',
-                        'Khử hàng',
+                        'Khử hàng ma trận',
                         'Pivots, rank and free variables',
                         'Pivot, hạng và biến tự do',
                         'reduction'

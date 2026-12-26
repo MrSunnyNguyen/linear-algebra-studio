@@ -1,5 +1,5 @@
-import {operations} from './catalog.js';
-import {transferChoices} from './matrixTransfer.js';
+import { operations } from './catalog.js';
+import { transferChoices } from './matrixTransfer.js';
 
 import { calculate, valid } from './api.js';
 
@@ -38,42 +38,52 @@ export function createModel() {
     let reader, pending;
     const drafts = new Map();
     const lastOperation = new Map();
-    const copy = m => m?.map(row=>[...row]) ?? null;
+    const copy = (m) => m?.map((row) => [...row]) ?? null;
     function remember(source) {
-        if (!source || source.id==='reduction') return;
-        const {id, matrix, second, scalar} = source;
-        const group = operations.find(op=>op.id===id)?.group;
+        if (!source || source.id === 'reduction') return;
+        const { id, matrix, second, scalar } = source;
+        const group = operations.find((op) => op.id === id)?.group;
         if (!group) return;
-        lastOperation.set(group,id);
-        drafts.set(id,{matrix:copy(matrix),second:copy(second),scalar});
+        lastOperation.set(group, id);
+        drafts.set(id, { matrix: copy(matrix), second: copy(second), scalar });
     }
     const set = (update) => {
         state = { ...state, ...update };
         listeners.forEach((listener) => listener(state));
     };
-    const edit = (matrix, undoMatrix=null) => {
+    const edit = (matrix, undoMatrix = null) => {
         generation++;
         set({ matrix, undoMatrix, stale: !!state.result, busy: false, error: '' });
     };
-    function ask(source,target,apply){
-        if(state.transfer)return;
-        if(!source){apply(null);return}
-        const choices=transferChoices(source,target,state.lang==='vi');
-        pending=choice=>apply(choice);
-        set({transfer:{choices, target:target.id}});
+    function ask(source, target, apply) {
+        if (state.transfer) return;
+        if (!source) {
+            apply(null);
+            return;
+        }
+        const choices = transferChoices(source, target, state.lang === 'vi');
+        pending = (choice) => apply(choice);
+        set({ transfer: { choices, target: target.id } });
     }
     return {
-        registerWorkspace(fn){
-            reader=fn;
-            return ()=>{if(reader===fn)reader=null};
+        registerWorkspace(fn) {
+            reader = fn;
+            return () => {
+                if (reader === fn) reader = null;
+            };
         },
-        requestTransfer(source,target,apply){ask(source,target,choice=>{ remember(source); apply(choice); })},
-        finishTransfer(id){
-            const choice=state.transfer?.choices.find(c=>c.id===id);
-            const fn=pending;
-            pending=null;
-            set({transfer:null});
-            if(choice&&fn)fn(choice);
+        requestTransfer(source, target, apply) {
+            ask(source, target, (choice) => {
+                remember(source);
+                apply(choice);
+            });
+        },
+        finishTransfer(id) {
+            const choice = state.transfer?.choices.find((c) => c.id === id);
+            const fn = pending;
+            pending = null;
+            set({ transfer: null });
+            if (choice && fn) fn(choice);
         },
         get: () => state,
         subscribe(listener) {
@@ -81,25 +91,51 @@ export function createModel() {
             return () => listeners.delete(listener);
         },
         navigate(page, requestedOperation = null) {
-            if(page===state.page && (requestedOperation===state.requestedOperation||!requestedOperation))return;
-            if(state.transfer)return;
-            const fromTool = state.page==='reduction'||Boolean(reader);
-            if (!requestedOperation && !fromTool) requestedOperation=lastOperation.get(page) || null;
-            const target=page==='reduction'?{id:'reduction',matrix:example(),second:null}:operations.find(op=>op.group===page&&op.id===requestedOperation)||operations.find(op=>op.group===page);
-            const source=state.page==='reduction'?{id:'reduction',matrix:state.matrix}:reader?.();
-            const proceed=choice=>{
+            if (
+                page === state.page &&
+                (requestedOperation === state.requestedOperation || !requestedOperation)
+            )
+                return;
+            if (state.transfer) return;
+            const fromTool = state.page === 'reduction' || Boolean(reader);
+            if (!requestedOperation && !fromTool)
+                requestedOperation = lastOperation.get(page) || null;
+            const target =
+                page === 'reduction'
+                    ? { id: 'reduction', matrix: example(), second: null }
+                    : operations.find((op) => op.group === page && op.id === requestedOperation) ||
+                      operations.find((op) => op.group === page);
+            const source =
+                state.page === 'reduction' ? { id: 'reduction', matrix: state.matrix } : reader?.();
+            const proceed = (choice) => {
                 remember(source);
                 if (!fromTool && target && drafts.has(target.id)) {
                     const draft = drafts.get(target.id);
-                    choice = {...draft,matrix:copy(draft.matrix),second:copy(draft.second)};
+                    choice = { ...draft, matrix: copy(draft.matrix), second: copy(draft.second) };
                 }
                 generation++;
-                const update={ page, requestedOperation, transferSeed:choice, busy:false, navigationId:(state.navigationId||0)+1 };
-                if(page==='reduction'&&['ref','rref'].includes(requestedOperation))update.operation=requestedOperation;
-                if(page==='reduction')Object.assign(update,{undoMatrix:null,matrix:choice?.matrix||state.matrix,result:null,step:0,busy:false,stale:false,error:''});
+                const update = {
+                    page,
+                    requestedOperation,
+                    transferSeed: choice,
+                    busy: false,
+                    navigationId: (state.navigationId || 0) + 1
+                };
+                if (page === 'reduction' && ['ref', 'rref'].includes(requestedOperation))
+                    update.operation = requestedOperation;
+                if (page === 'reduction')
+                    Object.assign(update, {
+                        undoMatrix: null,
+                        matrix: choice?.matrix || state.matrix,
+                        result: null,
+                        step: 0,
+                        busy: false,
+                        stale: false,
+                        error: ''
+                    });
                 set(update);
             };
-            if(source&&target)ask(source,target,proceed);
+            if (source && target) ask(source, target, proceed);
             else proceed(null);
         },
         settings(open) {
@@ -134,12 +170,17 @@ export function createModel() {
             );
         },
         example() {
-            edit(example(),state.matrix);
+            edit(example(), state.matrix);
         },
         reset() {
-            edit(state.matrix.map((row) => row.map(() => '0')),state.matrix);
+            edit(
+                state.matrix.map((row) => row.map(() => '0')),
+                state.matrix
+            );
         },
-        undo() { if(state.undoMatrix) edit(state.undoMatrix); },
+        undo() {
+            if (state.undoMatrix) edit(state.undoMatrix);
+        },
         operation(value) {
             generation++;
             set({ operation: value, busy: false, stale: !!state.result, error: '' });
@@ -164,4 +205,3 @@ export function createModel() {
         }
     };
 }
-

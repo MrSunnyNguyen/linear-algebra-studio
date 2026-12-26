@@ -82,17 +82,25 @@ export const translations = {
         storyTitle: 'What Inspired Me To Built Linear Algebra Studio?',
 
         storyParagraphs: [
-            'When I first started learning Linear Algebra, especially as a non-native speaker, I often felt overwhelmed and somewhat lost amidst the abstract concepts and calculations that the subject entails.',
+            'When I first started studying Linear Algebra, especially not by my familiar first language, I often felt overwhelmed and somewhat lost amidst the abstract concepts and calculations that the subject entails.',
 
-            'There were times in class when I knew how to perform matrix operations but had no idea what those numbers actually meant and look like if we can visualize them. I wondered if I could see those transformations rather than just work through them on paper.',
+            'There were times in class when I knew how to perform matrix operations but genuinely had no idea what those numbers actually meant and look like if we can visualize them. I wondered if I could see those transformations rather than just work through them on paper.',
 
-            'I remember that my professor recommended watching 3Blue1Brown Youtube channel for visualizations, Gilbert Strang professor from MIT for more Linear Algebra lectures, and Desmos for also visualizations and interactions',
+            'I remember that my professor had ever recommended watching 3Blue1Brown Youtube channel for visualizations, Gilbert Strang professor from MIT for more Linear Algebra lectures, Desmos for also visualizations and interactions, etc.',
 
-            'All of the resources were really fabulous and meaningful, but they are missing one thing - Connection, intersection and Unification.',
+            'To be honest, all of the resources were really fabulous and meaningful, but perhaps, they are missing something.',
 
-            'They genuinely inspired me to do build a linear algebra library in Java and eventually turn it into an interactive learning website for myself and other students facing the same challenges. This comprehensive website literally connect resources and create a substantial number of new learning experience to help students study more easier.',
+            'Days after days, when I had been exploring, researching, and pondering from a number of document resources, I realized that they need connection, intersection, and unification. Despite the fact that they are really amazing and helpful, continuosly finding and research that many documents makes students feel inconvient, time-consuming for study work. Sometimes, each author has different representative styles, leading lack of consistency, which probably leads to some students feel uneasy and confusing.',
 
-            'I hope Linear Algebra Studio helps you understand the material, feel more confident heading into exams, and find some joy in learning mathematics.'
+            "From that, I asked myself, why don't I unify them together to create a general library helping students study, research and reference documents more easily.",
+
+            'After a few days thinking quite much, I came up with an idea of developing a Linear Algebra Studio for everybody having passion and enthusiasm of math-based, graphic and computer-science-based subjects.',
+
+            'Initially, I was trying to program linear algebra library in Java, and I eventually showed the project to my Math Professor and listened advises from him. Afterwards, I developed it into an interactive learning website for myself and other students facing the same challenges.',
+
+            'This comprehensive website literally connect resources and create a substantial number of fully new learning experience to help students comprehend more easier.',
+
+            'With this Linear Algebra Studio project, hopefully it helps you understand more of the study material, feel more confident heading into exams, and find some joy in learning mathematics.'
         ],
 
         storyQuote: [
@@ -149,7 +157,7 @@ export const translations = {
         tagline: 'Không gian học toán tương tác',
         workspace: 'KHÔNG GIAN HỌC',
         home: 'Tổng quan',
-        reduction: 'Khử hàng',
+        reduction: 'Khử hàng ma trận',
         about: 'Về phiên bản này',
         settings: 'Cài đặt',
         theme: 'Giao diện',
@@ -215,25 +223,33 @@ export const translations = {
         storyTitle: 'Điều gì đã truyền cảm hứng cho tôi xây dựng Linear Algebra Studio vậy?',
 
         storyParagraphs: [
-            'Khi mới học đại số tuyến tính, đặc biệt là không phải là tiếng mẹ đẻ, tôi từng thường cảm thấy choáng ngợp, có phần hơi mông lung trước những phép tính và khái niệm trừu tượng của môn học này.',
+            'Khi mới học đại số tuyến tính, đặc biệt là không phải là bằng ngôn ngữ thứ nhất quen thuộc của tôi, tôi từng đôi khi cảm thấy choáng ngợp, có phần hơi mông lung trước những phép tính và khái niệm trừu tượng của môn học này.',
 
             'Có những buổi học tôi biết cách biến đổi ma trận, nhưng lại chẳng hình dung được những con số ấy thực sự có ý nghĩa gì. Tôi tự hỏi liệu mình có thể nhìn thấy những biến đổi đó thay vì chỉ tính toán trên giấy hay không.',
 
-            'Tôi nhớ rằng giáo sư của mình đã gợi ý nên xem thêm các kênh YouTube như là 3Blue1Brown để có các hình ảnh minh họa, theo dõi các bài giảng về Đại số tuyến tính của giáo sư Gilbert Strang từ MIT, cũng như sử dụng Desmos để có thể hình dung một số phép biến đổi ma trận thông qua việc tương tác các hình ảnh minh họa.',
+            'Tôi nhớ rằng giảng viên của tôi có từng gợi ý nên xem thêm các kênh YouTube như là 3Blue1Brown để có các hình ảnh minh họa, theo dõi các bài giảng về Đại số tuyến tính của giáo sư Gilbert Strang từ MIT, sử dụng Desmos để có thể hình dung một số phép biến đổi ma trận thông qua việc tương tác các hình ảnh minh họa, v.v',
 
-            'Những nguồn tài liệu đó đều thực sự tuyệt vời và đầy ý nghĩa đối với tôi, nhưng chúng còn thiếu một điều - đó là sự kết nối, sự giao thoa và sự gắn kết.',
+            'Thật lòng mà nói, những nguồn tài liệu đó đều thực sự tuyệt vời và đầy ý nghĩa đối với tôi, nhưng có lẽ tôi cảm giác chúng còn thiếu những thứ gì đó.',
 
-            'Từ đó, ban đầu, tôi nảy ra ý tưởng xây dựng một thư viện đại số tuyến tính bằng Java, rồi sau đó dần dần phát triển nó thành một website học tập tương tác để giúp bản thân và những bạn sinh viên cũng đang gặp khó khăn như mình.',
+            'Sau vài ngày tôi nghiên cứu, khám phá, suy ngẫm từ những nguồn tài liệu, tôi nhận ra chúng thiếu đi sự kết nối, sự giao thoa và sự gắn kết. Chúng rất hay và ý nghĩa, nhưng người học cần phải liên tục tìm và tham khảo nhiều nguồn tài liệu như vậy sẽ khá bất tiện và có phần tốn thời gian cho việc học. Đôi lúc những cách trình bày của từng tác giả có phần khác nhau, dẫn đến việc thiếu sự đồng nhất sẽ có thể làm cho người đọc sẽ cảm thấy băn khoăn, rối rắm.',
 
-            'Tôi hy vọng Linear Algebra Studio sẽ giúp bạn hiểu bài hơn, tự tin hơn trước mỗi kỳ thi và tìm thấy niềm vui khi học toán.'
+            'Từ đó, tôi tự đặt ra câu hỏi rằng, tại sao mình không thống nhất kết hợp chúng lại với nhau thành một thư viện chung để người học có thể học tập và tham khảo dễ dàng hơn nhỉ?',
+
+            'Sau vài ngày suy nghĩ khá nhiều thì tôi chợt nảy ra ý tưởng đó là xây dựng một thư viện học tập môn đại số tuyến tính dành cho tất cả mọi người có niềm đam mê và hứng thú liên quan với toán, đồ họa, và tin học.',
+
+            'Ban đầu, tôi tự code thử bằng ngôn ngữ Java, đưa cho thầy của tôi xem, nhờ thầy cố vấn. Sau đó tôi dần dần phát triển nó thành một website học tập tương tác để giúp bản thân và những bạn sinh viên cũng đang gặp khó khăn như mình.',
+
+            'Website này đã thực sự kết nối nhiều nguồn học tập khác nhau và tạo ra rất nhiều trải nghiệm học tập dầy mới mẻ để giúp người học hiểu kiến thức dễ dàng hơn.',
+
+            'Với dự án Linear Algebra Studio này, tôi hi vọng có thể giúp bạn hiểu bài hơn, tự tin hơn trước mỗi kỳ thi và tìm thấy niềm vui khi học toán.'
         ],
 
-        storyQuote:
-            'Toán học thú vị hơn nhiều khi chúng ta hiểu được ý nghĩa đằng sau những công thức.',
-
+        storyQuote: [
+            'Toán học thú vị hơn nhiều khi chúng ta hiểu được ý nghĩa đằng sau những công thức.'
+        ],
         creatorRole: 'Sinh viên & Người phát triển dự án',
 
-        openLab: 'Mở phòng thí nghiệm khử hàng',
+        openLab: 'Mở phòng thí nghiệm khử hàng ma trận',
         compute: 'Tính toán',
         computeText: 'Làm việc với phân số chính xác bằng thư viện toán Java.',
         explain: 'Giải thích',
@@ -244,7 +260,7 @@ export const translations = {
         roadmap: 'Đang phát triển',
         roadmapText: 'Sẽ bổ sung các bước giải có cấu trúc và đồ họa hình học chi tiết hơn.',
         aboutText:
-            'Bản thử nghiệm kết nối giao diện React tương tác với thư viện Java gốc. REF và RREF dùng chung một thuật toán khử hàng. Các công cụ mở rộng gọi cùng thư viện Java.',
+            'Bản thử nghiệm kết nối giao diện React tương tác với thư viện Java gốc. REF và RREF dùng chung một thuật toán khử hàng ma trận (Gauss-Jordan elimination). Các công cụ mở rộng gọi cùng thư viện Java.',
         preview: 'THỬ NGHIỆM 0.5',
         preferences: 'Tùy chọn được lưu trong trình duyệt này.',
         stale: 'Dữ liệu đã thay đổi. Hãy tính lại để cập nhật kết quả.',
@@ -267,7 +283,7 @@ export const translations = {
         viewRelease: 'Có gì mới trong phiên bản',
         topicsTitle: 'Hôm nay bạn muốn học gì?',
         topicsIntro:
-            'Chọn một chủ đề, thử sức với một bài toán và khám phá ý nghĩa đằng sau những phép tính.',
+            'Hãy chọn một chủ đề, thử sức với một bài toán và khám phá ý nghĩa đằng sau những phép tính.',
         modesTitle: 'Hai cách học, cùng một mục tiêu',
         studyDescription:
             'Tự tay giải bài theo tốc độ của riêng bạn và tìm hiểu lý do đằng sau từng bước tính toán.',

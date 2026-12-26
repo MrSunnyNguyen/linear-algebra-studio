@@ -1,6 +1,10 @@
 
 {
+    
     "tabWidth": 4,
+    "endOfLine": "crlf",
+
+
     "useTabs": false,
     "semi": true,
     "singleQuote": true,

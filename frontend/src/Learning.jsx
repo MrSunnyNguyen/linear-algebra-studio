@@ -1,4 +1,4 @@
-import CoordinateScene,{palette} from './visualization/v5/CoordinateScene.jsx';
+import CoordinateScene, { palette } from './visualization/v5/CoordinateScene.jsx';
 import React from 'react';
 import { format, rationalValue } from './api.js';
 
@@ -41,7 +41,8 @@ export function MathLine({ value }) {
                 if (/^[Rw]\d+$/.test(x)) {
                     return (
                         <span key={i}>
-                            {x[0]}<sub>{x.slice(1)}</sub>
+                            {x[0]}
+                            <sub>{x.slice(1)}</sub>
                         </span>
                     );
                 }
@@ -58,7 +59,10 @@ export function MathLine({ value }) {
                 return (
                     <span key={i}>
                         <VectorText
-                            value={x.replace(/-(?=\d|R|$)/g, '−').replace(/\*/g, ' \u00D7 ').replace(/<->/g, ' \u2194 ')}
+                            value={x
+                                .replace(/-(?=\d|R|$)/g, '−')
+                                .replace(/\*/g, ' \u00D7 ')
+                                .replace(/<->/g, ' \u2194 ')}
                         />
                     </span>
                 );
@@ -338,9 +342,15 @@ export function WorkedSolution({ op, state, lang }) {
                     <span className="step-number">3</span>
                     <div>
                         <h3>{local(vi, 'Carry out the calculation', 'Thực hiện phép tính')}</h3>
-                        {op.id === 'multiply' && <p>{local(vi,
-                            'For each entry, pair a row of A with a column of B. Multiply matching terms and add the products.',
-                            'Với mỗi ô, lấy một hàng của A và một cột của B. Nhân từng cặp phần tử tương ứng rồi cộng các tích.')}</p>}
+                        {op.id === 'multiply' && (
+                            <p>
+                                {local(
+                                    vi,
+                                    'For each entry, pair a row of A with a column of B. Multiply matching terms and add the products.',
+                                    'Với mỗi ô, lấy một hàng của A và một cột của B. Nhân từng cặp phần tử tương ứng rồi cộng các tích.'
+                                )}
+                            </p>
+                        )}
                         {equations.length > 0 ? (
                             <div className="equation-stack">
                                 {equations.map((e, i) => (
@@ -385,7 +395,9 @@ function Heatmap({ rows, title, vi }) {
         h = 40;
     return (
         <figure className="data-figure">
-            <figcaption><VectorText value={vectorLabelNotation(title)} /></figcaption>
+            <figcaption>
+                <VectorText value={vectorLabelNotation(title)} />
+            </figcaption>
             <svg
                 viewBox={`0 0 ${w * values[0].length + 8} ${h * values.length + 8}`}
                 role="img"
@@ -441,12 +453,20 @@ function Arrows({ items, vi, gridMatrix }) {
             : null;
     const apply = (x, y) =>
         mat ? [mat[0][0] * x + mat[0][1] * y, mat[1][0] * x + mat[1][1] * y] : [x, y];
-    const segments=mat?[-2,-1,0,1,2].flatMap(k=>[
-        {a:apply(-2,k),b:apply(2,k),color:palette[1],opacity:.4},
-        {a:apply(k,-2),b:apply(k,2),color:palette[1],opacity:.4}
-    ]):[];
-    return <CoordinateScene dim={dim} vi={vi} segments={segments}
-        vectors={items.map(({v,name})=>({to:v.map(num),name}))}/>;
+    const segments = mat
+        ? [-2, -1, 0, 1, 2].flatMap((k) => [
+              { a: apply(-2, k), b: apply(2, k), color: palette[1], opacity: 0.4 },
+              { a: apply(k, -2), b: apply(k, 2), color: palette[1], opacity: 0.4 }
+          ])
+        : [];
+    return (
+        <CoordinateScene
+            dim={dim}
+            vi={vi}
+            segments={segments}
+            vectors={items.map(({ v, name }) => ({ to: v.map(num), name }))}
+        />
+    );
 }
 
 function Components({ items, vi }) {
@@ -477,9 +497,24 @@ function PolynomialPlot({ a, b, result, vi }) {
             <figcaption>
                 {local(vi, 'Polynomial curves on [−2, 2]', 'Đồ thị đa thức trên [−2, 2]')}
             </figcaption>
-            <CoordinateScene vi={vi} extentPoints={[[2,max],[-2,-max]]}>
-              {project=>series.map((d,i)=><polyline key={i} points={d.y.map((y,j)=>project([xs[j],y]).join(',')).join(' ')}
-                stroke={['#2563eb','#d97706','#0d9488'][i]} fill="none" strokeWidth="2"/>)}
+            <CoordinateScene
+                vi={vi}
+                extentPoints={[
+                    [2, max],
+                    [-2, -max]
+                ]}
+            >
+                {(project) =>
+                    series.map((d, i) => (
+                        <polyline
+                            key={i}
+                            points={d.y.map((y, j) => project([xs[j], y]).join(',')).join(' ')}
+                            stroke={['#2563eb', '#d97706', '#0d9488'][i]}
+                            fill="none"
+                            strokeWidth="2"
+                        />
+                    ))
+                }
             </CoordinateScene>
             <div className="plot-legend">
                 {series.map((d, i) => (
@@ -519,14 +554,29 @@ function SystemPlot({ a, b, vi }) {
             <figcaption>
                 {local(vi, 'Lines of the input system', 'Các đường thẳng của hệ đã nhập')}
             </figcaption>
-            <CoordinateScene vi={vi} extentPoints={[[extent,extent]]}>
-               {(project,factor)=>m.map(([x,y],i)=>{
-                  const length=Math.hypot(x,y);
-                  if(!length)return null;
-                  const [cx,cy]=project([x*v[i]/length**2,y*v[i]/length**2]);
-                  const r=(Math.hypot(cx,cy)+800)/length;
-                  return <line key={i} x1={cx-y*r} y1={cy-x*r} x2={cx+y*r} y2={cy+x*r} stroke={colors[i%5]} strokeWidth="2"/>;
-               })}
+            <CoordinateScene vi={vi} extentPoints={[[extent, extent]]}>
+                {(project, factor) =>
+                    m.map(([x, y], i) => {
+                        const length = Math.hypot(x, y);
+                        if (!length) return null;
+                        const [cx, cy] = project([
+                            (x * v[i]) / length ** 2,
+                            (y * v[i]) / length ** 2
+                        ]);
+                        const r = (Math.hypot(cx, cy) + 800) / length;
+                        return (
+                            <line
+                                key={i}
+                                x1={cx - y * r}
+                                y1={cy - x * r}
+                                x2={cx + y * r}
+                                y2={cy + x * r}
+                                stroke={colors[i % 5]}
+                                strokeWidth="2"
+                            />
+                        );
+                    })
+                }
             </CoordinateScene>
             <div className="plot-legend">
                 {a.map((r, i) => (
@@ -578,22 +628,23 @@ export function VisualResult({ op, state, vi }) {
             })
         );
     const polynomial = op.id === 'polynomial' || op.id === 'polynomial-scale';
-    const vectorGeometry = !(op.group==="transforms" && ![a.length,a[0].length].every(n=>[2,3].includes(n))) && (
-        op.id.startsWith('vector-') ||
-        [
-            'dot',
-            'cross',
-            'transform',
-            'transform-batch',
-            'eigen',
-            'eigenspace',
-            'column-space',
-            'row-space',
-            'null-space',
-            'left-null-space',
-            'basis',
-            'spaces'
-        ].includes(op.id));
+    const vectorGeometry =
+        !(op.group === 'transforms' && ![a.length, a[0].length].every((n) => [2, 3].includes(n))) &&
+        (op.id.startsWith('vector-') ||
+            [
+                'dot',
+                'cross',
+                'transform',
+                'transform-batch',
+                'eigen',
+                'eigenspace',
+                'column-space',
+                'row-space',
+                'null-space',
+                'left-null-space',
+                'basis',
+                'spaces'
+            ].includes(op.id));
     return (
         <section className="visual-result wide-visual">
             <div className="section-kicker">
@@ -693,7 +744,7 @@ export function ReductionVisual({ result, vi }) {
                 )}
             </p>
             <a href="#worked-solution" className="solution-link">
-                {local(vi, 'Read all row operations ↓', 'Xem tất cả bước khử hàng ↓')}
+                {local(vi, 'Read all row operations ↓', 'Xem tất cả bước khử hàng ma trận ↓')}
             </a>
         </section>
     );
@@ -739,11 +790,15 @@ export function Lessons({ lang, model }) {
                         .filter((o) => o.group === g[0])
                         .map((o) => (
                             <article key={o.id} className="lesson-entry">
-                                <h3><VectorText value={operationTitle(o, lang)} /></h3>
+                                <h3>
+                                    <VectorText value={operationTitle(o, lang)} />
+                                </h3>
                                 <div className="formula">
                                     <MathLine value={o.formula} />
                                 </div>
-                                <p><VectorText value={operationReason(o, lang)} /></p>
+                                <p>
+                                    <VectorText value={operationReason(o, lang)} />
+                                </p>
                                 <button
                                     className="secondary"
                                     onClick={() => model.navigate(g[0], o.id)}

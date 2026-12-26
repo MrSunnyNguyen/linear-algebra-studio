@@ -1,4 +1,4 @@
-import {Directory,Carousel,Emblem} from './Navigator.jsx';
+import { Directory, Carousel, Emblem } from './Navigator.jsx';
 import './studio051.css';
 import { VectorText } from './components/VectorSymbol.jsx';
 import VectorSketch from './VectorSketch.jsx';
@@ -301,10 +301,8 @@ function MatrixEditor({ state, model, t }) {
         <section className="panel editor">
             <div className="panel-heading">
                 <div>
-
                     <h2>{t.input}</h2>
                 </div>
-
             </div>
             <p className="muted">{t.inputHint}</p>
             <div className="dimension-controls">
@@ -323,17 +321,13 @@ function MatrixEditor({ state, model, t }) {
                             <input
                                 key={`${i}-${j}`}
                                 aria-label={`A ${i + 1},${j + 1}`}
-
                                 data-row={i}
                                 data-col={j}
                                 onKeyDown={(event) => handleMatrixKeyDown(event, i, j)}
-
                                 onBlur={(event) => {
                                     delete event.currentTarget.dataset.matrixNavSelected;
                                 }}
-
                                 aria-invalid={!valid(v)}
-
                                 title={!valid(v) ? t.invalid : undefined}
                                 maxLength="25"
                                 value={v}
@@ -353,7 +347,11 @@ function MatrixEditor({ state, model, t }) {
                     <Icon name="book" />
                     {t.example}
                 </button>
-                {state.undoMatrix && <button className="secondary" onClick={model.undo}>{state.lang==='vi'?'Hoàn tác':'Undo'}</button>}
+                {state.undoMatrix && (
+                    <button className="secondary" onClick={model.undo}>
+                        {state.lang === 'vi' ? 'Hoàn tác' : 'Undo'}
+                    </button>
+                )}
                 <button className="secondary" onClick={() => model.reset()}>
                     {t.reset}
                 </button>
@@ -408,7 +406,6 @@ function Result({ state, t }) {
         <section className="panel result">
             <div className="panel-heading">
                 <div>
-
                     <h2>{t.result}</h2>
                 </div>
                 {r && (
@@ -417,7 +414,9 @@ function Result({ state, t }) {
                     </button>
                 )}
             </div>
-            <span className="las-sr" role="status">{r ? t.result + ' · ' + t.steps : ''}</span>
+            <span className="las-sr" role="status">
+                {r ? t.result + ' · ' + t.steps : ''}
+            </span>
             {r ? (
                 <div className="fragment">
                     <div className="result-matrix">
@@ -533,20 +532,26 @@ function MatrixMap({ step, t }) {
     );
 }
 
-function PivotCheck({step, before, vi}) {
-    const {operation, pivotColumn:col, sourceRow, targetRow, factor, matrixAfter} = step;
-    if (!before || !['REPLACE','SCALE'].includes(operation) || factor == null || !(col >= 0)) return null;
+function PivotCheck({ step, before, vi }) {
+    const { operation, pivotColumn: col, sourceRow, targetRow, factor, matrixAfter } = step;
+    if (!before || !['REPLACE', 'SCALE'].includes(operation) || factor == null || !(col >= 0))
+        return null;
     const current = before[targetRow]?.[col];
     const source = before[operation === 'SCALE' ? targetRow : sourceRow]?.[col];
     const result = matrixAfter[targetRow]?.[col];
-    if ([current, source, result].some(x => x == null)) return null;
-    const value = x => typeof x === 'object' ? format(x) : String(x);
-    const term = x => value(x).startsWith('-') ? '(' + value(x) + ')' : value(x);
+    if ([current, source, result].some((x) => x == null)) return null;
+    const value = (x) => (typeof x === 'object' ? format(x) : String(x));
+    const term = (x) => (value(x).startsWith('-') ? '(' + value(x) + ')' : value(x));
     const extra = operation === 'REPLACE' ? ' + ' + term(current) : '';
-    return <div className="pivot-check">
-        <span>{vi ? 'Kiểm tra cột ' : 'Check column '}{col+1}</span>
-        <MathLine value={term(factor)+' × '+term(source)+extra+' = '+value(result)} />
-    </div>;
+    return (
+        <div className="pivot-check">
+            <span>
+                {vi ? 'Kiểm tra cột ' : 'Check column '}
+                {col + 1}
+            </span>
+            <MathLine value={term(factor) + ' × ' + term(source) + extra + ' = ' + value(result)} />
+        </div>
+    );
 }
 
 function Steps({ state, model, t }) {
@@ -555,7 +560,6 @@ function Steps({ state, model, t }) {
         steps = state.result.steps;
     return (
         <section id="worked-solution" className="panel worked-paper">
-
             <h2>{t.steps}</h2>
             <p>{t.lessonText}</p>
             {steps.map((step, i) => {
@@ -567,9 +571,13 @@ function Steps({ state, model, t }) {
                         </span>
                         <div>
                             <h3>{i === 0 ? t.initial : `${t.step} ${i}`}</h3>
-                            {i > 0 && <div className="operation-label"><MathLine value={label} /></div>}
+                            {i > 0 && (
+                                <div className="operation-label">
+                                    <MathLine value={label} />
+                                </div>
+                            )}
                             <p>{why}</p>
-                            <PivotCheck step={step} before={steps[i-1]?.matrixAfter} vi={vi} />
+                            <PivotCheck step={step} before={steps[i - 1]?.matrixAfter} vi={vi} />
                             <MathMatrix rows={step.matrixAfter} step={step} />
                             {state.mode === 'explore' && <MatrixMap step={step} t={t} />}
                         </div>
@@ -589,12 +597,25 @@ function VectorExample({ vi, model }) {
         <section className="las-start">
             <div>
                 <h1 lang={vi ? 'vi' : 'en'}>
-                    {vi ? 'Sẽ ra sao khi ta thử đổi thứ tự cộng vector nhỉ?' : 'What if we change the order in the vector addition?'}
+                    {vi
+                        ? 'Điều gì sẽ xảy ra khi ta thử đổi thứ tự các con số khi tính toán trong vector nhỉ?'
+                        : 'What happens if we change the order in vector calculation?'}
                 </h1>
-                <p><VectorText value={vi
-                    ? 'Đi theo vector @v(u) rồi @v(v). Bắt đầu từ @v(v) xem sao. Hai vector sẽ gặp nhau ở đâu?'
-                    : 'Follow @v(u), then @v(v). Try taking @v(v) first. Where do the two paths end?'} /></p>
-                <div className="las-equation"><VectorText value="@v(u) + @v(v) = @v(v) + @v(u)" /></div>
+                <p>
+                    {vi ? (
+                        <VectorText value="Ví dụ ở đây nói về cộng vector @v(u) và @v(v). Nếu ta trừ hai vector @v(u) và @v(v) thì hai kết quả có còn giống nhau không?" />
+                    ) : (
+                        <>
+                            <VectorText value="This example is for vector addition between @v(u) and @v(v). What if we use vector subtraction for @v(u) and @v(v)?" />
+                            <br />
+                            <VectorText value="Will there be the same result with the addition?" />
+                        </>
+                    )}
+                </p>
+
+                <div className="las-equation">
+                    <VectorText value="@v(u) + @v(v) = @v(v) + @v(u)" />
+                </div>
                 <button className="primary" onClick={() => model.navigate('vectors', 'vector-add')}>
                     {vi ? 'Mở máy tính vectơ' : 'Open vector calculator'} <Icon name="arrow" />
                 </button>
@@ -660,8 +681,6 @@ function ProjectStory({ t, vi }) {
                 ))}
             </div>
 
-
-
             <div className="story-author">
                 <div className="author-avatar">MN</div>
 
@@ -723,8 +742,12 @@ function Settings({ state, model, t, winter, season, toggle }) {
                     </button>
                 ))}
             </div>
-            {season && <label className="las-season"><input type="checkbox" checked={winter} onChange={toggle} />
-                {state.lang === 'vi' ? 'Hiệu ứng Giáng sinh' : 'Christmas effects'}</label>}
+            {season && (
+                <label className="las-season">
+                    <input type="checkbox" checked={winter} onChange={toggle} />
+                    {state.lang === 'vi' ? 'Hiệu ứng Giáng sinh' : 'Christmas effects'}
+                </label>
+            )}
             {winter && <AudioSettings lang={state.lang} />}
             <p className="muted">{t.preferences}</p>
         </div>
@@ -735,25 +758,53 @@ export default function App({ state, model }) {
     const season = useWinter();
     const t = translations[state.lang];
     const [festive, setFestive] = React.useState(() => {
-        try { return localStorage.getItem('las.festive') !== 'off'; } catch { return true; }
+        try {
+            return localStorage.getItem('las.festive') !== 'off';
+        } catch {
+            return true;
+        }
     });
     function toggle() {
         setFestive(!festive);
-        try { localStorage.setItem('las.festive', festive ? 'off' : 'on'); } catch { /* session only */ }
+        try {
+            localStorage.setItem('las.festive', festive ? 'off' : 'on');
+        } catch {
+            /* session only */
+        }
     }
     const winter = season && festive;
     const vi = state.lang === 'vi';
     const [compact, setCompact] = React.useState(false);
     const pages = [
-        ['home',t.home], ['reduction',t.reduction], ...groups.map(g=>[g[0],g[vi?2:1]]),
-        ['lessons',vi?'Bài học':'Learning library'], ['changelog',vi?'Có gì mới':t.changelog], ['about',t.about]
+        ['home', t.home],
+        ['reduction', t.reduction],
+        ...groups.map((g) => [g[0], g[vi ? 2 : 1]]),
+        ['lessons', vi ? 'Bài học' : 'Learning library'],
+        ['changelog', vi ? 'Có gì mới' : t.changelog],
+        ['about', t.about]
     ];
-    React.useEffect(() => { window.scrollTo(0,0); }, [state.page]);
-    const releaseVersion = Date.now() >= DEADLINE ? CURRENT_VERSION : "0.5";
+    React.useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [state.page]);
+    const releaseVersion = Date.now() >= DEADLINE ? CURRENT_VERSION : '0.5';
     return (
-        <div data-compact={compact} className="studio" data-theme={state.theme} data-mode={state.mode} data-winter={winter} data-page={state.page}>
+        <div
+            data-compact={compact}
+            className="studio"
+            data-theme={state.theme}
+            data-mode={state.mode}
+            data-winter={winter}
+            data-page={state.page}
+        >
             <header className="topbar">
-                <button type="button" className="brand" onClick={()=>{model.navigate('home');window.scrollTo(0,0)}}>
+                <button
+                    type="button"
+                    className="brand"
+                    onClick={() => {
+                        model.navigate('home');
+                        window.scrollTo(0, 0);
+                    }}
+                >
                     <span className="brand-mark" aria-hidden="true">
                         <Logo />
                     </span>
@@ -787,17 +838,39 @@ export default function App({ state, model }) {
                         <span>{t.settings}</span>
                     </button>
                 </div>
-                <Settings season={season} toggle={toggle} winter={winter} state={state} model={model} t={t} />
-                <Directory pages={pages} state={state} model={model}/>
+                <Settings
+                    season={season}
+                    toggle={toggle}
+                    winter={winter}
+                    state={state}
+                    model={model}
+                    t={t}
+                />
+                <Directory pages={pages} state={state} model={model} />
             </header>
             {winter && <WinterScene lang={state.lang} />}
             <div className="shell">
                 <aside className="sidebar">
-                    <select className="las-nav" aria-label={vi?'Chọn công cụ':'Choose a tool'}
-                        value={state.page} onChange={e=>model.navigate(e.target.value)}>
-                        {pages.map(([key,label])=><option key={key} value={key}>{label}</option>)}
+                    <select
+                        className="las-nav"
+                        aria-label={vi ? 'Chọn công cụ' : 'Choose a tool'}
+                        value={state.page}
+                        onChange={(e) => model.navigate(e.target.value)}
+                    >
+                        {pages.map(([key, label]) => (
+                            <option key={key} value={key}>
+                                {label}
+                            </option>
+                        ))}
                     </select>
-                    <button className="fold" aria-label={vi?'Thanh bên':'Sidebar'} aria-expanded={!compact} onClick={()=>setCompact(!compact)}>{compact?'›››':'‹‹‹'}</button>
+                    <button
+                        className="fold"
+                        aria-label={vi ? 'Thanh bên' : 'Sidebar'}
+                        aria-expanded={!compact}
+                        onClick={() => setCompact(!compact)}
+                    >
+                        {compact ? '›››' : '‹‹‹'}
+                    </button>
                     <span className="section-kicker">{t.workspace}</span>
                     <nav>
                         {[
@@ -805,17 +878,18 @@ export default function App({ state, model }) {
                             ['reduction', 'steps'],
                             ...groups.map((g) => [g[0], g[3]]),
                             ['lessons', 'book'],
-                            ['changelog', 'info'],
                             ['about', 'info']
                         ].map(([page, icon]) => (
                             <button
-                                key={page} title={pages.find(([key])=>key===page)?.[1]} aria-label={pages.find(([key])=>key===page)?.[1]}
+                                key={page}
+                                title={pages.find(([key]) => key === page)?.[1]}
+                                aria-label={pages.find(([key]) => key === page)?.[1]}
                                 aria-current={state.page === page ? 'page' : undefined}
                                 className={state.page === page ? 'nav-active' : ''}
                                 onClick={() => model.navigate(page)}
                             >
                                 <Emblem page={page} />
-                                <span>{pages.find(([key])=>key===page)?.[1]}</span>
+                                <span>{pages.find(([key]) => key === page)?.[1]}</span>
                             </button>
                         ))}
                     </nav>
@@ -825,23 +899,35 @@ export default function App({ state, model }) {
                     </div>
                 </aside>
                 <main className="workspace">
-                    {(state.page === 'reduction' || groups.some(g=>g[0]===state.page)) && <div className="workspace-top">
-                        <h1>{state.page==='reduction' ? t.title : pages.find(([key])=>key===state.page)?.[1]}
-                            {state.page==='reduction' && <> <span className="dimension-label">{state.matrix.length} × {state.matrix[0].length}</span></>}
-                        </h1>
-                        <div className="mode-switch" aria-label={`${t.study} / ${t.explore}`}>
-                            {['study', 'explore'].map((mode) => (
-                                <button
-                                    key={mode}
-                                    aria-pressed={state.mode === mode}
-                                    className={state.mode === mode ? 'active' : ''}
-                                    onClick={() => model.prefer('mode', mode)}
-                                >
-                                    {t[mode]}
-                                </button>
-                            ))}
+                    {(state.page === 'reduction' || groups.some((g) => g[0] === state.page)) && (
+                        <div className="workspace-top">
+                            <h1>
+                                {state.page === 'reduction'
+                                    ? t.title
+                                    : pages.find(([key]) => key === state.page)?.[1]}
+                                {state.page === 'reduction' && (
+                                    <>
+                                        {' '}
+                                        <span className="dimension-label">
+                                            {state.matrix.length} × {state.matrix[0].length}
+                                        </span>
+                                    </>
+                                )}
+                            </h1>
+                            <div className="mode-switch" aria-label={`${t.study} / ${t.explore}`}>
+                                {['study', 'explore'].map((mode) => (
+                                    <button
+                                        key={mode}
+                                        aria-pressed={state.mode === mode}
+                                        className={state.mode === mode ? 'active' : ''}
+                                        onClick={() => model.prefer('mode', mode)}
+                                    >
+                                        {t[mode]}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
-                    </div>}
+                    )}
                     {state.page === 'reduction' ? (
                         <div className="fragment">
                             <p className="las-intro">{t.intro}</p>
@@ -849,7 +935,9 @@ export default function App({ state, model }) {
                                 <MatrixEditor state={state} model={model} t={t} />
                                 <Result state={state} t={t} />
                             </div>
-                            {state.result && !state.stale && <ReductionVisual result={state.result} vi={vi} />}
+                            {state.result && !state.stale && (
+                                <ReductionVisual result={state.result} vi={vi} />
+                            )}
                             {state.mode === 'explore' && state.result && !state.stale && (
                                 <ExploreLab result={state.result} vi={state.lang === 'vi'} />
                             )}
@@ -863,33 +951,53 @@ export default function App({ state, model }) {
                         <div className="home-page">
                             <div className="las-shortcuts">
                                 {pages.slice(1, 4).map(([key, label]) => (
-                                    <button type="button" key={key} onClick={() => model.navigate(key)}>
+                                    <button
+                                        type="button"
+                                        key={key}
+                                        onClick={() => model.navigate(key)}
+                                    >
                                         {label} <span aria-hidden="true">→</span>
                                     </button>
                                 ))}
                             </div>
-                            <Carousel vi={vi} model={model}><VectorExample vi={vi} model={model} /></Carousel>
+                            <Carousel vi={vi} model={model}>
+                                <VectorExample vi={vi} model={model} />
+                            </Carousel>
                             {!season && <SecretCountdown lang={state.lang} />}
                             <details className="las-more">
-                                <summary>{vi ? 'Tất cả công cụ và sơ đồ kiến thức' : 'All tools and concept map'}</summary>
+                                <summary>
+                                    {vi
+                                        ? 'Tất cả công cụ và sơ đồ kiến thức'
+                                        : 'All tools and concept map'}
+                                </summary>
                                 <h2>{t.topicsTitle}</h2>
                                 <p>{t.topicsIntro}</p>
                                 <TopicCards model={model} lang={state.lang} />
                                 <ConceptMap model={model} lang={state.lang} />
                             </details>
                             <details className="las-more">
-                                <summary>{vi ? 'Nên chọn chế độ học hay chế độ khám phá?' : 'Should I use Study Mode or Explore Mode?'}</summary>
+                                <summary>
+                                    {vi
+                                        ? 'Nên chọn chế độ học hay chế độ khám phá?'
+                                        : 'Should I use Study Mode or Explore Mode?'}
+                                </summary>
                                 <LearningModes t={t} model={model} />
                             </details>
                             <details className="las-more">
-                                <summary>{vi ? 'Vì sao mình làm trang web này?' : 'Why I built Linear Algebra Studio'}</summary>
+                                <summary>
+                                    {vi
+                                        ? 'Vì sao mình làm trang web này?'
+                                        : 'Why I built Linear Algebra Studio?'}
+                                </summary>
                                 <ProjectStory t={t} vi={vi} />
                             </details>
                         </div>
                     ) : groups.some((g) => g[0] === state.page) ? (
                         <Workspace
                             key={`${state.page}:${state.navigationId || 0}`}
-                            initialOperation={state.requestedOperation} model={model} transferSeed={state.transferSeed}
+                            initialOperation={state.requestedOperation}
+                            model={model}
+                            transferSeed={state.transferSeed}
                             page={state.page}
                             lang={state.lang}
                             mode={state.mode}
@@ -906,10 +1014,19 @@ export default function App({ state, model }) {
                         </div>
                         <div>{vi ? 'Tác giả' : 'Created by'} · Minh Nhat Nguyen (Sunny Nguyen)</div>
                         <div>{vi ? 'Giảng viên' : 'Instructor'} · Luke Rawlings</div>
-                        {releaseVersion !== '0.5' && <div className="las-release-links">
-                            <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                            <a href={FORM_URL} target="_blank" rel="noopener noreferrer">{state.lang === 'vi' ? 'Góp ý / Báo lỗi' : 'Feedback / Bug reports'} ↗</a>
-                        </div>}
+                        {releaseVersion !== '0.5' && (
+                            <div className="las-release-links">
+                                <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
+                                    GitHub ↗
+                                </a>
+                                <a href={FORM_URL} target="_blank" rel="noopener noreferrer">
+                                    {state.lang === 'vi'
+                                        ? 'Góp ý / Báo lỗi'
+                                        : 'Feedback / Bug reports'}{' '}
+                                    ↗
+                                </a>
+                            </div>
+                        )}
                     </footer>
                 </main>
             </div>
@@ -918,4 +1035,3 @@ export default function App({ state, model }) {
         </div>
     );
 }
-

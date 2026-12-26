@@ -4,10 +4,12 @@
     margin: 24px 0;
     min-width: 0;
 }
+
 .v5-lab h3 {
     margin-top: 18px;
     margin-bottom: 10px;
 }
+
 .v5-two,
 .v5-three,
 .v5-reduction-layout {
@@ -16,13 +18,16 @@
     align-items: start;
     min-width: 0;
 }
+
 .v5-two,
 .v5-reduction-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
 }
+
 .v5-three {
     grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+
 .v5-stage,
 .v5-scene {
     background: var(--bg);
@@ -32,14 +37,17 @@
     min-width: 0;
     margin: 0;
 }
+
 .v5-stage .math-scroll {
     margin: 12px 0;
     overflow: auto;
 }
+
 .v5-scene figcaption {
     font-weight: 700;
     margin-bottom: 8px;
 }
+
 .v5-scene svg {
     width: 100%;
     height: auto;
@@ -48,17 +56,21 @@
     cursor: grab;
     color: var(--text);
 }
+
 .v5-scene svg:active {
     cursor: grabbing;
 }
+
 .v5-gridline {
     stroke: var(--border);
     stroke-width: 1;
 }
+
 .v5-axis {
     stroke: var(--muted);
     stroke-width: 1.5;
 }
+
 .v5-tick {
     font-size: 10px;
     fill: var(--muted);
@@ -66,6 +78,7 @@
     stroke: var(--bg);
     stroke-width: 2px;
 }
+
 .v5-axis-label,
 .v5-vector-label {
     font-size: 13px;
@@ -75,9 +88,11 @@
     stroke-width: 3px;
     stroke-linejoin: round;
 }
+
 .v5-axis-label {
     fill: var(--text);
 }
+
 .v5-legend,
 .v5-space-caption,
 .v5-buttons,
@@ -88,15 +103,18 @@
     gap: 10px;
     flex-wrap: wrap;
 }
+
 .v5-legend {
     font-size: 12px;
     overflow-wrap: anywhere;
 }
+
 .v5-legend span {
     display: flex;
     align-items: center;
     gap: 5px;
 }
+
 .v5-legend i {
     display: inline-block;
     width: 9px;
@@ -104,12 +122,15 @@
     border-radius: 50%;
     flex: none;
 }
+
 .v5-camera {
     justify-content: flex-end;
 }
+
 .v5-camera button {
     padding: 5px 10px;
 }
+
 .v5-controls {
     margin-top: 14px;
     padding: 14px;
@@ -117,39 +138,48 @@
     border-radius: 12px;
     background: var(--bg);
 }
+
 .v5-buttons {
     margin: 8px 0;
 }
+
 .v5-buttons label {
     display: flex;
     align-items: center;
     gap: 5px;
 }
+
 .v5-buttons select,
 .v5-lab select {
     width: auto;
     max-width: 100%;
 }
+
 .v5-buttons input[type='checkbox'] {
     width: auto;
 }
+
 .v5-slider {
     display: block;
     margin: 12px 0;
     font-weight: 600;
 }
+
 .v5-slider input {
     display: block;
     width: 100%;
     accent-color: var(--blue);
     padding: 0;
 }
+
 .v5-coordinate-input {
     max-width: 85px;
 }
+
 .v5-reduction {
     margin-top: 24px;
 }
+
 .v5-step-list {
     list-style: none;
     padding: 0;
@@ -159,6 +189,7 @@
     border: 1px solid var(--border);
     border-radius: 10px;
 }
+
 .v5-step-list li {
     display: flex;
     align-items: center;
@@ -167,6 +198,7 @@
     border-bottom: 1px solid var(--border);
     overflow-wrap: anywhere;
 }
+
 .v5-step-list li > span:first-child {
     display: grid;
     place-items: center;
@@ -177,10 +209,12 @@
     background: var(--sidebar);
     font-weight: 700;
 }
+
 .v5-step-list .v5-active-step {
     background: var(--soft-teal);
     box-shadow: inset 3px 0 var(--teal);
 }
+
 .v5-equation {
     font-size: clamp(14px, 1.8vw, 20px);
     font-weight: 600;
@@ -188,17 +222,20 @@
     padding: 12px;
     overflow-wrap: anywhere;
 }
+
 .v5-map-flow {
     justify-content: center;
     padding: 14px;
     font-size: 19px;
     font-weight: 700;
 }
+
 .v5-map-flow span {
     padding: 6px 10px;
     background: var(--soft-blue);
     border-radius: 8px;
 }
+
 .v5-math-title {
     display: flex;
     align-items: center;
@@ -206,10 +243,12 @@
     gap: 12px;
     flex-wrap: wrap;
 }
+
 .v5-math-title span {
     font-weight: 650;
     color: var(--teal);
 }
+
 .v5-central {
     display: flex;
     align-items: baseline;
@@ -223,27 +262,33 @@
     border: 1px solid var(--border);
     border-radius: 12px;
 }
+
 .v5-central span:first-child {
     color: var(--blue);
 }
+
 .v5-central span:nth-child(2) {
     color: var(--amber);
 }
+
 .v5-central span:nth-child(4) {
     color: var(--teal);
 }
+
 .v5-central small {
     flex-basis: 100%;
     text-align: center;
     font-size: 17px;
     color: var(--muted);
 }
+
 .v5-down {
     text-align: center;
     font-size: 30px;
     color: var(--teal);
     padding: 8px;
 }
+
 .v5-concept-node {
     display: block;
     width: 100%;
@@ -255,40 +300,51 @@
     padding: 14px;
     margin: 8px 0;
 }
+
 .v5-concept-node:hover {
     border-color: var(--teal);
     background: var(--soft-teal);
 }
+
 .v5-concept-node > .v5-concept-title,
 .v5-concept-node > .v5-concept-description {
     display: block;
 }
+
 .v5-concept-node span {
     font-size: 13px;
     color: var(--muted);
     margin-top: 4px;
 }
+
 .v5-centered {
     text-align: center;
 }
+
 @media (max-width: 900px) {
+
     .v5-three {
         grid-template-columns: 1fr;
     }
 }
+
 @media (max-width: 720px) {
+
     .v5-two,
     .v5-reduction-layout {
         grid-template-columns: 1fr;
     }
+
     .v5-stage,
     .v5-scene {
         padding: 10px;
     }
+
     .v5-step-list {
         max-height: 250px;
     }
 }
+
 .v5-cell-grid {
     display: grid;
     gap: 6px;
@@ -299,6 +355,7 @@
     overflow: auto;
     margin: 12px 0;
 }
+
 .v5-cell-grid > span {
     display: grid;
     place-items: center;
@@ -307,11 +364,13 @@
     background: var(--panel);
     border-radius: 5px;
 }
+
 .v5-cell-grid .v5-cell-active {
     background: var(--soft-teal);
     color: var(--teal);
     font-weight: 700;
 }
+
 .brand-mark img {
     display: block;
     width: 100%;

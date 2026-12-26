@@ -1,61 +1,316 @@
-.caravan,.pasture { display:block; overflow:visible; pointer-events:none; }
-.pasture { width:100%; height:100%; }
-.caravan .stride,.caravan .hock,.caravan .deer-body,.caravan .deer-head {
-    animation: bound .84s ease-in-out infinite;
+.caravan,
+.pasture {
+    display: block;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.pasture {
+    width: 100%;
+    height: 100%;
+}
+
+.caravan .stride,
+.caravan .hock,
+.caravan .deer-body,
+.caravan .deer-head {
+    animation: bound 0.84s ease-in-out infinite;
     animation-delay: calc(var(--lag) + var(--beat, 0s));
 }
-.caravan .fore.far { --beat: -.115s; }
-.caravan .hind.far { --beat: -.155s; }
-.caravan .fore { animation-name: reach; }
-.caravan .hind { animation-name: push; }
-.caravan .fore .hock { animation-name: tuck; }
-.caravan .hind .hock { animation-name: kick; }
-.caravan .deer-head,.pasture .deer-head { transform-origin:69px 34px; animation-name:nod; }
-.caravan .deer-body { transform-origin:47px 46px; }
-.caravan .runners { transform-origin:72px 85px; animation:float-sled 1.68s ease-in-out infinite; }
-.caravan .driver { transform-origin:68px 74px; animation:nod 1.68s ease-in-out infinite; }
-@keyframes reach { 0%,100% {transform:rotate(-52deg)} 48% {transform:rotate(28deg)} }
-@keyframes push { 0%,100% {transform:rotate(56deg)} 52% {transform:rotate(-14deg)} }
-@keyframes tuck { 0%,100% {transform:rotate(9deg)} 61% {transform:rotate(64deg)} }
-@keyframes kick { 0%,100% {transform:rotate(5deg)} 57% {transform:rotate(-38deg)} }
-@keyframes bound { 0%,100% {transform:translateY(-4px) rotate(-4deg)} 50% {transform:translateY(4px) rotate(3deg)} }
-@keyframes nod { 0%,100% {transform:rotate(-5deg)} 50% {transform:rotate(5deg)} }
-@keyframes float-sled { 0%,100% {transform:translateY(-2px) rotate(-2deg)} 50% {transform:translateY(3px) rotate(2deg)} }
-.pasture .deer-head { animation: sniff 6s ease-in-out infinite; }
-.pasture .fore.near { animation:paw 6s ease-in-out infinite; }
-.pasture .fore.near .hock { animation:flex-hoof 6s ease-in-out infinite; }
-.pasture .far { transform:rotate(9deg); }
-@keyframes sniff { 0%,55%,100% {transform:rotate(0)} 68%,84% {transform:rotate(30deg)} }
-@keyframes paw { 0%,60%,78%,100% {transform:rotate(0)} 66% {transform:rotate(-36deg)} 74% {transform:rotate(9deg)} }
-@keyframes flex-hoof { 0%,60%,75%,100% {transform:rotate(0)} 64% {transform:rotate(55deg)} 70% {transform:rotate(4deg)} }
-.wx-deer:hover .deer-head,.wx-deer:focus-visible .deer-head { animation:nod .8s ease-in-out infinite; }
-@media (prefers-reduced-motion:reduce) {
-    .caravan *, .pasture * { animation:none!important; }
-}
-.pasture :is(path,circle) { pointer-events:visiblePainted; }
 
-.wx-banner.wx-away :is(.caravan,.pasture) * { animation-play-state: paused; }
-.wx-show[hidden] .caravan { display:none; }
-/* The reins follow the driver's hand and the three collar rings. */
-@supports (d: path("M0 0L1 1")) {
-    .caravan .reins { animation: las-reins 1.68s linear infinite; }
+.caravan .fore.far {
+    --beat: -0.115s;
 }
+
+.caravan .hind.far {
+    --beat: -0.155s;
+}
+
+.caravan .fore {
+    animation-name: reach;
+}
+
+.caravan .hind {
+    animation-name: push;
+}
+
+.caravan .fore .hock {
+    animation-name: tuck;
+}
+
+.caravan .hind .hock {
+    animation-name: kick;
+}
+
+.caravan .deer-head,
+.pasture .deer-head {
+    transform-origin: 69px 34px;
+    animation-name: nod;
+}
+
+.caravan .deer-body {
+    transform-origin: 47px 46px;
+}
+
+.caravan .runners {
+    transform-origin: 72px 85px;
+    animation: float-sled 1.68s ease-in-out infinite;
+}
+
+.caravan .driver {
+    transform-origin: 68px 74px;
+    animation: nod 1.68s ease-in-out infinite;
+}
+
+@keyframes reach {
+
+    0%,
+    100% {
+        transform: rotate(-52deg);
+    }
+
+    48% {
+        transform: rotate(28deg);
+    }
+}
+
+@keyframes push {
+
+    0%,
+    100% {
+        transform: rotate(56deg);
+    }
+
+    52% {
+        transform: rotate(-14deg);
+    }
+}
+
+@keyframes tuck {
+
+    0%,
+    100% {
+        transform: rotate(9deg);
+    }
+
+    61% {
+        transform: rotate(64deg);
+    }
+}
+
+@keyframes kick {
+
+    0%,
+    100% {
+        transform: rotate(5deg);
+    }
+
+    57% {
+        transform: rotate(-38deg);
+    }
+}
+
+@keyframes bound {
+
+    0%,
+    100% {
+        transform: translateY(-4px) rotate(-4deg);
+    }
+
+    50% {
+        transform: translateY(4px) rotate(3deg);
+    }
+}
+
+@keyframes nod {
+
+    0%,
+    100% {
+        transform: rotate(-5deg);
+    }
+
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+@keyframes float-sled {
+
+    0%,
+    100% {
+        transform: translateY(-2px) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(3px) rotate(2deg);
+    }
+}
+
+.pasture .deer-head {
+    animation: sniff 6s ease-in-out infinite;
+}
+
+.pasture .fore.near {
+    animation: paw 6s ease-in-out infinite;
+}
+
+.pasture .fore.near .hock {
+    animation: flex-hoof 6s ease-in-out infinite;
+}
+
+.pasture .far {
+    transform: rotate(9deg);
+}
+
+@keyframes sniff {
+
+    0%,
+    55%,
+    100% {
+        transform: rotate(0);
+    }
+
+    68%,
+    84% {
+        transform: rotate(30deg);
+    }
+}
+
+@keyframes paw {
+
+    0%,
+    60%,
+    78%,
+    100% {
+        transform: rotate(0);
+    }
+
+    66% {
+        transform: rotate(-36deg);
+    }
+
+    74% {
+        transform: rotate(9deg);
+    }
+}
+
+@keyframes flex-hoof {
+
+    0%,
+    60%,
+    75%,
+    100% {
+        transform: rotate(0);
+    }
+
+    64% {
+        transform: rotate(55deg);
+    }
+
+    70% {
+        transform: rotate(4deg);
+    }
+}
+
+.wx-deer:hover .deer-head,
+.wx-deer:focus-visible .deer-head {
+    animation: nod 0.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .caravan *,
+    .pasture * {
+        animation: none !important;
+    }
+}
+
+.pasture :is(path, circle) {
+    pointer-events: visiblePainted;
+}
+
+.wx-banner.wx-away :is(.caravan, .pasture) * {
+    animation-play-state: paused;
+}
+
+.wx-show[hidden] .caravan {
+    display: none;
+}
+/* The reins follow the driver's hand and the three collar rings. */
+@supports (d: path('M0 0L1 1')) {
+
+    .caravan .reins {
+        animation: las-reins 1.68s linear infinite;
+    }
+}
+
 @keyframes las-reins {
-    0% { d: path("M95 54Q160 83 223 60.4Q284 74 350 62.5Q408 71 477 58.3"); }
-    6.25% { d: path("M95 54.2Q160 83 223 64.6Q284 74 350 63.4Q408 71 477 54.6"); }
-    12.5% { d: path("M95 54.9Q160 83 223 67.3Q284 74 350 61.1Q408 71 477 50.6"); }
-    18.75% { d: path("M95 55.9Q160 83 223 66.9Q284 74 350 57Q408 71 477 48.5"); }
-    25% { d: path("M95 57Q160 83 223 63.6Q284 74 350 53.5Q408 71 477 49.7"); }
-    31.25% { d: path("M95 58.1Q160 83 223 59.4Q284 74 350 52.6Q408 71 477 53.4"); }
-    37.5% { d: path("M95 59.1Q160 83 223 56.7Q284 74 350 54.9Q408 71 477 57.4"); }
-    43.75% { d: path("M95 59.8Q160 83 223 57.1Q284 74 350 59Q408 71 477 59.5"); }
-    50% { d: path("M95 60Q160 83 223 60.4Q284 74 350 62.5Q408 71 477 58.3"); }
-    56.25% { d: path("M95 59.8Q160 83 223 64.6Q284 74 350 63.4Q408 71 477 54.6"); }
-    62.5% { d: path("M95 59.1Q160 83 223 67.3Q284 74 350 61.1Q408 71 477 50.6"); }
-    68.75% { d: path("M95 58.1Q160 83 223 66.9Q284 74 350 57Q408 71 477 48.5"); }
-    75% { d: path("M95 57Q160 83 223 63.6Q284 74 350 53.5Q408 71 477 49.7"); }
-    81.25% { d: path("M95 55.9Q160 83 223 59.4Q284 74 350 52.6Q408 71 477 53.4"); }
-    87.5% { d: path("M95 54.9Q160 83 223 56.7Q284 74 350 54.9Q408 71 477 57.4"); }
-    93.75% { d: path("M95 54.2Q160 83 223 57.1Q284 74 350 59Q408 71 477 59.5"); }
-    100% { d: path("M95 54Q160 83 223 60.4Q284 74 350 62.5Q408 71 477 58.3"); }
+
+    0% {
+        d: path('M95 54Q160 83 223 60.4Q284 74 350 62.5Q408 71 477 58.3');
+    }
+
+    6.25% {
+        d: path('M95 54.2Q160 83 223 64.6Q284 74 350 63.4Q408 71 477 54.6');
+    }
+
+    12.5% {
+        d: path('M95 54.9Q160 83 223 67.3Q284 74 350 61.1Q408 71 477 50.6');
+    }
+
+    18.75% {
+        d: path('M95 55.9Q160 83 223 66.9Q284 74 350 57Q408 71 477 48.5');
+    }
+
+    25% {
+        d: path('M95 57Q160 83 223 63.6Q284 74 350 53.5Q408 71 477 49.7');
+    }
+
+    31.25% {
+        d: path('M95 58.1Q160 83 223 59.4Q284 74 350 52.6Q408 71 477 53.4');
+    }
+
+    37.5% {
+        d: path('M95 59.1Q160 83 223 56.7Q284 74 350 54.9Q408 71 477 57.4');
+    }
+
+    43.75% {
+        d: path('M95 59.8Q160 83 223 57.1Q284 74 350 59Q408 71 477 59.5');
+    }
+
+    50% {
+        d: path('M95 60Q160 83 223 60.4Q284 74 350 62.5Q408 71 477 58.3');
+    }
+
+    56.25% {
+        d: path('M95 59.8Q160 83 223 64.6Q284 74 350 63.4Q408 71 477 54.6');
+    }
+
+    62.5% {
+        d: path('M95 59.1Q160 83 223 67.3Q284 74 350 61.1Q408 71 477 50.6');
+    }
+
+    68.75% {
+        d: path('M95 58.1Q160 83 223 66.9Q284 74 350 57Q408 71 477 48.5');
+    }
+
+    75% {
+        d: path('M95 57Q160 83 223 63.6Q284 74 350 53.5Q408 71 477 49.7');
+    }
+
+    81.25% {
+        d: path('M95 55.9Q160 83 223 59.4Q284 74 350 52.6Q408 71 477 53.4');
+    }
+
+    87.5% {
+        d: path('M95 54.9Q160 83 223 56.7Q284 74 350 54.9Q408 71 477 57.4');
+    }
+
+    93.75% {
+        d: path('M95 54.2Q160 83 223 57.1Q284 74 350 59Q408 71 477 59.5');
+    }
+
+    100% {
+        d: path('M95 54Q160 83 223 60.4Q284 74 350 62.5Q408 71 477 58.3');
+    }
 }

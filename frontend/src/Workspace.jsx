@@ -13,7 +13,7 @@ import MatrixComparison from './components/MatrixComparison.jsx';
 
 import VectorSymbol, { VectorText } from './components/VectorSymbol.jsx';
 
-const isComparison = id => id === 'matrix-equal' || id === 'vector-equal';
+const isComparison = (id) => id === 'matrix-equal' || id === 'vector-equal';
 const clone = (m) => m && m.map((row) => [...row]);
 const pack = (m) => m.map((row) => row.map(rationalValue));
 
@@ -229,7 +229,7 @@ function Editor({ name, matrix, vector, change, vi, highlight }) {
                             <input
                                 key={`${i}-${j}`}
                                 aria-label={`${name} ${i + 1},${j + 1}`}
-                                data-source={highlight?.(i,j) || undefined}
+                                data-source={highlight?.(i, j) || undefined}
                                 data-row={i}
                                 data-col={j}
                                 maxLength={24}
@@ -259,69 +259,102 @@ function Editor({ name, matrix, vector, change, vi, highlight }) {
 
 export const operationGroups = {
     matrices: [
-        ['Arithmetic','Phép tính cơ bản',['add','subtract','multiply','scale']],
-        ['Matrix forms','Dạng ma trận',['transpose','identity','zero','matrix-equal']],
-        ['Analysis','Phân tích',['determinant','inverse','cr']],
-        ['Row operations','Biến đổi hàng',['row-swap','row-scale','row-replace']]
+        ['Arithmetic', 'Phép tính cơ bản', ['add', 'subtract', 'multiply', 'scale']],
+        ['Matrix forms', 'Dạng ma trận', ['transpose', 'identity', 'zero', 'matrix-equal']],
+        ['Analysis', 'Phân tích', ['determinant', 'inverse', 'cr']],
+        ['Row operations', 'Biến đổi hàng', ['row-swap', 'row-scale', 'row-replace']]
     ],
     spaces: [
-        ['Subspaces','Không gian con',['spaces','column-space','row-space','null-space','left-null-space']],
-        ['Rank and dimension','Hạng và số chiều',['rank','space-dimensions']],
-        ['Bases and span','Cơ sở và tập sinh',['basis','independence','span','ambient-basis','spans-ambient','basis-of-span']]
+        [
+            'Subspaces',
+            'Không gian con',
+            ['spaces', 'column-space', 'row-space', 'null-space', 'left-null-space']
+        ],
+        ['Rank and dimension', 'Hạng và số chiều', ['rank', 'space-dimensions']],
+        [
+            'Bases and span',
+            'Cơ sở và tập sinh',
+            ['basis', 'independence', 'span', 'ambient-basis', 'spans-ambient', 'basis-of-span']
+        ]
     ]
 };
 
-function operationOptions(page,lang) {
-    const list = operations.filter(op => op.group===page);
-    const option = op => <option key={op.id} value={op.id}>
-        {op[lang]}
-    </option>;
+function operationOptions(page, lang) {
+    const list = operations.filter((op) => op.group === page);
+    const option = (op) => (
+        <option key={op.id} value={op.id}>
+            {op[lang]}
+        </option>
+    );
     const sections = operationGroups[page];
     if (!sections) return list.map(option);
-    return <>
-        {sections.map(([en,vi,ids]) => <optgroup key={en} label={lang==='vi'?vi:en}>
-            {list.filter(op=>ids.includes(op.id)).map(option)}
-        </optgroup>)}
-        {list.filter(op=>!sections.some(([, ,ids])=>ids.includes(op.id))).map(option)}
-    </>;
+    return (
+        <>
+            {sections.map(([en, vi, ids]) => (
+                <optgroup key={en} label={lang === 'vi' ? vi : en}>
+                    {list.filter((op) => ids.includes(op.id)).map(option)}
+                </optgroup>
+            ))}
+            {list.filter((op) => !sections.some(([, , ids]) => ids.includes(op.id))).map(option)}
+        </>
+    );
 }
 
 function dimensionHint(id, vi) {
     if (id === 'eigen') return vi ? 'Chọn ma trận 2 × 2.' : 'Choose a 2 × 2 matrix.';
-    if (id === 'cross') return vi ? 'Mỗi vectơ cần 3 thành phần.' : 'Use three components for each vector.';
+    if (id === 'cross')
+        return vi ? 'Mỗi vectơ cần 3 thành phần.' : 'Use three components for each vector.';
     if (['inverse', 'determinant', 'eigenspace', 'identity'].includes(id))
-        return vi ? 'Ma trận vuông cần có số hàng bằng số cột.' : 'A square matrix needs as many rows as columns.';
+        return vi
+            ? 'Ma trận vuông cần có số hàng bằng số cột.'
+            : 'A square matrix needs as many rows as columns.';
     if (['multiply', 'compose', 'transform-batch'].includes(id))
-        return vi ? 'Số cột của ma trận thứ nhất phải bằng số hàng của ma trận thứ hai.' : 'Match the columns of the first matrix to the rows of the second.';
+        return vi
+            ? 'Số cột của ma trận thứ nhất phải bằng số hàng của ma trận thứ hai.'
+            : 'Match the columns of the first matrix to the rows of the second.';
     if (['solve', 'least-squares', 'span'].includes(id))
-        return vi ? 'Nhập một thành phần vectơ cho mỗi hàng của ma trận.' : 'Enter one vector component per matrix row.';
+        return vi
+            ? 'Nhập một thành phần vectơ cho mỗi hàng của ma trận.'
+            : 'Enter one vector component per matrix row.';
     if (['transform', 'abstract-map'].includes(id))
-        return vi ? 'Nhập một thành phần vectơ cho mỗi cột của ma trận.' : 'Enter one vector component per matrix column.';
+        return vi
+            ? 'Nhập một thành phần vectơ cho mỗi cột của ma trận.'
+            : 'Enter one vector component per matrix column.';
     if (['vector-add', 'vector-subtract', 'dot'].includes(id))
-        return vi ? 'Hai vectơ cần có cùng số thành phần.' : 'Both vectors need the same number of components.';
-    return vi ? 'Hai ma trận cần có cùng số hàng và cùng số cột.' : 'Both matrices need the same number of rows and columns.';
+        return vi
+            ? 'Hai vectơ cần có cùng số thành phần.'
+            : 'Both vectors need the same number of components.';
+    return vi
+        ? 'Hai ma trận cần có cùng số hàng và cùng số cột.'
+        : 'Both matrices need the same number of rows and columns.';
 }
 
 // Keep a useful rule beside short answers only if it reduces the actual gap.
 // The hidden slot keeps its intrinsic height, so toggling never feeds back.
-function AnswerRule({op,state,lang}) {
-    const ref=React.useRef(null);
-    React.useLayoutEffect(()=>{
-        const slot=ref.current, layout=slot.closest('.calculator-layout');
-        const [input,result]=layout.children;
-        const measure=()=>{
-            const extra=slot.offsetHeight;
-            const gap=input.offsetHeight-result.offsetHeight+(slot.dataset.fit==='yes'?extra:0);
-            const fits=input.offsetLeft!==result.offsetLeft && gap>extra*.65;
-            slot.dataset.fit=fits?'yes':'no';
-            slot.setAttribute('aria-hidden',String(!fits));
+function AnswerRule({ op, state, lang }) {
+    const ref = React.useRef(null);
+    React.useLayoutEffect(() => {
+        const slot = ref.current,
+            layout = slot.closest('.calculator-layout');
+        const [input, result] = layout.children;
+        const measure = () => {
+            const extra = slot.offsetHeight;
+            const gap =
+                input.offsetHeight - result.offsetHeight + (slot.dataset.fit === 'yes' ? extra : 0);
+            const fits = input.offsetLeft !== result.offsetLeft && gap > extra * 0.65;
+            slot.dataset.fit = fits ? 'yes' : 'no';
+            slot.setAttribute('aria-hidden', String(!fits));
         };
-        const observer=new ResizeObserver(measure);
-        for(const el of [input,result,slot])observer.observe(el);
+        const observer = new ResizeObserver(measure);
+        for (const el of [input, result, slot]) observer.observe(el);
         measure();
-        return ()=>observer.disconnect();
-    },[]);
-    return <div ref={ref} className="answer-rule"><EntryGuide {...{op,state,lang}}/></div>
+        return () => observer.disconnect();
+    }, []);
+    return (
+        <div ref={ref} className="answer-rule">
+            <EntryGuide {...{ op, state, lang }} />
+        </div>
+    );
 }
 
 export default class Workspace extends React.Component {
@@ -332,18 +365,28 @@ export default class Workspace extends React.Component {
             operations.find((op) => op.id === props.initialOperation && op.group === props.page) ||
                 operations.find((op) => op.group === props.page)
         );
-        if(props.transferSeed)Object.assign(this.state,{matrix:clone(props.transferSeed.matrix),second:clone(props.transferSeed.second),scalar:props.transferSeed.scalar ?? this.state.scalar});
+        if (props.transferSeed)
+            Object.assign(this.state, {
+                matrix: clone(props.transferSeed.matrix),
+                second: clone(props.transferSeed.second),
+                scalar: props.transferSeed.scalar ?? this.state.scalar
+            });
     }
 
-    componentDidMount(){
-        this.unregister=this.props.model?.registerWorkspace(()=>({...operations.find(o=>o.id===this.state.id),matrix:this.state.matrix,second:this.state.second,scalar:this.state.scalar}));
+    componentDidMount() {
+        this.unregister = this.props.model?.registerWorkspace(() => ({
+            ...operations.find((o) => o.id === this.state.id),
+            matrix: this.state.matrix,
+            second: this.state.second,
+            scalar: this.state.scalar
+        }));
     }
 
     initial(op) {
         return {
             id: op.id,
-            entry: [0,0],
-            undo:null,
+            entry: [0, 0],
+            undo: null,
             matrix: clone(op.matrix),
             second: clone(op.second),
             scalar: op.scalar,
@@ -360,30 +403,43 @@ export default class Workspace extends React.Component {
     }
 
     choose(id) {
-        const target=operations.find(op=>op.id===id);
-        if(id===this.state.id){
+        const target = operations.find((op) => op.id === id);
+        if (id === this.state.id) {
             this.generation++;
-            this.setState({...this.initial(target),undo:this.snapshot()});
+            this.setState({ ...this.initial(target), undo: this.snapshot() });
             return;
         }
-        const apply=choice=>{
+        const apply = (choice) => {
             this.generation++;
-            this.setState({...this.initial(target),...(choice?{matrix:clone(choice.matrix),second:clone(choice.second)}:{})});
+            this.setState({
+                ...this.initial(target),
+                ...(choice ? { matrix: clone(choice.matrix), second: clone(choice.second) } : {})
+            });
         };
-        if(this.props.model)this.props.model.requestTransfer({...operations.find(o=>o.id===this.state.id),matrix:this.state.matrix,second:this.state.second,scalar:this.state.scalar},target,apply);
+        if (this.props.model)
+            this.props.model.requestTransfer(
+                {
+                    ...operations.find((o) => o.id === this.state.id),
+                    matrix: this.state.matrix,
+                    second: this.state.second,
+                    scalar: this.state.scalar
+                },
+                target,
+                apply
+            );
         else apply(null);
     }
 
     snapshot() {
-        const {matrix,second,scalar} = this.state;
-        return {matrix:clone(matrix),second:clone(second),scalar};
+        const { matrix, second, scalar } = this.state;
+        return { matrix: clone(matrix), second: clone(second), scalar };
     }
 
     edit(update) {
         this.generation++;
 
         this.setState({
-            undo:null,
+            undo: null,
             ...update,
             result: null,
             error: '',
@@ -431,13 +487,12 @@ export default class Workspace extends React.Component {
         const state = this.state;
         const token = ++this.generation;
 
-        const comparisonOriginal =
-            isComparison(state.id)
-                ? state.comparisonOriginal || {
-                      matrix: clone(state.matrix),
-                      second: clone(state.second)
-                  }
-                : null;
+        const comparisonOriginal = isComparison(state.id)
+            ? state.comparisonOriginal || {
+                  matrix: clone(state.matrix),
+                  second: clone(state.second)
+              }
+            : null;
 
         this.setState({
             busy: true,
@@ -487,30 +542,31 @@ export default class Workspace extends React.Component {
             dimensionError ||= s.matrix[0].length !== s.second[0].length;
         if (s.id === 'cross') dimensionError ||= s.matrix[0].length !== 3;
         if (s.id === 'eigen') dimensionError ||= s.matrix.length !== 2;
-        const trace = !invalid && !dimensionError && ['add','subtract','multiply'].includes(s.id);
+        const trace = !invalid && !dimensionError && ['add', 'subtract', 'multiply'].includes(s.id);
         const sections = s.result?.sections || [];
-        const {sideBySide, primary} = planAnswers(s, sections, trace);
+        const { sideBySide, primary } = planAnswers(s, sections, trace);
         const answer = (section, i) => (
             <div className="answer-section" key={i}>
                 <span className="field-label">{labels[lang][section.label] || section.label}</span>
                 <AnswerDisplay section={section} vi={vi} />
             </div>
         );
-        const row = Math.min(s.entry[0],s.matrix.length-1);
-        const column = Math.min(s.entry[1],(s.second || s.matrix)[0].length-1);
-        const cell = (i,j) => i===row && j===column;
+        const row = Math.min(s.entry[0], s.matrix.length - 1);
+        const column = Math.min(s.entry[1], (s.second || s.matrix)[0].length - 1);
+        const cell = (i, j) => i === row && j === column;
         return (
             <div className="lab-page" data-calculated={!!s.result} data-operation={s.id}>
-
                 <label className="las-picker">
                     {vi ? 'Phép tính' : 'Operation'}
-                    <select value={s.id} onChange={e=>this.choose(e.target.value)}>
-                        {operationOptions(page,lang)}
+                    <select value={s.id} onChange={(e) => this.choose(e.target.value)}>
+                        {operationOptions(page, lang)}
                     </select>
                 </label>
                 <div className="calculator-layout">
                     <section className="panel lab-input">
-                        <h2><VectorText value={operationTitle(op, lang)} /></h2>
+                        <h2>
+                            <VectorText value={operationTitle(op, lang)} />
+                        </h2>
                         <p className="muted">{t.inputHint}</p>
                         <div className={sideBySide ? 'input-pair' : 'input-stack'}>
                             <Editor
@@ -521,8 +577,13 @@ export default class Workspace extends React.Component {
                                           ? 'u'
                                           : 'A'
                                 }
-
-                                highlight={trace ? (s.id==='multiply' ? i=>i===row : cell) : undefined}
+                                highlight={
+                                    trace
+                                        ? s.id === 'multiply'
+                                            ? (i) => i === row
+                                            : cell
+                                        : undefined
+                                }
                                 matrix={s.matrix}
                                 vector={op.vector}
                                 vi={vi}
@@ -563,7 +624,9 @@ export default class Workspace extends React.Component {
                                         <button
                                             key={name}
                                             className="secondary"
-                                            onClick={() => this.edit({ matrix, second: [['1', '2']] })}
+                                            onClick={() =>
+                                                this.edit({ matrix, second: [['1', '2']] })
+                                            }
                                         >
                                             {name}
                                         </button>
@@ -582,12 +645,20 @@ export default class Workspace extends React.Component {
                                               : op.id === 'abstract-map'
                                                 ? '[p]'
                                                 : op.secondVector
-                                                  ? ['solve', 'least-squares', 'span'].includes(op.id)
+                                                  ? ['solve', 'least-squares', 'span'].includes(
+                                                        op.id
+                                                    )
                                                       ? 'b'
                                                       : 'v'
                                                   : 'B'
                                     }
-                                    highlight={trace ? (s.id==='multiply' ? (_,j)=>j===column : cell) : undefined}
+                                    highlight={
+                                        trace
+                                            ? s.id === 'multiply'
+                                                ? (_, j) => j === column
+                                                : cell
+                                            : undefined
+                                    }
                                     matrix={s.second}
                                     vector={op.secondVector}
                                     vi={vi}
@@ -614,7 +685,7 @@ export default class Workspace extends React.Component {
                                 className="secondary"
                                 onClick={() =>
                                     this.edit({
-                                        undo:this.snapshot(),
+                                        undo: this.snapshot(),
                                         matrix: s.matrix.map((r) => r.map(() => '0')),
                                         second: s.second?.map((r) => r.map(() => '0')) || null,
                                         scalar: s.scalar === null ? null : '0'
@@ -623,7 +694,11 @@ export default class Workspace extends React.Component {
                             >
                                 {t.reset}
                             </button>
-                            {s.undo && <button className="secondary" onClick={()=>this.edit(s.undo)}>{vi?'Hoàn tác':'Undo'}</button>}
+                            {s.undo && (
+                                <button className="secondary" onClick={() => this.edit(s.undo)}>
+                                    {vi ? 'Hoàn tác' : 'Undo'}
+                                </button>
+                            )}
                         </div>
                         {invalid && (
                             <p className="error" role="alert">
@@ -642,8 +717,15 @@ export default class Workspace extends React.Component {
                         >
                             {s.busy ? t.calculating : t.calculate} →
                         </button>
-                        {!s.result && !invalid && !dimensionError && ['vector-add','dot'].includes(s.id) && s.matrix[0].length === 2 &&
-                            <a className="las-preview-link" href="#las-result">{vi ? 'Xem hình vectơ bên dưới ↓' : 'View vector diagram ↓'}</a>}
+                        {!s.result &&
+                            !invalid &&
+                            !dimensionError &&
+                            ['vector-add', 'dot'].includes(s.id) &&
+                            s.matrix[0].length === 2 && (
+                                <a className="las-preview-link" href="#las-result">
+                                    {vi ? 'Xem hình vectơ bên dưới ↓' : 'View vector diagram ↓'}
+                                </a>
+                            )}
                         {mode === 'explore' && !isComparison(s.id) && !s.result && !s.busy && (
                             <p className="notice">
                                 {vi
@@ -659,36 +741,85 @@ export default class Workspace extends React.Component {
                         )}
                     </section>
                     <section className="panel" id="las-result" tabIndex={-1}>
-                        <span className="las-sr" role="status">{s.result ? t.result : ''}</span>
-                        <h2>{s.result ? t.result : (vi ? 'Cách tính' : 'How it works')}</h2>
-                        {!s.result && <EntryGuide select={entry=>this.setState({entry})} op={op} state={s} lang={lang} ready={!invalid && !dimensionError} />}
-                        {!s.result && !invalid && !dimensionError && ['vector-add','dot'].includes(s.id) &&
-                            <VectorSketch key={s.id} vi={vi} inputs={[s.matrix[0],s.second?.[0]]} dot={s.id==='dot'} />}
+                        <span className="las-sr" role="status">
+                            {s.result ? t.result : ''}
+                        </span>
+                        <h2>{s.result ? t.result : vi ? 'Cách tính' : 'How it works'}</h2>
+                        {!s.result && (
+                            <EntryGuide
+                                select={(entry) => this.setState({ entry })}
+                                op={op}
+                                state={s}
+                                lang={lang}
+                                ready={!invalid && !dimensionError}
+                            />
+                        )}
+                        {!s.result &&
+                            !invalid &&
+                            !dimensionError &&
+                            ['vector-add', 'dot'].includes(s.id) && (
+                                <VectorSketch
+                                    key={s.id}
+                                    vi={vi}
+                                    inputs={[s.matrix[0], s.second?.[0]]}
+                                    dot={s.id === 'dot'}
+                                />
+                            )}
                         {s.result ? (
                             <div className="fragment">
                                 {sections.slice(0, primary).map(answer)}
-                                {!trace && <AnswerRule op={op} state={s} lang={lang}/> }
-                                {trace && <EntryGuide select={entry=>this.setState({entry})}
-                                    op={op} state={s} lang={lang} ready />}
-                                <a className="solution-link" href="#worked-solution">{vi ? 'Xem lời giải từng bước ↓' : 'Read the worked solution ↓'}</a>
+                                {!trace && <AnswerRule op={op} state={s} lang={lang} />}
+                                {trace && (
+                                    <EntryGuide
+                                        select={(entry) => this.setState({ entry })}
+                                        op={op}
+                                        state={s}
+                                        lang={lang}
+                                        ready
+                                    />
+                                )}
+                                <a className="solution-link" href="#worked-solution">
+                                    {vi ? 'Xem lời giải từng bước ↓' : 'Read the worked solution ↓'}
+                                </a>
                             </div>
                         ) : (
                             <p className="empty" role="status">
-                                {s.busy ? t.calculating
-                                    : s.error ? (vi ? 'Chưa có kết quả. Hãy xem thông báo lỗi.' : 'No result yet. Check the error message.')
-                                    : invalid ? t.invalidCells
-                                    : dimensionError ? (vi ? 'Hãy chỉnh kích thước trước khi tính.' : 'Adjust the dimensions before calculating.')
-                                    : ['vector-add','dot'].includes(s.id) && s.matrix[0].length===2
-                                      ? (vi ? 'Hình minh họa 2D. Chọn Tính toán để xem kết quả chính xác.' : '2D preview. Select Calculate for the exact result.')
-                                    : page === 'vectors'
-                                      ? (vi ? 'Nhập các thành phần của vectơ rồi chọn Tính toán.' : 'Enter the vector components, then select Calculate.')
-                                      : (vi ? 'Kiểm tra dữ liệu rồi chọn Tính toán.' : 'Check your inputs, then select Calculate.')}
+                                {s.busy
+                                    ? t.calculating
+                                    : s.error
+                                      ? vi
+                                          ? 'Chưa có kết quả. Hãy xem thông báo lỗi.'
+                                          : 'No result yet. Check the error message.'
+                                      : invalid
+                                        ? t.invalidCells
+                                        : dimensionError
+                                          ? vi
+                                              ? 'Hãy chỉnh kích thước trước khi tính.'
+                                              : 'Adjust the dimensions before calculating.'
+                                          : ['vector-add', 'dot'].includes(s.id) &&
+                                              s.matrix[0].length === 2
+                                            ? vi
+                                                ? 'Hình minh họa 2D. Chọn Tính toán để xem kết quả chính xác.'
+                                                : '2D preview. Select Calculate for the exact result.'
+                                            : page === 'vectors'
+                                              ? vi
+                                                  ? 'Nhập các thành phần của vectơ rồi chọn Tính toán.'
+                                                  : 'Enter the vector components, then select Calculate.'
+                                              : vi
+                                                ? 'Kiểm tra dữ liệu rồi chọn Tính toán.'
+                                                : 'Check your inputs, then select Calculate.'}
                             </p>
                         )}
                     </section>
                 </div>
                 {sections.length > primary && (
-                    <div className="answer-continuation" aria-label={vi ? 'Kết quả bổ sung' : 'Additional results'} role="group">{sections.slice(primary).map(answer)}</div>
+                    <div
+                        className="answer-continuation"
+                        aria-label={vi ? 'Kết quả bổ sung' : 'Additional results'}
+                        role="group"
+                    >
+                        {sections.slice(primary).map(answer)}
+                    </div>
                 )}
                 {mode !== 'explore' && s.result && !isComparison(s.id) && (
                     <VisualResult op={op} state={s} vi={vi} />
@@ -726,23 +857,23 @@ export default class Workspace extends React.Component {
 }
 
 export function TopicCards({ model, lang }) {
+    const vi = lang === 'vi';
+    const card = (page, count, title) => (
+        <button className="topic-card panel" key={page} onClick={() => model.navigate(page)}>
+            <span className="section-kicker">
+                {count} {vi ? 'PHÉP TOÁN' : 'OPERATIONS'}
+            </span>
+            <h2>{title}</h2>
+            <span>{vi ? 'Mở công cụ' : 'Open workspace'} →</span>
+        </button>
+    );
+
     return (
         <div className="topic-grid">
-            {groups.map((g) => (
-                <button
-                    className="topic-card panel"
-                    key={g[0]}
-                    onClick={() => model.navigate(g[0])}
-                >
-                    <span className="section-kicker">
-                        {operations.filter((o) => o.group === g[0]).length}{' '}
-                        {lang === 'vi' ? 'PHÉP TOÁN' : 'OPERATIONS'}
-                    </span>
-                    <h2>{g[lang === 'vi' ? 2 : 1]}</h2>
-                    <span>{lang === 'vi' ? 'Mở công cụ' : 'Open workspace'} →</span>
-                </button>
-            ))}
+            {card('reduction', 2, vi ? 'Khử hàng ma trận' : 'Row reduction')}
+            {groups.map(([page, en, vn]) =>
+                card(page, operations.filter((o) => o.group === page).length, vi ? vn : en)
+            )}
         </div>
     );
 }
-

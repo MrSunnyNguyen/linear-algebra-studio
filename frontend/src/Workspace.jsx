@@ -303,7 +303,7 @@ function operationOptions(page, lang) {
 function dimensionHint(id, vi) {
     if (id === 'eigen') return vi ? 'Chọn ma trận 2 × 2.' : 'Choose a 2 × 2 matrix.';
     if (id === 'cross')
-        return vi ? 'Mỗi vectơ cần 3 thành phần.' : 'Use three components for each vector.';
+        return vi ? 'Mỗi vector cần 3 thành phần.' : 'Use three components for each vector.';
     if (['inverse', 'determinant', 'eigenspace', 'identity'].includes(id))
         return vi
             ? 'Ma trận vuông cần có số hàng bằng số cột.'
@@ -314,15 +314,15 @@ function dimensionHint(id, vi) {
             : 'Match the columns of the first matrix to the rows of the second.';
     if (['solve', 'least-squares', 'span'].includes(id))
         return vi
-            ? 'Nhập một thành phần vectơ cho mỗi hàng của ma trận.'
+            ? 'Nhập một thành phần vector cho mỗi hàng của ma trận.'
             : 'Enter one vector component per matrix row.';
     if (['transform', 'abstract-map'].includes(id))
         return vi
-            ? 'Nhập một thành phần vectơ cho mỗi cột của ma trận.'
+            ? 'Nhập một thành phần vector cho mỗi cột của ma trận.'
             : 'Enter one vector component per matrix column.';
     if (['vector-add', 'vector-subtract', 'dot'].includes(id))
         return vi
-            ? 'Hai vectơ cần có cùng số thành phần.'
+            ? 'Hai vector cần có cùng số thành phần.'
             : 'Both vectors need the same number of components.';
     return vi
         ? 'Hai ma trận cần có cùng số hàng và cùng số cột.'
@@ -723,7 +723,7 @@ export default class Workspace extends React.Component {
                             ['vector-add', 'dot'].includes(s.id) &&
                             s.matrix[0].length === 2 && (
                                 <a className="las-preview-link" href="#las-result">
-                                    {vi ? 'Xem hình vectơ bên dưới ↓' : 'View vector diagram ↓'}
+                                    {vi ? 'Xem hình vector bên dưới ↓' : 'View vector diagram ↓'}
                                 </a>
                             )}
                         {mode === 'explore' && !isComparison(s.id) && !s.result && !s.busy && (
@@ -803,7 +803,7 @@ export default class Workspace extends React.Component {
                                                 : '2D preview. Select Calculate for the exact result.'
                                             : page === 'vectors'
                                               ? vi
-                                                  ? 'Nhập các thành phần của vectơ rồi chọn Tính toán.'
+                                                  ? 'Nhập các thành phần của vector rồi chọn Tính toán.'
                                                   : 'Enter the vector components, then select Calculate.'
                                               : vi
                                                 ? 'Kiểm tra dữ liệu rồi chọn Tính toán.'

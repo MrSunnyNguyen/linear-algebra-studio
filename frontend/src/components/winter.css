@@ -2164,3 +2164,54 @@
         animation: none !important;
     }
 }
+
+/* Each snowman owns only its painted footprint, not the full ornament slot. */
+.studio[data-winter='true'] .workspace .wx-decorated > .wx-snowman-pair {
+    justify-content: flex-end;
+    gap: 4px;
+    cursor: default;
+    filter: none;
+    pointer-events: none;
+}
+
+.studio[data-winter='true'] .workspace .wx-decorated > .wx-snowman-pair:hover,
+.studio[data-winter='true'] .workspace .wx-decorated > .wx-snowman-pair:focus-within {
+    filter: none;
+    outline: none;
+}
+
+.studio[data-winter='true'] .workspace .wx-snowman-pair > .wx-snowman-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 auto;
+    width: auto;
+    max-width: calc((100% - 4px) / 2);
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    box-shadow: none;
+    background: transparent;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.studio[data-winter='true'] .workspace .wx-snowman-control > .wx-trim-image {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.studio[data-winter='true'] .workspace .wx-snowman-control:hover {
+    filter: drop-shadow(0 0 3px #c9edff80);
+}
+
+.studio[data-winter='true'] .workspace .wx-snowman-control:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}

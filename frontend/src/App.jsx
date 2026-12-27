@@ -1,4 +1,5 @@
 import { Directory, Carousel, Emblem } from './Navigator.jsx';
+import { vectorExampleSeed } from './overviewExamples.js';
 import './studio051.css';
 import { VectorText } from './components/VectorSymbol.jsx';
 import VectorSketch from './VectorSketch.jsx';
@@ -593,22 +594,24 @@ function Steps({ state, model, t }) {
 }
 
 function VectorExample({ vi, model }) {
+    const [square, setSquare] = React.useState(false);
+    const seed = square ? { ...vectorExampleSeed, second: [['-1', '3']] } : vectorExampleSeed;
     return (
         <section className="las-start">
             <div>
                 <h1 lang={vi ? 'vi' : 'en'}>
                     {vi
-                        ? 'Điều gì sẽ xảy ra khi ta thử đổi thứ tự các con số khi tính toán trong vector nhỉ?'
-                        : 'What happens if we change the order in vector calculation?'}
+                        ? 'Điều gì sẽ xảy ra khi ta đổi thứ tự hai vector nhỉ?'
+                        : 'What happens when we swap the order of two vectors?'}
                 </h1>
                 <p>
                     {vi ? (
-                        <VectorText value="Ví dụ ở đây nói về cộng vector @v(u) và @v(v). Nếu ta trừ hai vector @v(u) và @v(v) thì hai kết quả có còn giống nhau không?" />
+                        <VectorText value="Đi theo @v(u) rồi @v(v), hoặc đi theo thứ tự ngược lại. Nếu đổi phép cộng thành phép trừ thì sao?" />
                     ) : (
                         <>
-                            <VectorText value="This example is for vector addition between @v(u) and @v(v). What if we use vector subtraction for @v(u) and @v(v)?" />
+                            <VectorText value="Follow @v(u) and then @v(v), or take them in reverse order." />
                             <br />
-                            <VectorText value="Will there be the same result with the addition?" />
+                            <VectorText value="What changes if you subtract instead?" />
                         </>
                     )}
                 </p>
@@ -616,11 +619,15 @@ function VectorExample({ vi, model }) {
                 <div className="las-equation">
                     <VectorText value="@v(u) + @v(v) = @v(v) + @v(u)" />
                 </div>
-                <button className="primary" onClick={() => model.navigate('vectors', 'vector-add')}>
-                    {vi ? 'Mở máy tính vectơ' : 'Open vector calculator'} <Icon name="arrow" />
+                <button
+                    className="primary"
+                    onClick={() => model.navigate('vectors', 'vector-add', seed)}
+                >
+                    {vi ? 'Hãy thử đổi thứ tự nào!' : "Let's try both orders!"}{' '}
+                    <Icon name="arrow" />
                 </button>
             </div>
-            <VectorSketch vi={vi} />
+            <VectorSketch vi={vi} onExampleChange={setSquare} />
         </section>
     );
 }

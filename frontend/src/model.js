@@ -90,7 +90,7 @@ export function createModel() {
             listeners.add(listener);
             return () => listeners.delete(listener);
         },
-        navigate(page, requestedOperation = null) {
+        navigate(page, requestedOperation = null, exampleSeed = null) {
             if (
                 page === state.page &&
                 (requestedOperation === state.requestedOperation || !requestedOperation)
@@ -109,7 +109,9 @@ export function createModel() {
                 state.page === 'reduction' ? { id: 'reduction', matrix: state.matrix } : reader?.();
             const proceed = (choice) => {
                 remember(source);
-                if (!fromTool && target && drafts.has(target.id)) {
+                if (!fromTool && target && exampleSeed) {
+                    choice = { ...exampleSeed, matrix: copy(exampleSeed.matrix), second: copy(exampleSeed.second) };
+                } else if (!fromTool && target && drafts.has(target.id)) {
                     const draft = drafts.get(target.id);
                     choice = { ...draft, matrix: copy(draft.matrix), second: copy(draft.second) };
                 }

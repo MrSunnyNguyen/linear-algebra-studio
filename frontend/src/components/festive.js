@@ -2,7 +2,8 @@
 export function festivities(desk, reduce, tr, show) {
     const colors = ['#ffbb55', '#fb6171', '#67efcb', '#ffe89b'];
     const timers = new Set(),
-        particles = new Set();
+        particles = new Set(),
+        spraying = new WeakSet();
     let busy = false;
     const later = (fn, ms) => {
         const id = setTimeout(() => {
@@ -50,6 +51,7 @@ export function festivities(desk, reduce, tr, show) {
             ';font-size:' +
             (7 + Math.random() * 8) +
             'px';
+        if (snow) p.style.translate = '-50% -50%';
         document.body.append(p);
         particles.add(p);
         const dx = (Math.random() - 0.5) * 75;
@@ -69,18 +71,21 @@ export function festivities(desk, reduce, tr, show) {
         };
     }
     function spray(el) {
-        const r = el.getBoundingClientRect();
-        for (let i = 0; i < 22; i++)
-            later(
-                () =>
-                    dust(
-                        r.left + r.width * (i % 2 ? 0.27 : 0.73),
-                        r.top + r.height * 0.45,
-                        true,
-                        115
-                    ),
-                i * 34
-            );
+        if (reduce || spraying.has(el)) return;
+        spraying.add(el);
+        // Use the actual image, not the wider decoration slot. Each flake
+        // originates at the same visible center even if the user scrolls.
+        const image = el.querySelector('.wx-trim-image') || el;
+        for (let i = 0; i < 14; i++) {
+            later(() => {
+                if (!image.isConnected) return;
+                const r = image.getBoundingClientRect();
+                if (r.width && r.height) {
+                    dust(r.left + r.width / 2, r.top + r.height / 2, true, 95);
+                }
+            }, i * 34);
+        }
+        later(() => spraying.delete(el), 700);
     }
     function open(el, snow = false) {
         if (busy) return;

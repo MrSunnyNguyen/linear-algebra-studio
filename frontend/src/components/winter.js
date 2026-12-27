@@ -793,6 +793,24 @@ export function mountWinter(host, lang) {
     }
 
     function addTrimArt(trim, kind) {
+        if (trim.classList.contains('wx-snowman-pair')) {
+            trim.removeAttribute('aria-hidden');
+            trim.setAttribute('role', 'group');
+            trim.setAttribute('aria-label', tr('Snowmen', 'Hai người tuyết'));
+            for (let i = 0; i < 2; i++) {
+                const snowman = document.createElement('button');
+                snowman.type = 'button';
+                snowman.className = 'wx-snowman-control';
+                snowman.setAttribute('aria-label', tr('Snowman ', 'Người tuyết ') + (i + 1));
+                snowman.innerHTML = artLayer('panorama/trim-snowman.png', 'wx-trim-image');
+                snowman.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    touchTrim(snowman, 'snowman');
+                });
+                trim.append(snowman);
+            }
+            return;
+        }
         if (['gifts', 'baubles', 'lanterns', 'candles', 'stars'].includes(kind))
             return fx.rack(trim, kind);
         trim.innerHTML = artLayer('panorama/trim-' + kind + '.png', 'wx-trim-image');
@@ -874,7 +892,7 @@ export function mountWinter(host, lang) {
     const decorations = new Set();
     const cueFor = { bell: 'bell', snowman: 'snow', tree: 'tree', reindeer: 'deer', gifts: 'gift' };
     function touchTrim(el, kind) {
-        if (el.classList.contains('rack')) return;
+        if (el.matches('.rack, .wx-snowman-pair')) return;
         if (['bell', 'stockings', 'garland', 'wreath', 'tree'].includes(kind))
             fx.swing(el, kind === 'tree');
         else if (kind === 'snowman') fx.spray(el);
@@ -946,14 +964,16 @@ export function mountWinter(host, lang) {
                 panel.querySelectorAll(':scope > .wx-trim').forEach((x) => x.remove());
                 // Topic cards already ARE buttons. Their ornament is an image,
                 // not a nested button; hover/click on the card still navigates.
+                const pair = kind === 'snowman' && studio.dataset.page === 'vectors' &&
+                    panel.matches('.worked-paper') && !panel.matches('button,a');
                 const trim = document.createElement(
-                    panel.matches('button,a') ||
+                    pair || panel.matches('button,a') ||
                         ['gifts', 'baubles', 'lanterns', 'candles', 'stars'].includes(kind)
                         ? 'span'
                         : 'button'
                 );
                 if (trim.tagName === 'BUTTON') trim.type = 'button';
-                trim.className = 'wx-trim';
+                trim.className = 'wx-trim' + (pair ? ' wx-snowman-pair' : '');
                 trim.dataset.kind = kind;
                 trim.setAttribute(
                     'aria-label',
@@ -983,13 +1003,14 @@ export function mountWinter(host, lang) {
             const existing = panel.querySelector(':scope > .wx-result-trim');
             if (calculated && !existing && !panel.matches('button,a')) {
                 const bonus = palette[(i + 2) % palette.length];
+                const pair = bonus === 'snowman' && studio.dataset.page === 'vectors' && panel.matches('.worked-paper');
                 const trim = document.createElement(
-                    ['gifts', 'baubles', 'lanterns', 'candles', 'stars'].includes(bonus)
+                    pair || ['gifts', 'baubles', 'lanterns', 'candles', 'stars'].includes(bonus)
                         ? 'span'
                         : 'button'
                 );
                 if (trim.tagName === 'BUTTON') trim.type = 'button';
-                trim.className = 'wx-trim wx-result-trim';
+                trim.className = 'wx-trim wx-result-trim' + (pair ? ' wx-snowman-pair' : '');
                 trim.dataset.kind = bonus;
                 trim.setAttribute('aria-label', tr('Celebrate the result', 'Ăn mừng kết quả'));
                 addTrimArt(trim, bonus);

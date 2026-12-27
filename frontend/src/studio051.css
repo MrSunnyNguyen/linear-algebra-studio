@@ -187,8 +187,6 @@ html {
 .studio
     :is(
         .las-key,
-        .las-equation,
-        .formula,
         .vector-symbol,
         .vector-symbol__letter,
         .las-sketch strong,
@@ -200,29 +198,63 @@ html {
     font-family: inherit !important;
 }
 
+.studio {
+    --formula-bg-start: #e4f5ef;
+    --formula-bg-end: #f5fafb;
+    --formula-grid: rgba(40, 125, 115, 0.09);
+    --formula-border: #afd1c9;
+    --formula-text: #205e55;
+    --formula-accent: #409b8d;
+    --formula-shadow: rgba(32, 94, 85, 0.06);
+}
+
+.studio[data-theme='dark'] {
+    --formula-bg-start: #29474c;
+    --formula-bg-end: #1b2c3c;
+    --formula-grid: rgba(129, 200, 191, 0.09);
+    --formula-border: #527b7d;
+    --formula-text: #b3eee2;
+    --formula-accent: #80d9cb;
+    --formula-shadow: rgba(0, 0, 0, 0.15);
+}
+
 .studio .formula {
     position: relative;
-    display: table;
+    display: block;
+    width: fit-content;
+    min-width: min(180px, 100%);
     max-width: 100%;
-    margin: 13px 4px;
-    padding: 12px 22px;
-    background: #def4ea;
-    color: #124942;
-    border-radius: 26px 43px 34px 29px / 55% 61% 46% 48%;
-    border: 1px solid #92bfae;
+
+    margin: 16px 0 12px;
+    padding: 18px 28px;
+
+    background:
+        linear-gradient(var(--formula-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--formula-grid) 1px, transparent 1px),
+        linear-gradient(135deg, var(--formula-bg-start), var(--formula-bg-end));
+
+    background-size:
+        18px 18px,
+        18px 18px,
+        100% 100%;
+
+    border: 1px solid var(--formula-border);
+    border-left: 3px solid var(--formula-accent);
+    border-radius: 10px;
+
+    color: var(--formula-text);
+    text-align: center;
+
+    box-shadow:
+        0 4px 14px var(--formula-shadow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06);
+
+    overflow-x: auto;
     overflow-wrap: anywhere;
 }
 
-.formula:before {
-    content: '';
-    position: absolute;
-    right: 9px;
-    top: -7px;
-    width: 7px;
-    height: 19px;
-    border: 2px solid #998458;
-    border-radius: 8px;
-    rotate: 23deg;
+.studio .formula::before {
+    content: none;
 }
 
 .input-pair {
@@ -654,16 +686,27 @@ html {
 }
 
 .studio .entry-guide .formula,
+.studio .formula,
 .studio .formula * {
-    color: #124942 !important;
+    color: var(--formula-text) !important;
+
+    font-family: 'Cambria Math', 'STIX Two Math', 'Latin Modern Math', serif !important;
+
     font-style: normal !important;
 }
 
+.studio .formula,
 .studio .entry-guide .formula {
-    overflow: visible;
-    font-size: 1.17rem;
-    padding: 12px 21px;
-    margin-top: 20px;
+    font-size: clamp(1.25rem, 1.6vw, 1.65rem);
+    font-weight: 400;
+    line-height: 1.65;
+    padding: 18px 28px;
+    margin: 16px 0 12px;
+    overflow-x: auto;
+}
+
+.studio .formula .vector-symbol__letter {
+    font-style: normal !important;
 }
 
 .studio .v5-scene > svg {
@@ -1111,4 +1154,36 @@ html {
     .studio .lab-page .visual-result .v5-scene > svg {
         height: clamp(320px, 55vh, 560px);
     }
+}
+
+.studio .overview-formula-note {
+    font-family: inherit;
+    font-size: 0.9rem;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.6;
+    margin: 4px 0 20px;
+    color: inherit;
+    opacity: 0.8;
+}
+
+.studio .overview-math i {
+    font-style: normal;
+}
+
+/* Dashboard mathematical typography */
+
+.studio .deck .las-start .las-equation,
+.studio .deck .las-start .las-equation * {
+    font-family: 'Segoe UI', system-ui, sans-serif !important;
+
+    font-style: normal !important;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.studio .deck .las-start .las-equation {
+    font-size: clamp(1.4rem, 2.1vw, 2.1rem);
+    line-height: 1.65;
+    margin-bottom: 8px;
 }

@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { operations, operationTitle } from './catalog.js';
 import { operationGroups } from './Workspace.jsx';
 import { VectorText } from './components/VectorSymbol.jsx';
+import OverviewDiagram from './OverviewDiagram.jsx';
+import { overviewExamples } from './overviewExamples.js';
 
 const emblems = {
     home: ['#53b89c', 'M4 16L16 5L28 16 24 16V27H18V19H14V27H8V16Z'],
@@ -42,7 +44,7 @@ export function Directory({ pages, model, state }) {
               'Ma trận',
               'Vector',
               'Hệ phương trình',
-              'Không gian vectơ',
+              'Không gian vector',
               'Biến đổi',
               'Trị riêng & vector riêng',
               'Trừu tượng',
@@ -155,130 +157,20 @@ export function Directory({ pages, model, state }) {
         </nav>
     );
 }
-const decks = [
-    [
-        'matrices',
-        'multiply',
-        'Why there is 19 here?',
-        'Tại sao lại có số 19 ở đây?',
-        'Multiply the first row by the first column.',
-        'Lấy hàng đầu của A nhân với cột đầu của B.',
-        '1 × 5 + 2 × 7 = 19',
-        'Multiply matrices',
-        'Nhân ma trận'
-    ],
-    [
-        'reduction',
-        null,
-        'How can this mess be sorted out?',
-        'Làm sao để giải đống lộn xộn này?',
-        'Subtract twice the first row from the second.',
-        'Lấy hàng thứ hai trừ hai lần hàng đầu.',
-        '−2R₁ + R₂ → R₂',
-        'Reduce a matrix',
-        'Khử hàng ma trận'
-    ],
-    [
-        'systems',
-        'solve',
-        'Where do the lines meet?',
-        'Hai đường này gặp nhau ở đâu?',
-        'At (2, 1), both equations hold.',
-        'Thay (2, 1) vào cả hai phương trình để kiểm tra.',
-        'x + y = 3   ·   x − y = 1',
-        'Solve a system',
-        'Giải hệ PT'
-    ],
-    [
-        'spaces',
-        'rank',
-        'How many directions?',
-        'Có mấy hướng độc lập?',
-        'The second column doubles the first. Only one direction remains.',
-        'Cột sau gấp đôi cột đầu. Vậy chỉ có một hướng độc lập.',
-        'rank(A) = 1',
-        'Find the rank',
-        'Tìm hạng'
-    ],
-    [
-        'transforms',
-        'transform',
-        'A quarter turn',
-        'Xoay một góc vuông',
-        'Watch what happens to the horizontal axis.',
-        'Thử xem trục ngang sẽ quay về hướng nào.',
-        '(2, 0) → (0, 2)',
-        'Try a rotation',
-        'Thử phép quay'
-    ],
-    [
-        'eigen',
-        'eigen',
-        'Which direction stays put?',
-        'Hướng nào được giữ nguyên?',
-        'A stretch can change length while preserving direction.',
-        'Kéo dài vectơ theo hướng cũ thì tọa độ thay đổi ra sao?',
-        'A@v(v) = 2@v(v)',
-        'Find eigenvectors',
-        'Tìm vectơ riêng'
-    ],
-    [
-        'abstract',
-        'polynomial',
-        'How polynomial equations are applied in Linear Algebra?',
-        'Làm sao phương trình đa thức được sử dụng trong đại số tuyến tính vậy?',
-        'Read the coefficients in the basis 1, x, x².',
-        'Đọc hệ số theo thứ tự của cơ sở 1, x, x².',
-        '2 + 3x − x² ↔ (2, 3, −1)',
-        'Explore polynomials',
-        'Thử với đa thức'
-    ],
-    [
-        'vectors',
-        'dot',
-        'How do we know this is a right angle?',
-        'Làm sao để biết góc này vuông?',
-        'A zero dot product gives the answer for two nonzero vectors.',
-        'Hai vectơ khác không vuông góc khi tích vô hướng bằng 0.',
-        '(3, 1) · (−1, 3) = 0',
-        'Check a dot product',
-        'Tính tích vô hướng'
-    ],
-    [
-        'matrices',
-        'determinant',
-        'How to calculate the area of this shape?',
-        'Làm sao để tính diện tích nhỉ?',
-        'Stretch a unit square by 3 horizontally and 2 vertically.',
-        'Kéo hình vuông đơn vị theo chiều ngang 3 lần và chiều dọc 2 lần.',
-        '|det(A)| = 6',
-        'Calculate a determinant',
-        'Tính định thức'
-    ]
-];
-const diagrams = [
-    'M44 45H188V92H44Z M221 45H276V153H221Z',
-    'M40 38H276V68H40ZM109 82H276V112H109ZM190 126H276V156H190Z',
-    'M45 150L275 35 M45 35L275 150',
-    'M62 144L162 92 154 105M162 92L145 92M62 144L262 40 252 54M262 40L244 40',
-    'M90 140H238L225 132M238 140L225 148M90 140V26L82 38M90 26L98 38M198 140Q198 32 90 32',
-    'M45 150L255 40 238 40M255 40L246 56M45 150L150 95 144 110M150 95L133 95',
-    'M36 144Q156 -80 284 147',
-    'M46 30L130 150L277 47M117 131L135 119L148 137',
-    'M60 38H260V162H60ZM127 38V162M194 38V162M60 100H260'
-];
 export function Carousel({ vi, model, children }) {
     const [i, set] = useState(0),
         [paused, pause] = useState(() => matchMedia('(prefers-reduced-motion:reduce)').matches),
         [hold, hover] = useState(false);
+    const count = overviewExamples.length + 1;
     useEffect(() => {
         if (paused || hold) return;
         const id = setInterval(() => {
-            if (!document.hidden) set((n) => (n + 1) % 10);
-        }, 5000);
+            if (!document.hidden) set((n) => (n + 1) % count);
+        }, 10000);
         return () => clearInterval(id);
-    }, [paused, hold, i]);
-    const d = decks[i - 1];
+    }, [paused, hold, i, count]);
+    const d = overviewExamples[i - 1];
+    const copy = d?.[vi ? 'vi' : 'en'];
     return (
         <div
             className="deck"
@@ -289,10 +181,13 @@ export function Carousel({ vi, model, children }) {
             }}
         >
             <div className="pager">
-                <button aria-label={vi ? 'Trước' : 'Previous'} onClick={() => set((i + 9) % 10)}>
+                <button
+                    aria-label={vi ? 'Trước' : 'Previous'}
+                    onClick={() => set((i + count - 1) % count)}
+                >
                     ‹
                 </button>
-                {Array.from({ length: 10 }, (_, n) => (
+                {Array.from({ length: count }, (_, n) => (
                     <button
                         key={n}
                         aria-current={n === i ? 'true' : undefined}
@@ -302,10 +197,13 @@ export function Carousel({ vi, model, children }) {
                         <i />
                     </button>
                 ))}
-                <button aria-label={vi ? 'Sau' : 'Next'} onClick={() => set((i + 1) % 10)}>
+                <button aria-label={vi ? 'Sau' : 'Next'} onClick={() => set((i + 1) % count)}>
                     ›
                 </button>
-                <button aria-label={paused ? 'Play' : 'Pause'} onClick={() => pause(!paused)}>
+                <button
+                    aria-label={paused ? (vi ? 'Phát' : 'Play') : vi ? 'Tạm dừng' : 'Pause'}
+                    onClick={() => pause(!paused)}
+                >
                     {paused ? '▶' : '❚❚'}
                 </button>
             </div>
@@ -314,33 +212,43 @@ export function Carousel({ vi, model, children }) {
             ) : (
                 <section key={i} className="las-start">
                     <div>
-                        <h1>{d[vi ? 3 : 2]}</h1>
-                        <p>{d[vi ? 5 : 4]}</p>
-                        <div className="las-equation">
-                            <VectorText value={d[6]} />
+                        <h1>{copy[0]}</h1>
+                        <p>{copy[1]}</p>
+                        <div className="las-equation overview-math">
+                            {d.id === 'regression' ? (
+                                <>
+                                    <span>min </span>
+                                    <span className="overview-sigma">
+                                        ∑<sub>i</sub>
+                                    </span>
+                                    {' ('}
+                                    <i>y</i>
+                                    <sub>i</sub>
+                                    {' − ('}
+                                    <i>mx</i>
+                                    <sub>i</sub>
+                                    {' + '}
+                                    <i>b</i>
+                                    {'))'}
+                                    <sup>2</sup>
+                                </>
+                            ) : (
+                                <VectorText value={d.formula} />
+                            )}
                         </div>
-                        <button className="primary" onClick={() => model.navigate(d[0], d[1])}>
-                            {d[vi ? 8 : 7]} →
+
+                        {d.note && (
+                            <p className="overview-formula-note">{vi ? d.note.vi : d.note.en}</p>
+                        )}
+
+                        <button
+                            className="primary"
+                            onClick={() => model.navigate(d.page, d.operation, d.seed)}
+                        >
+                            {copy[2]} →
                         </button>
                     </div>
-                    <svg viewBox="0 0 320 190" className="sketchbook" aria-hidden="true">
-                        {Array.from({ length: 15 }, (_, j) => (
-                            <path
-                                key={j}
-                                d={'M' + (20 + j * 20) + ' 15v160 M20 ' + (15 + j * 20) + 'h280'}
-                                stroke="var(--border)"
-                                opacity=".45"
-                                fill="none"
-                            />
-                        ))}
-                        <path
-                            d={diagrams[i - 1]}
-                            fill="var(--soft-blue)"
-                            stroke="var(--teal)"
-                            strokeWidth="2.4"
-                            strokeLinejoin="round"
-                        />
-                    </svg>
+                    <OverviewDiagram id={d.id} vi={vi} />
                 </section>
             )}
         </div>

@@ -155,7 +155,7 @@ export const translations = {
     vi: {
         brand: 'Linear Algebra Studio',
         tagline: 'Không gian học toán tương tác',
-        workspace: 'KHÔNG GIAN HỌC',
+        workspace: 'KHÔNG GIAN HỌC TẬP',
         home: 'Tổng quan',
         reduction: 'Khử hàng ma trận',
         about: 'Về phiên bản này',

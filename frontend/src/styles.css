@@ -1757,19 +1757,20 @@ summary {
 
 .release-version {
     margin: 0;
-
+    font-family: 'Segoe UI', system-ui, sans-serif;
     font-size: 1.625rem;
-    font-weight: 800;
-    line-height: 1.2;
-    letter-spacing: -0.5px;
+    font-weight: 650;
+    line-height: 1.3;
+    letter-spacing: -0.025em;
 }
 
 .release-card h2 {
     margin: 0 0 1rem;
-
+    font-family: 'Segoe UI', system-ui, sans-serif;
     font-size: 1.375rem;
-    font-weight: 700;
-    line-height: 1.4;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
 }
 
 /* Release descriptions */
@@ -1804,14 +1805,14 @@ summary {
 }
 
 .release-current .release-version {
-    color: #0d9488;
+    color: var(--teal);
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .release-current h2 {
     font-size: 1.5rem;
-    font-weight: 800;
+    font-weight: 700;
 }
 
 .release-current li::marker {
@@ -1866,10 +1867,11 @@ summary {
 
 .upcoming-release h2 {
     margin: 0 0 1rem;
-
+    font-family: 'Segoe UI', system-ui, sans-serif;
     font-size: 1.5rem;
-    font-weight: 800;
-    line-height: 1.4;
+    font-weight: 600;
+    line-height: 1.45;
+    letter-spacing: -0.015em;
 }
 
 .upcoming-release li::marker {
@@ -2293,6 +2295,11 @@ summary {
 
 .changelog-heading h1 {
     margin: 0;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.025em;
 }
 
 .changelog-jump-button {

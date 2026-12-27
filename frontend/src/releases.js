@@ -3,21 +3,57 @@ export const CURRENT_VERSION = '0.5.1';
 export const releases = [
     {
         version: '0.5.1',
-        title: { en: 'A Little Christmas Magic', vi: 'Một chút phép màu nho nhỏ mùa Giáng sinh' },
+
+        title: {
+            en: 'A Little Christmas Magic',
+            vi: 'Một chút phép màu nho nhỏ mùa Giáng sinh'
+        },
+
         changes: {
             en: [
-                'Seasonal decorations across the workspace, interactive snowfall and rotating fireworks.',
-                'Add theme-based background music to your website, all of which you can select the music you prefer and adjust its volume level.',
-                'Choose where to transfer your matrices when switching calculations.',
-                'Curated learning resources, a customizable PNG snowflake postcard and Early Supporter sticker.',
-                'Feedback and bug reporting via Google Forms.'
+                'Redesigned the dashboard with ten interactive mathematical examples and curiosity-driven questions.',
+                'Refined the sidebar, navigation menus and calculator layouts.',
+                'Improved typography, spacing and visual consistency across the interface.',
+                'Introduced a new mathematical notebook-inspired formula design.',
+                'Refined mathematical notation, vector symbols and formula formatting.',
+                'Improved step-by-step solutions and mathematical explanations.',
+                'Added matrix transfer options when switching calculations.',
+                'Refined geometric visualizations, coordinate grids and interactive animations.',
+                'Improved consistency between Study Mode and Explore Mode.',
+                'Introduced an interactive Christmas village with decorated houses, trees, snowmen and gifts.',
+                'Added interactive snowfall, wind effects, fireworks and festive animations.',
+                'Introduced seasonal welcome animations and interactive Christmas decorations.',
+                'Expanded the seasonal music collection with playback and volume controls.',
+                'Added independent controls for background music and sound effects.',
+                'Introduced curated learning resources, customizable PNG snowflake postcards and an Early Supporter sticker.',
+                'Improved bilingual content and Vietnamese typography.',
+                'Restored the version history navigation and refined the development roadmap.',
+                'Upgraded hosting infrastructure to eliminate idle-related server cold starts.',
+                'Added feedback and bug reporting via Google Forms.',
+                'Fixed interface, navigation and mathematical visualization issues.'
             ],
+
             vi: [
-                'Trang trí toàn bộ workspace, tuyết tương tác và pháo hoa xoay.',
-                'Thêm nhạc nền website theo chủ đề, các bạn có thể chọn cho mình nhạc nền như mong muốn và độ lớn của âm thanh',
-                'Chọn ma trận muốn giữ khi chuyển phép tính.',
-                'Liên kết học tập chọn lọc, thiệp bông tuyết PNG tùy chỉnh và sticker người ủng hộ.',
-                'Báo lỗi và phản hồi qua Google Forms.'
+                'Thiết kế lại dashboard với 10 ví dụ toán học tương tác và các câu hỏi gợi mở.',
+                'Hoàn thiện thanh điều hướng, menu và bố cục các công cụ tính toán.',
+                'Cải thiện font chữ, khoảng cách và tính nhất quán của giao diện.',
+                'Thiết kế lại khung công thức lấy cảm hứng từ sổ tay toán học.',
+                'Hoàn thiện ký hiệu toán học, ký hiệu vector và cách trình bày công thức.',
+                'Cải thiện lời giải từng bước và giải thích toán học.',
+                'Bổ sung tùy chọn giữ và chuyển dữ liệu ma trận khi đổi phép tính.',
+                'Hoàn thiện mô phỏng hình học, lưới tọa độ và animation tương tác.',
+                'Cải thiện tính nhất quán giữa Study Mode và Explore Mode.',
+                'Ra mắt làng Giáng sinh tương tác với nhà cửa, cây thông, người tuyết và quà tặng.',
+                'Bổ sung tuyết tương tác, hiệu ứng gió, pháo hoa và animation Giáng sinh.',
+                'Bổ sung hiệu ứng chào mừng và các vật trang trí Giáng sinh tương tác.',
+                'Mở rộng bộ sưu tập nhạc nền theo chủ đề với tùy chọn phát nhạc và âm lượng.',
+                'Bổ sung điều khiển riêng cho nhạc nền và hiệu ứng âm thanh.',
+                'Bổ sung tài liệu học tập chọn lọc, thiệp bông tuyết PNG tùy chỉnh và sticker người ủng hộ.',
+                'Hoàn thiện nội dung song ngữ và cách hiển thị tiếng Việt.',
+                'Khôi phục điều hướng đến lịch sử phiên bản và cập nhật lộ trình phát triển.',
+                'Nâng cấp máy chủ để loại bỏ thời gian chờ khởi động do không hoạt động.',
+                'Bổ sung chức năng gửi phản hồi và báo lỗi qua Google Forms.',
+                'Sửa lỗi giao diện, điều hướng và mô phỏng toán học.'
             ]
         }
     },

@@ -563,7 +563,7 @@ function ReductionVisual({ result, vi }) { return react_1.default.createElement(
     react_1.default.createElement("a", { href: "#worked-solution", className: "solution-link" }, local(vi, 'Read all row operations ↓', 'Xem tất cả bước khử hàng ↓'))); }
 function Lessons({ lang, model }) { const vi = lang === 'vi'; return react_1.default.createElement("div", { className: "lesson-library" },
     react_1.default.createElement("div", { className: "page-heading" },
-        react_1.default.createElement("h1", null, local(vi, 'Linear algebra learning library', 'Thư viện bài học đại số tuyến tính')),
+        react_1.default.createElement("h1", null, local(vi, 'Linear algebra learning library', 'Thư viện học tập đại số tuyến tính')),
         react_1.default.createElement("p", null, local(vi, 'Concepts, rules, and connected calculators. Exact computations use the Java library.', 'Khái niệm, quy tắc và công cụ tính liên kết. Tính toán chính xác bằng Java.'))),
     react_1.default.createElement("section", { className: "panel" },
         react_1.default.createElement("h2", null, local(vi, 'Gaussian elimination', 'Khử Gauss')),
@@ -1331,7 +1331,7 @@ function App({ state, model }) {
                 react_1.default.createElement("span", { className: "section-kicker" }, t.workspace),
                 react_1.default.createElement("nav", null, [['home', 'home'], ['reduction', 'steps'], ...catalog_js_1.groups.map(g => [g[0], g[3]]), ['lessons', 'book'], ['about', 'info']].map(([page, icon]) => react_1.default.createElement("button", { key: page, "aria-current": state.page === page ? 'page' : undefined, className: state.page === page ? 'nav-active' : '', onClick: () => model.navigate(page) },
                     react_1.default.createElement(Icon, { name: icon }),
-                    (page === 'lessons' ? (state.lang === 'vi' ? 'Bài học' : 'Learning library') : t[page]) || catalog_js_1.groups.find(g => g[0] === page)?.[state.lang === 'vi' ? 2 : 1]))),
+                    (page === 'lessons' ? (state.lang === 'vi' ? 'Thư viện học tập' : 'Learning library') : t[page]) || catalog_js_1.groups.find(g => g[0] === page)?.[state.lang === 'vi' ? 2 : 1]))),
                 react_1.default.createElement("div", { className: "sidebar-bottom" },
                     react_1.default.createElement("span", { className: "section-kicker" }, t.preview),
                     react_1.default.createElement("span", null, "Java \u00B7 React \u00B7 SVG"))),

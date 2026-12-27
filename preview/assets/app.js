@@ -357,8 +357,8 @@
         exports.labels = exports.operations = exports.groups = void 0;
         // Display metadata only. All mathematical answers come from Java.
         exports.groups = [
-            ['matrices', 'Matrix calculator', 'Các phép toán với ma trận', 'grid'],
             ['vectors', 'Vector calculator', 'Các phép toán với vector', 'chart'],
+            ['matrices', 'Matrix calculator', 'Các phép toán với ma trận', 'grid'],
             ['systems', 'Linear systems', 'Hệ phương trình', 'steps'],
             ['spaces', 'Vector spaces', 'Không gian vector', 'grid'],
             ['transforms', 'Transformations', 'Ánh xạ tuyến tính (phép biến đổi)', 'chart'],
@@ -2141,7 +2141,7 @@
                         local(
                             vi,
                             'Linear algebra learning library',
-                            'Thư viện bài học đại số tuyến tính'
+                            'Thư viện học tập đại số tuyến tính'
                         )
                     ),
                     react_1.default.createElement(
@@ -4582,7 +4582,7 @@
                                     react_1.default.createElement(Icon, { name: icon }),
                                     (page === 'lessons'
                                         ? state.lang === 'vi'
-                                            ? 'Bài học'
+                                            ? 'Thư viện học tập'
                                             : 'Learning library'
                                         : t[page]) ||
                                         catalog_js_1.groups.find((g) => g[0] === page)?.[

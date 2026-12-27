@@ -779,8 +779,8 @@ export default function App({ state, model }) {
         ['home', t.home],
         ['reduction', t.reduction],
         ...groups.map((g) => [g[0], g[vi ? 2 : 1]]),
-        ['lessons', vi ? 'Bài học' : 'Learning library'],
-        ['changelog', vi ? 'Có gì mới' : t.changelog],
+        ['lessons', vi ? 'Thư viện học tập' : 'Learning library'],
+        ['changelog', vi ? 'Có gì mới nhỉ?' : t.changelog],
         ['about', t.about]
     ];
     React.useEffect(() => {

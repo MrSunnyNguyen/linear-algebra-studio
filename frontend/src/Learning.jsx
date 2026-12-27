@@ -758,7 +758,7 @@ export function Lessons({ lang, model }) {
                     {local(
                         vi,
                         'Linear algebra learning library',
-                        'Thư viện bài học đại số tuyến tính'
+                        'Thư viện học tập đại số tuyến tính'
                     )}
                 </h1>
                 <p>

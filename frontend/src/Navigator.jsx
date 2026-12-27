@@ -46,7 +46,7 @@ export function Directory({ pages, model, state }) {
               'Biến đổi',
               'Trị riêng & vector riêng',
               'Trừu tượng',
-              'Bài học'
+              'Thư viện học tập'
           ]
         : [
               'Row reduction',

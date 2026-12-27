@@ -1,7 +1,7 @@
 // Display metadata only. All mathematical answers come from Java.
 export const groups = [
-    ['matrices', 'Matrix calculator', 'Các phép toán với ma trận', 'grid'],
     ['vectors', 'Vector calculator', 'Các phép toán với vector', 'chart'],
+    ['matrices', 'Matrix calculator', 'Các phép toán với ma trận', 'grid'],
     ['systems', 'Linear systems', 'Hệ phương trình', 'steps'],
     ['spaces', 'Vector spaces', 'Không gian vector', 'grid'],
     ['transforms', 'Transformations', 'Ánh xạ tuyến tính (phép biến đổi)', 'chart'],

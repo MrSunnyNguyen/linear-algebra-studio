@@ -312,12 +312,36 @@ export const secretRelease = {
 
 export const upcomingRelease = {
     version: '0.6-alpha',
-    title: { en: 'Data import', vi: 'Nhập dữ liệu' },
+    title: {
+        en: 'Beyond Calculation',
+        vi: 'Hơn cả những phép tính'
+    },
     changes: {
         en: [
-            'Planned import of Excel, CSV and text matrices.',
-            'Selectable separators for pasted data.'
+            'Improved layouts and touch interactions for mobile devices.',
+            'Simplified navigation and calculator interfaces.',
+            'Interactive verification of mathematical properties and theorems.',
+            'Expanded mathematical definitions, examples and practice exercises.',
+            'Improved geometric visualizations and 2D/3D interactions.',
+            'Closer integration between calculation steps and animations.',
+            'Matrix import from Excel, CSV, TSV and text files.',
+            'Clipboard import with selectable separators and data validation.',
+            'Improved mathematical notation and typography.',
+            'Performance improvements, expanded testing and code refactoring.',
+            'Vietnamese Lunar New Year 2027 seasonal event.'
         ],
-        vi: ['Dự kiến nhập ma trận từ Excel, CSV và văn bản.', 'Tùy chọn dấu phân cách dữ liệu.']
+        vi: [
+            'Cải thiện bố cục và thao tác cảm ứng trên thiết bị di động.',
+            'Đơn giản hóa điều hướng và giao diện tính toán.',
+            'Kiểm chứng tương tác các tính chất và định lý toán học.',
+            'Bổ sung định nghĩa, ví dụ và bài tập thực hành.',
+            'Cải thiện mô phỏng hình học và tương tác trong không gian 2D/3D.',
+            'Liên kết các bước tính toán với hiệu ứng mô phỏng.',
+            'Nhập ma trận từ Excel, CSV, TSV và tệp văn bản.',
+            'Nhập dữ liệu từ bộ nhớ tạm, tùy chọn dấu phân cách và kiểm tra dữ liệu.',
+            'Cải thiện ký hiệu và cách trình bày công thức toán học.',
+            'Tối ưu hiệu năng, mở rộng kiểm thử và tái cấu trúc mã nguồn.',
+            'Sự kiện Tết Nguyên đán Đinh Mùi 2027.'
+        ]
     }
 };

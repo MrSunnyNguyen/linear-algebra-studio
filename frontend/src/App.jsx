@@ -885,6 +885,7 @@ export default function App({ state, model }) {
                             ['reduction', 'steps'],
                             ...groups.map((g) => [g[0], g[3]]),
                             ['lessons', 'book'],
+                            ['changelog', 'history'],
                             ['about', 'info']
                         ].map(([page, icon]) => (
                             <button

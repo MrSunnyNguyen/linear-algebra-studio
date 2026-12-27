@@ -1,3 +1,11 @@
+@font-face {
+    font-family: 'Latin Modern Math';
+    src: url('https://mathfonts.github.io/LatinModern/latinmodern-math.woff2') format('woff2');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+}
+
 .studio .topbar {
     position: sticky !important;
     top: 0;
@@ -1171,15 +1179,13 @@ html {
     font-style: normal;
 }
 
-/* Dashboard mathematical typography */
-
 .studio .deck .las-start .las-equation,
 .studio .deck .las-start .las-equation * {
-    font-family: 'Segoe UI', system-ui, sans-serif !important;
+    font-family: 'Latin Modern Math', 'Cambria Math', serif !important;
 
     font-style: normal !important;
     font-weight: 400;
-    letter-spacing: 0.01em;
+    letter-spacing: normal;
 }
 
 .studio .deck .las-start .las-equation {

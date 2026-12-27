@@ -196,7 +196,7 @@ export const overviewExamples = [
         [
             'Làm sao để biết góc này vuông?',
             'Không cần thước đo góc, liệu tọa độ của hai vector có đủ để biết chúng vuông góc hay không?',
-            'Hãy thử kiểm tra góc vuông mà không dùng thước nha!'
+            'Hãy thử kiểm tra góc vuông chỉ bằng toán nha!'
         ],
         '(3, 1) · (−1, 3) = ?',
         [[3, 1]],

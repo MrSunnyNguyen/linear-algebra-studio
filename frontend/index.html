@@ -8,11 +8,11 @@
         <link rel="icon" type="image/png" href="/las-logo.png?v=5" />
 
         <!-- Primary SEO Metadata -->
-        <title>Linear Algebra Studio | Interactive Linear Algebra Calculator</title>
+        <title>Linear Algebra Studio (LAS) | Interactive Calculator & Visualizer</title>
 
         <meta
             name="description"
-            content="Learn linear algebra through exact matrix calculations, step-by-step solutions, interactive animations, and 2D/3D visualizations. Created by Minh Nhat Nguyen (Sunny Nguyen)."
+            content="Linear Algebra Studio (LAS) by Minh Nhat Nguyen is a free interactive learning platform with 47 linear algebra tools, exact matrix calculations, step-by-step solutions, and 2D/3D visualizations. Available in English and Vietnamese."
         />
 
         <meta name="author" content="Minh Nhat Nguyen (Sunny Nguyen)" />
@@ -63,10 +63,145 @@
             name="twitter:image"
             content="https://linear-algebra-studio-jet6.onrender.com/las-logo.png"
         />
+
+        <!-- JSON-LD Structured Data -->
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://linear-algebra-studio-jet6.onrender.com/#website",
+                        "name": "Linear Algebra Studio",
+                        "alternateName": "LAS",
+                        "url": "https://linear-algebra-studio-jet6.onrender.com/",
+                        "inLanguage": ["en", "vi"],
+                        "creator": {
+                            "@id": "https://linear-algebra-studio-jet6.onrender.com/#creator"
+                        }
+                    },
+                    {
+                        "@type": "WebApplication",
+                        "@id": "https://linear-algebra-studio-jet6.onrender.com/#application",
+                        "name": "Linear Algebra Studio",
+                        "alternateName": "LAS",
+                        "url": "https://linear-algebra-studio-jet6.onrender.com/",
+                        "description": "A free bilingual interactive linear algebra learning platform featuring exact mathematical calculations, step-by-step solutions, and interactive 2D and 3D visualizations.",
+                        "applicationCategory": "EducationalApplication",
+                        "operatingSystem": "Any",
+                        "browserRequirements": "Requires JavaScript",
+                        "softwareVersion": "0.5.1",
+                        "isAccessibleForFree": true,
+                        "inLanguage": ["en", "vi"],
+                        "image": "https://linear-algebra-studio-jet6.onrender.com/las-logo.png",
+                        "creator": {
+                            "@id": "https://linear-algebra-studio-jet6.onrender.com/#creator"
+                        },
+                        "offers": {
+                            "@type": "Offer",
+                            "price": "0",
+                            "priceCurrency": "USD"
+                        },
+                        "featureList": [
+                            "47 linear algebra operations",
+                            "Exact rational arithmetic",
+                            "Step-by-step mathematical solutions",
+                            "Interactive 2D and 3D visualizations",
+                            "Matrix and vector calculations",
+                            "Row reduction and RREF",
+                            "Linear systems",
+                            "Least squares",
+                            "Eigenvalues and eigenvectors",
+                            "Linear transformations",
+                            "Vector spaces",
+                            "Study Mode and Explore Mode",
+                            "English and Vietnamese language support"
+                        ]
+                    },
+                    {
+                        "@type": "Person",
+                        "@id": "https://linear-algebra-studio-jet6.onrender.com/#creator",
+                        "name": "Minh Nhat Nguyen",
+                        "alternateName": "Sunny Nguyen",
+                        "url": "https://github.com/MrSunnyNguyen"
+                    },
+                    {
+                        "@type": "SoftwareSourceCode",
+                        "name": "Linear Algebra Studio",
+                        "codeRepository": "https://github.com/MrSunnyNguyen/linear-algebra-studio",
+                        "programmingLanguage": ["Java", "JavaScript"],
+                        "runtimePlatform": ["Spring Boot", "React"],
+                        "version": "0.5.1",
+                        "author": {
+                            "@id": "https://linear-algebra-studio-jet6.onrender.com/#creator"
+                        }
+                    }
+                ]
+            }
+        </script>
     </head>
 
     <body>
         <div id="root"></div>
+        <noscript>
+            <main>
+                <header>
+                    <h1>Linear Algebra Studio (LAS)</h1>
+                    <p>Compute. Understand. Visualize.</p>
+                </header>
+
+                <section>
+                    <h2>Interactive Linear Algebra Learning Platform</h2>
+
+                    <p>
+                        Linear Algebra Studio is a free bilingual educational web application
+                        created by Minh Nhat Nguyen (Sunny Nguyen).
+                    </p>
+
+                    <p>
+                        Learn linear algebra through exact mathematical calculations, step-by-step
+                        solutions, interactive animations, and geometric visualizations.
+                    </p>
+                </section>
+
+                <section>
+                    <h2>Linear Algebra Tools</h2>
+
+                    <ul>
+                        <li>Matrix and vector calculations</li>
+                        <li>Gaussian elimination and RREF</li>
+                        <li>Determinants and inverse matrices</li>
+                        <li>Systems of linear equations</li>
+                        <li>Least squares and orthogonal projections</li>
+                        <li>Eigenvalues and eigenvectors</li>
+                        <li>Linear transformations</li>
+                        <li>Vector spaces, basis, rank and dimension</li>
+                        <li>Interactive 2D and 3D visualizations</li>
+                        <li>Step-by-step mathematical explanations</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h2>About Linear Algebra Studio</h2>
+
+                    <p>
+                        The project originated as a Java linear algebra library developed during a
+                        Linear Algebra course at Bellevue College.
+                    </p>
+
+                    <p>
+                        It combines a Java and Spring Boot mathematical computation engine with an
+                        interactive React frontend.
+                    </p>
+
+                    <p>Available in English and Vietnamese. Free to use.</p>
+
+                    <a href="https://github.com/MrSunnyNguyen/linear-algebra-studio">
+                        Official Linear Algebra Studio GitHub Repository
+                    </a>
+                </section>
+            </main>
+        </noscript>
 
         <script type="module" src="/src/main.jsx"></script>
     </body>
